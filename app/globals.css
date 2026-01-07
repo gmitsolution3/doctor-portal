@@ -205,7 +205,7 @@
   --color-heading-primary: var(--custom-heading-primary);
 
   /* Custom brand color */
-  --color-brand-primary: var(--custom-brand)
+  --color-brand-primary: var(--custom-brand);
 }
 
 @layer base {
@@ -215,4 +215,44 @@
   body {
     @apply bg-background text-foreground;
   }
+}
+
+/* Add this to your global CSS or tailwind.css file */
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slideIn {
+  animation: slideIn 0.3s ease-out;
+}
+
+/* Smooth scrolling for the entire page */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Optional: Custom scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
 }
