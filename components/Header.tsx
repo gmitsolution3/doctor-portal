@@ -1,7 +1,15 @@
-import React from 'react'
+import Link from "next/link";
 
 export default function Header() {
   return (
-    <div>Header</div>
-  )
+    <header>
+      {/* Header top area */}
+      <section>
+        <div></div>
+      </section>
+
+      {/* Header nav area */}
+      <section></section>
+    </header>
+  );
 }
