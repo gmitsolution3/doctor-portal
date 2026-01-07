@@ -1,7 +1,3 @@
 export default function Home() {
-  return (
-    <section>
-      
-    </section>
-  );
+  return <main>home content</main>;
 }

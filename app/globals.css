@@ -68,15 +68,15 @@
   --spacing: 0.25rem;
 
   /* Custom paragraph color */
-  --custom-paragraph-primary: #374151;
-  --custom-paragraph-secondary: #6b7280;
-  --custom-paragraph-third: #5c5c5c;
+  --custom-paragraph-primary: oklch(0.3729 0.0306 259.73);
+  --custom-paragraph-secondary: oklch(0.551 0.0234 264.36);
+  --custom-paragraph-third: oklch(0.4748 0 0);
 
   /* Custom heading color */
-  --custom-heading-primary: #111827;
+  --custom-heading-primary: oklch(0.2101 0.0318 264.66);
 
   /* Custom brand color */
-  --custom-brand: #006799;
+  --custom-brand: oklch(0.4899 0.1122 240.01);
 }
 
 .dark {
