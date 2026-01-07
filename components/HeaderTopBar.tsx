@@ -5,15 +5,15 @@ import Container from "./Container";
 
 export default function HeaderTopBar() {
   return (
-    <section className="py-5">
+    <section className="py-5 bg-white">
       <Container>
         <div className="flex items-center justify-between">
           {/* Logo */}
           <div>
             <Link href="/">
               <Image
-                height={300}
-                width={300}
+                height={150}
+                width={150}
                 src="/static/images/logo.png"
                 alt="Header Logo"
                 className="w-38"
