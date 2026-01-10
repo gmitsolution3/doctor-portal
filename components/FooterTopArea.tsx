@@ -34,7 +34,7 @@ const legalArticles = [
   "Compliance (e.g., GDPR, ISO)",
 ];
 
-export default function FooterTopArea() {
+export default function FooterNavigation() {
   return (
     <div className="flex items-start justify-between">
       <div className="basis-2/5">
@@ -69,8 +69,10 @@ export default function FooterTopArea() {
             Main Menu
           </h3>
           <ul className="text-paragraph-secondary space-y-3">
-            {menuitems.map((item, key) => (
-              <li key={key}>{item}</li>
+            {menuitems.map((item, i) => (
+              <li key={i}>
+                <Link href="/">{item}</Link>
+              </li>
             ))}
           </ul>
         </div>
@@ -81,8 +83,10 @@ export default function FooterTopArea() {
             Footer Articles
           </h3>
           <ul className="text-paragraph-secondary space-y-3">
-            {articles.map((item) => (
-              <li key={item}>{item}</li>
+            {articles.map((item, i) => (
+              <li key={i}>
+                <Link href="/">{item}</Link>
+              </li>
             ))}
           </ul>
         </div>
@@ -93,8 +97,10 @@ export default function FooterTopArea() {
             Solutions
           </h3>
           <ul className="text-paragraph-secondary space-y-3">
-            {solutions.map((item) => (
-              <li key={item}>{item}</li>
+            {solutions.map((item, i) => (
+              <li key={i}>
+                <Link href="/">{item}</Link>
+              </li>
             ))}
           </ul>
         </div>
@@ -105,8 +111,10 @@ export default function FooterTopArea() {
             Legal Articles
           </h3>
           <ul className="text-paragraph-secondary space-y-3">
-            {legalArticles.map((item) => (
-              <li key={item}>{item}</li>
+            {legalArticles.map((item, i) => (
+              <li key={i}>
+                <Link href="/">{item}</Link>
+              </li>
             ))}
           </ul>
         </div>

@@ -1,28 +1,24 @@
 import Container from "./Container";
-import FooterTopArea from "./FooterTopArea";
-import { ArrowRight } from "lucide-react";
+import FooterNavigation from "./FooterTopArea";
+import FooterNewsLetter from "./FooterNewsLetter";
+import FooterBottom from './FooterBottom';
+
+
+
 
 export default function Footer() {
   return (
     <footer className="py-[70px] bg-white">
       <Container>
-        {/* Footer top area */}
-        <FooterTopArea />
+        {/* Footer navigation area */}
+        <FooterNavigation />
 
         {/* Footer newsletter area */}
-        <div className="flex">
-          <div>
-            <h3 className="flex gap-x-3">
-              Subscribe to News Letter{" "}
-              <span>
-                <ArrowRight />
-              </span>
-            </h3>
-          </div>
-        </div>
+        <FooterNewsLetter />
 
         {/* Footer bottom area */}
-        <div></div>
+        <FooterBottom />
+        
       </Container>
     </footer>
   );
