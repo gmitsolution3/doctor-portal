@@ -1,10 +1,7 @@
 import Container from "./Container";
 import FooterNavigation from "./FooterTopArea";
 import FooterNewsLetter from "./FooterNewsLetter";
-import FooterBottom from './FooterBottom';
-
-
-
+import FooterBottom from "./FooterBottom";
 
 export default function Footer() {
   return (
@@ -18,7 +15,6 @@ export default function Footer() {
 
         {/* Footer bottom area */}
         <FooterBottom />
-        
       </Container>
     </footer>
   );
