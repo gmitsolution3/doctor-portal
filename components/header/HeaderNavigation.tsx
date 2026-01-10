@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import Container from "./Container";
-import { Button } from "./ui/button";
+import Container from "../reusable/Container";
+import { Button } from "../ui/button";
 import { INavItems } from "@/types";
-import ActiveLink from "./ActiveLink";
+import ActiveLink from "../reusable/ActiveLink";
 import MobileMenu from "./MobileMenu";
 import { Menu, X, Calendar } from "lucide-react";
 

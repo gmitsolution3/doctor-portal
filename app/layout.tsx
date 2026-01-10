@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import "./globals.css";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import Header from "@/components/header/Header";
+import Footer from "@/components/footer/Footer";
 import { Toaster } from "sonner";
+import CallToAction from "@/components/CallToAction";
 
 const poppins = Poppins({
   weight: [
@@ -36,6 +37,7 @@ export default function RootLayout({
       <body className={`${poppins.className} antialiased`}>
         <Header />
         {children}
+        <CallToAction />
         <Footer />
         <Toaster position="top-right" richColors closeButton />
       </body>

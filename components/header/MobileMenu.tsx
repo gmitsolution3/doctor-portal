@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { INavItems } from "@/types";
-import ActiveLink from "./ActiveLink";
+import ActiveLink from "../reusable/ActiveLink";
 import { socialData } from "@/data/socialData";
 import { X } from "lucide-react";
 
