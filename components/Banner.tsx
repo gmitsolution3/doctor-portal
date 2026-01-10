@@ -101,7 +101,7 @@ export default function HeroSlider() {
                     <Button
                       asChild
                       size="lg"
-                      className="w-full sm:w-auto h-12 px-6 sm:px-7 md:px-8 lg:px-10 text-sm sm:text-base md:text-lg shadow-2xl hover:shadow-brand-primary/50 hover:scale-105 transition-all duration-300"
+                      className="w-full sm:w-auto h-14 px-6 sm:px-7 md:px-8 lg:px-10 text-sm sm:text-base md:text-lg shadow-2xl hover:shadow-brand-primary/50 hover:scale-105 transition-all duration-300"
                     >
                       <Link
                         href={slide.onlineConsultancyUrl}
@@ -116,7 +116,7 @@ export default function HeroSlider() {
                       asChild
                       variant="outline"
                       size="lg"
-                      className="w-full sm:w-auto h-12 px-6 sm:px-7 md:px-8 lg:px-10 text-sm sm:text-base md:text-lg  border-white backdrop-blur-sm text-white hover:bg-white hover:text-brand-primary shadow-2xl hover:scale-105 transition-all duration-300"
+                      className="w-full sm:w-auto h-14 px-6 sm:px-7 md:px-8 lg:px-10 text-sm sm:text-base md:text-lg  border-white backdrop-blur-sm text-white hover:bg-white hover:text-brand-primary shadow-2xl hover:scale-105 transition-all duration-300"
                     >
                       <Link
                         href={slide.appointmentBookUrl}

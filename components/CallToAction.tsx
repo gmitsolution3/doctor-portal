@@ -42,7 +42,7 @@ export default function CallToAction() {
                 href="/"
                 className="flex items-center justify-center gap-2"
               >
-                <span>Book an appointment</span>
+                <span>Online Consultancy</span>
                 <ArrowRight className="w-4 h-4 md:w-5 md:h-5" />
               </Link>
             </Button>
@@ -57,7 +57,7 @@ export default function CallToAction() {
                 href="/"
                 className="flex items-center justify-center gap-2"
               >
-                <span>Online Consultancy</span>
+                <span>Book an appointment</span>
                 <ArrowRight className="w-4 h-4 md:w-5 md:h-5" />
               </Link>
             </Button>
