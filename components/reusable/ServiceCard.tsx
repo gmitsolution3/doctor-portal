@@ -1,0 +1,55 @@
+import Image from "next/image";
+import { Button } from "../ui/button";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+
+interface IServiceProps {
+  service: {
+    id: number;
+    title: string;
+    description: string;
+    image: string;
+  };
+}
+
+export default function ServiceCard({ service }: IServiceProps) {
+  return (
+    <div className="border-2 border-[#E5E7EB] p-5 rounded-lg hover:border-primary duration-300">
+      <div className="text-center">
+        <div className="bg-[#EAF2FC] p-3 rounded-full inline-block">
+          <Image
+            src={service.image}
+            alt="Service Icon"
+            height={500}
+            width={500}
+            className="w-8"
+          />
+        </div>
+      </div>
+
+      <div>
+        <h3 className="text-heading-primary text-center font-semibold text-xl mt-3">
+          {service.title}
+        </h3>
+        <p className="text-paragraph-secondary text-center mt-2">
+          {service.description}
+        </p>
+      </div>
+
+      <div className="text-center">
+        <Button
+          variant="ghost"
+          className="text-primary hover:text-primary hover:bg-transparent group p-0 mt-4 md:mt-5 font-semibold text-sm md:text-base"
+          asChild
+        >
+          <Link href="/about-me">
+            Read More{" "}
+            <span className="group-hover:translate-x-1 duration-300 transition-transform">
+              <ArrowRight className="w-4 h-4 md:w-5 md:h-5" />
+            </span>
+          </Link>
+        </Button>
+      </div>
+    </div>
+  );
+}
