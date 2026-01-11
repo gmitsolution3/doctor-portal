@@ -1,5 +1,5 @@
-import Container from "./reusable/Container";
-import { Button } from "./ui/button";
+import Container from "./Container";
+import { Button } from "../ui/button";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 

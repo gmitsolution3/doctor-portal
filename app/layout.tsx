@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
+import { Toaster } from "sonner";
 import "./globals.css";
+
 import Header from "@/components/header/Header";
 import Footer from "@/components/footer/Footer";
-import { Toaster } from "sonner";
-import CallToAction from "@/components/CallToAction";
+import CallToAction from "@/components/reusable/CallToAction";
 
 const poppins = Poppins({
   weight: [
