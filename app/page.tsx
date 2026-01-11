@@ -4,6 +4,7 @@ import AboutDetail from "@/components/home/AboutDetail";
 import Services from "@/components/home/Services";
 import Location from "@/components/home/Location";
 import Stepper from '@/components/home/Stepper';
+import Blog from '@/components/home/Blog';
 
 export default function Home() {
   return (
@@ -12,8 +13,9 @@ export default function Home() {
       <About />
       <AboutDetail />
       <Services />
-      <Location />
+      {/* <Location /> */}
       <Stepper />
+      <Blog />
     </main>
   );
 }
