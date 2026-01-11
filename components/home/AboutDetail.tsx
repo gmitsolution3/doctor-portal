@@ -2,6 +2,7 @@ import Container from "./../reusable/Container";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { Button } from "../ui/button";
+import Link from "next/link";
 
 export default function AboutDetail() {
   return (
@@ -90,11 +91,14 @@ export default function AboutDetail() {
               <Button
                 variant="ghost"
                 className="text-primary hover:text-primary hover:bg-transparent group p-0 mt-4 md:mt-5 font-semibold text-sm md:text-base"
+                asChild
               >
-                Read More{" "}
-                <span className="group-hover:translate-x-1 duration-300 transition-transform">
-                  <ArrowRight className="w-4 h-4 md:w-5 md:h-5" />
-                </span>
+                <Link href="/about-me">
+                  Read More{" "}
+                  <span className="group-hover:translate-x-1 duration-300 transition-transform">
+                    <ArrowRight className="w-4 h-4 md:w-5 md:h-5" />
+                  </span>
+                </Link>
               </Button>
             </div>
           </div>
