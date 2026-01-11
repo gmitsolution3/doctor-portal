@@ -217,7 +217,9 @@
   }
 }
 
-/* Add this to your global CSS or tailwind.css file */
+html {
+  scroll-behavior: smooth;
+}
 
 @keyframes slideIn {
   from {
@@ -234,12 +236,7 @@
   animation: slideIn 0.3s ease-out;
 }
 
-/* Smooth scrolling for the entire page */
-html {
-  scroll-behavior: smooth;
-}
-
-/* Optional: Custom scrollbar styling */
+/* Custom scrollbar styling */
 ::-webkit-scrollbar {
   width: 8px;
 }
