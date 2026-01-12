@@ -1,7 +1,12 @@
-import React from 'react'
+import Container from "../reusable/Container";
+import LocationMap from "./LocationMap";
 
 export default function Location() {
   return (
-    <div>Location</div>
-  )
+    <section className="py-[80px] bg-[#EBEBEB50]">
+      <Container>
+        <LocationMap />
+      </Container>
+    </section>
+  );
 }
