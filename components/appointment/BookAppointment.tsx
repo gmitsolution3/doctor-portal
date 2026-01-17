@@ -8,6 +8,10 @@ import { to12Hour } from "../../lib/timeFormater";
 import DateLoader from "@/components/reusable/loader/DateLoader";
 import TimeLoader from "@/components/reusable/loader/TimeLoader";
 
+import { ITimeWindow, ITimeSlot, IBookData } from "@/types";
+import AppointmentForm from "./AppointmentForm";
+import usePostBookAppointment from "./../../hooks/usePostBookAppointment";
+
 const monthNames = [
   "January",
   "February",
@@ -25,30 +29,48 @@ const monthNames = [
 
 export default function BookAppointment() {
   const [selectedDate, setSelectedDate] = useState<string | null>(
-    null
+    null,
   );
-  const [selectedTimeWindow, setSelectedTimeWindow] = useState({});
-  const [selectedTimeSlot, setSelectedTimeSlot] = useState({});
+  const [selectedTimeWindow, setSelectedTimeWindow] =
+    useState<ITimeWindow | null>(null);
+  const [selectedTimeSlot, setSelectedTimeSlot] =
+    useState<ITimeSlot | null>(null);
 
   const currentDate = new Date();
   const currentMonthName = monthNames[currentDate.getMonth()];
 
   const { data, isLoading } = useGetDates("OFFLINE");
-
   const { data: timeSlotData, isLoading: isTimeSlotLoading } =
     useGetTimeSlot({
       date: selectedDate,
       type: "OFFLINE",
-      startTime: selectedTimeWindow!.startTime,
-      endTime: selectedTimeWindow!.endTime,
+      startTime: selectedTimeWindow?.startTime || null,
+      endTime: selectedTimeWindow?.endTime || null,
     });
 
-  const dates = data?.dates || [];
+  const {
+    bookAppointment,
+    data: bookedData,
+    error,
+    isLoading: isBookAppointmentLoading,
+  } = usePostBookAppointment();
+
+  const dates =
+    data?.dates.map((date: string) => {
+      const d = new Date(date);
+      const currentDayOfWeek = d.toLocaleDateString("en-US", {
+        weekday: "short",
+      });
+      return {
+        date,
+        dayOfWeek: currentDayOfWeek,
+      };
+    }) || [];
   const timeWindows = data?.timeWindow || [];
   const timeSlots = timeSlotData?.data || [];
 
   const timeWindowForSelectedDate = timeWindows.filter(
-    (tw: any) => tw.date === selectedDate
+    (tw: any) => tw.date === selectedDate,
   );
 
   const getDay = (dateString: string) => {
@@ -56,6 +78,7 @@ export default function BookAppointment() {
   };
 
   const handleDateClick = (date: string) => {
+    setSelectedTimeWindow(null);
     setSelectedDate(date);
   };
 
@@ -67,10 +90,21 @@ export default function BookAppointment() {
     setSelectedTimeSlot(timeSlot);
   };
 
-  console.log(selectedTimeSlot);
+  const handleBook = async (data: IBookData) => {
+    const payload = {
+      ...data,
+      type: "OFFLINE",
+      date: selectedDate,
+      startTime: selectedTimeSlot?.start || "",
+      endTime: selectedTimeSlot?.end || "",
+      consultationFee: 750,
+    };
+
+   return await bookAppointment(payload);
+  };
 
   return (
-    <div className="flex items-center justify-between">
+    <div className="flex items-start justify-between gap-x-10">
       <div className="basis-2/5">
         <div className="flex items-center justify-between mb-6">
           <h3 className="text-2xl font-semibold text-heading-primary">
@@ -89,25 +123,30 @@ export default function BookAppointment() {
               ))}
             </>
           ) : (
-            dates.map((date: string) => (
+            dates.map((data: { date: string; dayOfWeek: string }) => (
               <Button
-                key={date}
+                key={data.date}
                 variant="outline"
-                onClick={() => handleDateClick(date)}
-                className={`w-12 h-14 rounded-t-lg rounded-b-lg font-medium text-sm transition-colors border-[#E0E0E0] ${
-                  selectedDate === date
+                onClick={() => handleDateClick(data.date)}
+                className={`w-12 h-20 rounded-3xl font-medium text-sm transition-colors border-[#E0E0E0] flex flex-col ${
+                  selectedDate === data.date
                     ? "bg-primary hover:bg-primary"
                     : "hover:bg-transparent"
                 } shadow-none hover:shadow-md `}
               >
                 <span
+                  className={`${selectedDate === data.date ? "text-white" : "text-paragraph-third"}`}
+                >
+                  {data.dayOfWeek}
+                </span>
+                <span
                   className={`bg-[#F7F7F7] ${
-                    selectedDate === date
+                    selectedDate === data.date
                       ? "text-primary"
                       : "text-paragraph-third"
                   } p-2 rounded-full`}
                 >
-                  {getDay(date)}
+                  {getDay(data.date)}
                 </span>
               </Button>
             ))
@@ -130,7 +169,7 @@ export default function BookAppointment() {
                     onClick={() => handleTimeWindowClick(timeWindow)}
                     variant="outline"
                     className={`rounded-t-lg rounded-b-lg border-[#E0E0E0] shadow-none text-paragraph-third ${
-                      selectedTimeWindow._id === timeWindow._id
+                      selectedTimeWindow?._id === timeWindow._id
                         ? "bg-primary hover:bg-primary hover:text-white text-white"
                         : "hover:bg-transparent hover:text-paragraph-primary"
                     }`}
@@ -160,8 +199,8 @@ export default function BookAppointment() {
                   onClick={() => handleTimeSlotClick(slot)}
                   variant="outline"
                   className={`rounded-t-lg rounded-b-lg border-[#E0E0E0] shadow-none text-paragraph-third ${
-                    `${selectedTimeSlot.start}-${selectedTimeSlot.end}` ===
-                    `${slot.start}-${selectedTimeSlot.end}`
+                    `${selectedTimeSlot?.start}-${selectedTimeSlot?.end}` ===
+                    `${slot.start}-${slot.end}`
                       ? "bg-primary hover:bg-primary hover:text-white text-white"
                       : "hover:bg-transparent hover:text-paragraph-primary"
                   }`}
@@ -175,16 +214,12 @@ export default function BookAppointment() {
         </div>
       </div>
 
-      <div></div>
+      <div className="grow-1">
+        <AppointmentForm
+          onBook={handleBook}
+          isBookAppointmentLoading={isBookAppointmentLoading}
+        />
+      </div>
     </div>
   );
 }
-
-/**
- * 
- * ${
-                    selectedTimeWindow._id === timeWindow._id
-                      ? "bg-primary hover:bg-primary hover:text-white text-white"
-                      : "hover:bg-transparent hover:text-paragraph-primary"
-                  }
- */
