@@ -10,9 +10,17 @@ const Map = dynamic(() => import("@/components/reusable/Map"), {
 
 interface IMapPosition {
   posix: LatLngExpression | LatLngTuple;
+  locationInfo: {
+    title: string;
+    detail: string;
+    email: string;
+  };
 }
 
-export default function MapCard({ posix }: IMapPosition) {
+export default function MapCard({
+  posix,
+  locationInfo,
+}: IMapPosition) {
   return (
     <div className="bg-white p-2 rounded-lg w-full">
       <div className="w-[100%] h-[500px]">
@@ -20,14 +28,18 @@ export default function MapCard({ posix }: IMapPosition) {
       </div>
 
       <div className="mt-5 max-w-xl mx-auto text-center py-5">
-        <h3 className="text-heading-primary font-semibold text-lg">Location 01</h3>
-        <p className="text-paragraph-secondary mt-2">1/A Segun Bagicha Rd, Dhaka 1000</p>
+        <h3 className="text-heading-primary font-semibold text-lg">
+          {locationInfo.title}
+        </h3>
+        <p className="text-paragraph-secondary mt-2">
+          {locationInfo.email}
+        </p>
 
         <p className="text-primary flex items-center justify-center mt-5 text-[15px] font-medium gap-x-2">
           <span>
             <Mail size={18} />
           </span>{" "}
-          info@sdfdfsdfsdf.org
+          {locationInfo.email}
         </p>
       </div>
     </div>

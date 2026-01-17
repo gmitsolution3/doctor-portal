@@ -1,6 +1,31 @@
 import MapCard from "./../reusable/MapCard";
 
-
+const locationList = [
+  {
+    id: 1,
+    geolocation: {
+      lat: 23.815600807901664,
+      long: 90.3652362101854,
+    },
+    locationInfo: {
+      title: "Location 01",
+      detail: "1/A Segun Bagicha Rd, Dhaka 1000",
+      email: "info@sdfdfsdfsdf.org",
+    },
+  },
+  {
+    id: 2,
+    geolocation: {
+      lat: 23.737528996738938,
+      long: 90.40144018175148,
+    },
+    locationInfo: {
+      title: "Location 02",
+      detail: "1/A Segun Bagicha Rd, Dhaka 1000",
+      email: "info@sdfdfsdfsdf.org",
+    },
+  },
+];
 
 export default function LocationMap() {
   return (
@@ -19,9 +44,16 @@ export default function LocationMap() {
 
       {/* Map card content */}
       <div className="-z-50 flex flex-col lg:flex-row gap-x-5">
-        <MapCard posix={[23.815600807901664, 90.3652362101854]} />
-
-        <MapCard posix={[23.737528996738938, 90.40144018175148]} />
+        {locationList.map((location) => (
+          <MapCard
+            key={location.id}
+            posix={[
+              location.geolocation.lat,
+              location.geolocation.long,
+            ]}
+            locationInfo={location.locationInfo}
+          />
+        ))}
       </div>
     </div>
   );
