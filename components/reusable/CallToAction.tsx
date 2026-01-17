@@ -39,7 +39,7 @@ export default function CallToAction() {
               className="w-full sm:w-auto h-12 md:h-14 px-6 md:px-8 text-sm md:text-base"
             >
               <Link
-                href="/"
+                href="/appointment/online"
                 className="flex items-center justify-center gap-2"
               >
                 <span>Online Consultancy</span>
@@ -54,7 +54,7 @@ export default function CallToAction() {
               className="w-full sm:w-auto h-12 md:h-14 px-6 md:px-8 text-sm md:text-base border-white text-white hover:bg-white hover:text-brand-primary"
             >
               <Link
-                href="/"
+                href="/appointment/offline"
                 className="flex items-center justify-center gap-2"
               >
                 <span>Book an appointment</span>
