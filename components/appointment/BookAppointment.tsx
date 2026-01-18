@@ -2,14 +2,15 @@
 import { useState } from "react";
 import useGetDates from "@/hooks/useGetDates";
 import { Button } from "@/components/ui/button";
-import useGetTimeSlot from "@/hooks/useGetTimeSlot";
 import { to12Hour } from "../../lib/timeFormater";
 
 import DateLoader from "@/components/reusable/loader/DateLoader";
 import TimeLoader from "@/components/reusable/loader/TimeLoader";
 
 import { ITimeWindow, ITimeSlot, IBookData } from "@/types";
+import { mutate } from "swr";
 import AppointmentForm from "./AppointmentForm";
+import useGetTimeSlot from "@/hooks/useGetTimeSlot";
 import usePostBookAppointment from "./../../hooks/usePostBookAppointment";
 
 import { RefreshCw } from "lucide-react";
@@ -107,7 +108,19 @@ export default function BookAppointment() {
       consultationFee: 750,
     };
 
-    return await bookAppointment(payload);
+    const res = await bookAppointment(payload);
+
+    if (res.success) {
+      mutate([
+        "doctor-time-slots",
+        selectedDate,
+        "OFFLINE",
+        selectedTimeWindow?.startTime || "",
+        selectedTimeWindow?.endTime || "",
+      ]);
+    }
+
+    return res;
   };
 
   return (

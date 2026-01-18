@@ -29,7 +29,6 @@ import { Spinner } from "@/components/ui/spinner";
 import { CalendarIcon, ArrowRight } from "lucide-react";
 import { appointmentSchema } from "./appointment.schema";
 import Swal from "sweetalert2";
-import { mutate } from "swr";
 
 export default function AppointmentForm({
   onBook,
@@ -70,18 +69,10 @@ export default function AppointmentForm({
         });
 
         form.reset();
-
-        mutate([
-          "doctor-time-slots",
-          res.data.date,
-          res.data.type,
-          res.data.startTime,
-          res.data.endTime,
-        ]);
       }
     } catch (error) {
       console.error("Error submitting form:", error);
-      
+
       const err = error as any;
       const message =
         err?.response?.data?.message ??
