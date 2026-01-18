@@ -10,7 +10,8 @@ interface LocationInfo {
   phone: string;
 }
 
-interface DoctorLocation {
+export interface IDoctorLocation {
+  _id: string;
   geolocation: Geolocation;
   locationInfo: LocationInfo;
   isPrimary: boolean;
@@ -35,7 +36,7 @@ export interface IDoctorProfile {
   endTime: string;
   consultationFee: number;
   sessionDuration: number;
-  locations: DoctorLocation[];
+  locations: IDoctorLocation[];
   socialProfiles: SocialProfiles;
   bio: string;
   experience: number;

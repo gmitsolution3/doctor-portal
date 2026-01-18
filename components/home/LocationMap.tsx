@@ -1,33 +1,13 @@
 import MapCard from "./../reusable/MapCard";
+import { getDoctorInformation } from "@/lib/services/getDoctorInformation";
+import { IDoctorLocation } from "@/types/doctorProfile.type";
 
-const locationList = [
-  {
-    id: 1,
-    geolocation: {
-      lat: 23.815600807901664,
-      long: 90.3652362101854,
-    },
-    locationInfo: {
-      title: "Location 01",
-      detail: "1/A Segun Bagicha Rd, Dhaka 1000",
-      email: "info@sdfdfsdfsdf.org",
-    },
-  },
-  {
-    id: 2,
-    geolocation: {
-      lat: 23.737528996738938,
-      long: 90.40144018175148,
-    },
-    locationInfo: {
-      title: "Location 02",
-      detail: "1/A Segun Bagicha Rd, Dhaka 1000",
-      email: "info@sdfdfsdfsdf.org",
-    },
-  },
-];
+export default async function LocationMap() {
+  const doctorInformationData = await getDoctorInformation();
 
-export default function LocationMap() {
+  const doctorInformation = doctorInformationData?.[0];
+  const locationList = doctorInformation?.locations || [];
+
   return (
     <div>
       {/* Map heading */}
@@ -44,9 +24,9 @@ export default function LocationMap() {
 
       {/* Map card content */}
       <div className="-z-50 flex flex-col lg:flex-row gap-x-5">
-        {locationList.map((location) => (
+        {locationList.map((location: IDoctorLocation, i: number) => (
           <MapCard
-            key={location.id}
+            key={i}
             posix={[
               location.geolocation.lat,
               location.geolocation.long,

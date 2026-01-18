@@ -1,3 +1,5 @@
+import { IDoctorProfile } from "@/types/doctorProfile.type";
+
 export async function getDoctorInformation() {
   try {
     const res = await fetch(
@@ -7,7 +9,9 @@ export async function getDoctorInformation() {
       },
     );
 
-    return await res.json();
+    const data = await res.json();
+
+    return data?.data as IDoctorProfile[];
   } catch (error) {
     console.log("Error fetching doctor information:", error);
   }

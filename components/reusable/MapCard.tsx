@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { LatLngExpression, LatLngTuple } from "leaflet";
-import { Mail } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 
 const Map = dynamic(() => import("@/components/reusable/Map"), {
   ssr: false,
@@ -14,6 +14,7 @@ interface IMapPosition {
     title: string;
     detail: string;
     email: string;
+    phone: string;
   };
 }
 
@@ -21,6 +22,7 @@ export default function MapCard({
   posix,
   locationInfo,
 }: IMapPosition) {
+  console.log(locationInfo);
   return (
     <div className="bg-white p-2 rounded-lg w-full">
       <div className="w-[100%] h-[500px]">
@@ -32,7 +34,7 @@ export default function MapCard({
           {locationInfo.title}
         </h3>
         <p className="text-paragraph-secondary mt-2">
-          {locationInfo.email}
+          {locationInfo.detail}
         </p>
 
         <p className="text-primary flex items-center justify-center mt-5 text-[15px] font-medium gap-x-2">
@@ -40,6 +42,12 @@ export default function MapCard({
             <Mail size={18} />
           </span>{" "}
           {locationInfo.email}
+        </p>
+        <p className="text-primary flex items-center justify-center mt-5 text-[15px] font-medium gap-x-2">
+          <span>
+            <Phone size={18} />
+          </span>{" "}
+          {locationInfo.phone}
         </p>
       </div>
     </div>
