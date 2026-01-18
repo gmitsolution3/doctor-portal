@@ -5,7 +5,7 @@ const fetcher = (url: string) =>
   axios.get(url).then((res) => res.data.data);
 
 export default function useGetDates(type: string) {
-  const { data, error, isLoading } = useSWR(
+  const { data, error, isLoading, mutate } = useSWR(
     `/doctor-availability/dates?type=${type}`,
     fetcher
   );
@@ -14,5 +14,6 @@ export default function useGetDates(type: string) {
     data,
     isLoading,
     isError: error,
+    refetch: mutate
   };
 }

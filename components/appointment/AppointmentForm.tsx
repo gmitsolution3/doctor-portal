@@ -63,7 +63,6 @@ export default function AppointmentForm({
       const res = await onBook(formattedData);
 
       if (res?.success) {
-        console.log(res);
         Swal.fire({
           title: "Success",
           text: res.message || "Appointment booked successfully!",

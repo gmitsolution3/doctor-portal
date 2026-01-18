@@ -4,12 +4,14 @@ export default function DateLoader() {
   return (
     <Button
       variant="outline"
-      className="w-12 h-14 rounded-t-lg rounded-b-lg border-[#E0E0E0] shadow-none animate-pulse pointer-events-none"
+      className="w-12 h-20 rounded-3xl border-[#E0E0E0] flex flex-col items-center justify-center bg-gray-100 animate-pulse pointer-events-none"
       disabled
     >
-      <div className="bg-gray-200 rounded-full p-2 rounded-full animate-pulse opacity-0">
-        1
-      </div>
+      {/* Day of week skeleton */}
+      <div className="bg-gray-300 h-3 w-8 rounded-full mb-2"></div>
+
+      {/* Date circle skeleton */}
+      <div className="bg-gray-300 w-8 h-8 rounded-full"></div>
     </Button>
   );
 }

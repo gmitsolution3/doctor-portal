@@ -12,6 +12,8 @@ import { ITimeWindow, ITimeSlot, IBookData } from "@/types";
 import AppointmentForm from "./AppointmentForm";
 import usePostBookAppointment from "./../../hooks/usePostBookAppointment";
 
+import { RefreshCw } from "lucide-react";
+
 const monthNames = [
   "January",
   "February",
@@ -39,7 +41,13 @@ export default function BookAppointment() {
   const currentDate = new Date();
   const currentMonthName = monthNames[currentDate.getMonth()];
 
-  const { data, isLoading } = useGetDates("OFFLINE");
+  const {
+    data: dateData,
+    isLoading: isDateLoading,
+    isError: isDateError,
+    refetch: refetchDates,
+  } = useGetDates("OFFLINE");
+
   const { data: timeSlotData, isLoading: isTimeSlotLoading } =
     useGetTimeSlot({
       date: selectedDate,
@@ -50,13 +58,12 @@ export default function BookAppointment() {
 
   const {
     bookAppointment,
-    data: bookedData,
     error,
     isLoading: isBookAppointmentLoading,
   } = usePostBookAppointment();
 
   const dates =
-    data?.dates.map((date: string) => {
+    dateData?.dates?.map((date: string) => {
       const d = new Date(date);
       const currentDayOfWeek = d.toLocaleDateString("en-US", {
         weekday: "short",
@@ -66,7 +73,7 @@ export default function BookAppointment() {
         dayOfWeek: currentDayOfWeek,
       };
     }) || [];
-  const timeWindows = data?.timeWindow || [];
+  const timeWindows = dateData?.timeWindow || [];
   const timeSlots = timeSlotData?.data || [];
 
   const timeWindowForSelectedDate = timeWindows.filter(
@@ -100,7 +107,7 @@ export default function BookAppointment() {
       consultationFee: 750,
     };
 
-   return await bookAppointment(payload);
+    return await bookAppointment(payload);
   };
 
   return (
@@ -115,8 +122,8 @@ export default function BookAppointment() {
           </p>
         </div>
 
-        <div className="flex gap-2 flex-wrap">
-          {isLoading ? (
+        {/* <div className="flex gap-2 flex-wrap">
+          {isDateLoading ? (
             <>
               {Array.from({ length: 7 }).map((_, index) => (
                 <DateLoader key={index} />
@@ -151,19 +158,82 @@ export default function BookAppointment() {
               </Button>
             ))
           )}
+        </div> */}
+
+        <div className="flex gap-2 flex-wrap">
+          {isDateLoading ? (
+            <>
+              {Array.from({ length: 7 }).map((_, index) => (
+                <DateLoader key={index} />
+              ))}
+            </>
+          ) : isDateError ? (
+            <div className="flex items-center justify-center w-full p-4">
+              <div className="text-center">
+                <p className="text-red-500 mb-2">
+                  Failed to load dates
+                </p>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={refetchDates}
+                  className="text-paragraph-secondary"
+                >
+                  <RefreshCw className="h-4 w-4 mr-2" />
+                  Retry
+                </Button>
+              </div>
+            </div>
+          ) : dates.length === 0 ? (
+            <>
+              {Array.from({ length: 7 }).map((_, index) => (
+                <DateLoader key={index} />
+              ))}
+            </>
+          ) : (
+            dates?.map(
+              (data: { date: string; dayOfWeek: string }) => (
+                <Button
+                  key={data.date}
+                  variant="outline"
+                  onClick={() => handleDateClick(data.date)}
+                  className={`w-12 h-20 rounded-3xl font-medium text-sm transition-colors border-[#E0E0E0] flex flex-col ${
+                    selectedDate === data.date
+                      ? "bg-primary hover:bg-primary"
+                      : "hover:bg-transparent"
+                  } shadow-none hover:shadow-md `}
+                >
+                  <span
+                    className={`${selectedDate === data.date ? "text-white" : "text-paragraph-third"}`}
+                  >
+                    {data.dayOfWeek}
+                  </span>
+                  <span
+                    className={`bg-[#F7F7F7] ${
+                      selectedDate === data.date
+                        ? "text-primary"
+                        : "text-paragraph-third"
+                    } p-2 rounded-full`}
+                  >
+                    {getDay(data.date)}
+                  </span>
+                </Button>
+              ),
+            )
+          )}
         </div>
 
         {timeWindowForSelectedDate.length > 0 && (
           <div className="mt-10">
             <div className="flex gap-2 flex-wrap">
-              {isLoading ? (
+              {isDateLoading ? (
                 <>
                   {Array.from({ length: 3 }).map((_, index) => (
                     <TimeLoader key={index} />
                   ))}
                 </>
               ) : (
-                timeWindowForSelectedDate.map((timeWindow: any) => (
+                timeWindowForSelectedDate?.map((timeWindow: any) => (
                   <Button
                     key={timeWindow._id}
                     onClick={() => handleTimeWindowClick(timeWindow)}
