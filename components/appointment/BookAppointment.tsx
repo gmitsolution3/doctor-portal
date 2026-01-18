@@ -130,7 +130,7 @@ export default function BookAppointment({
 
   return (
     <div className="flex items-start justify-between gap-x-10">
-      <div className="basis-2/5">
+      <div className={selectedDate ? "basis-2/5" : "basis-full"}>
         <div className="flex items-center justify-between mb-6">
           <h3 className="text-2xl font-semibold text-heading-primary">
             Select Date
@@ -264,12 +264,14 @@ export default function BookAppointment({
         </div>
       </div>
 
-      <div className="grow-1">
-        <AppointmentForm
-          onBook={handleBook}
-          isBookAppointmentLoading={isBookAppointmentLoading}
-        />
-      </div>
+      {selectedDate && selectedTimeSlot && (
+        <div className="grow-1">
+          <AppointmentForm
+            onBook={handleBook}
+            isBookAppointmentLoading={isBookAppointmentLoading}
+          />
+        </div>
+      )}
     </div>
   );
 }

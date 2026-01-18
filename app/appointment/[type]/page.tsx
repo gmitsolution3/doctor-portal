@@ -1,5 +1,9 @@
-import DoctorIntroduction from "../../../components/appointment/DoctorIntroduction";
-import BookAppointment from "../../../components/appointment/BookAppointment";
+import DoctorIntroduction from "@/components/appointment/DoctorIntroduction";
+import BookAppointment from "@/components/appointment/BookAppointment";
+import { getDoctorInformation } from "@/lib/services/getDoctorInformation";
+import { IDoctorProfile } from "@/types/doctorProfile.type";
+import { Suspense } from "react";
+import DoctorIntroductionLoader from "@/components/reusable/loader/DoctorIntroductionLoader";
 
 export default async function OfflineAppointment({
   params,
@@ -8,24 +12,20 @@ export default async function OfflineAppointment({
 }) {
   const { type: appointmentType } = await params;
 
-  const doctorInfo = {
-    doctorName: "Dr. John Doe",
-    specialty: "Cardiologist",
-    experience: "10 years",
-    bio: "Dr. John Doe is a highly experienced cardiologist specializing in heart health and preventive care.",
-    photoUrl: "https://i.ibb.co.com/LsT3v8v/Rectangle-21.png",
-    consultantFee: 700,
-  };
+  const doctorInformationData = await getDoctorInformation();
+
+  const doctorInformation: IDoctorProfile =
+    doctorInformationData?.data[0] || {};
 
   return (
     <main className="!py-[80px]">
       <div className="max-w-6xl mx-auto">
-        <div>
+        <Suspense fallback={<DoctorIntroductionLoader />}>
           <DoctorIntroduction
-            doctorInfo={doctorInfo}
-            type="Offline"
+            doctorInfo={doctorInformation}
+            type={appointmentType}
           />
-        </div>
+        </Suspense>
 
         <div className="mt-10">
           <BookAppointment appointmentType={appointmentType} />
