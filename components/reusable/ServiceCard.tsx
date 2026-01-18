@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react";
 
 interface IServiceProps {
   service: {
-    id: number;
+    _id: string;
     title: string;
     description: string;
     image: string;

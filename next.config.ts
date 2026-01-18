@@ -9,6 +9,12 @@ const nextConfig: NextConfig = {
         port: "", // Leave empty if default port
         pathname: "/**",
       },
+      {
+        protocol: "https",
+        hostname: "cdn-icons-png.flaticon.com", // Replace with your hostname
+        port: "", // Leave empty if default port
+        pathname: "/**",
+      },
     ],
   },
 };

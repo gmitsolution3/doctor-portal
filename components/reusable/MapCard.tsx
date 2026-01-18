@@ -22,7 +22,7 @@ export default function MapCard({
   posix,
   locationInfo,
 }: IMapPosition) {
-  console.log(locationInfo);
+
   return (
     <div className="bg-white p-2 rounded-lg w-full">
       <div className="w-[100%] h-[500px]">

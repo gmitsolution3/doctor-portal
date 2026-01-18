@@ -4,39 +4,13 @@ import { Button } from "../ui/button";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import ServiceCard from "./../reusable/ServiceCard";
+import { getServices } from "@/lib/services/getServices";
+import ServiceCardLoader from "../reusable/loader/ServiceCardLoader";
+import { Suspense } from "react";
 
-const serviceData = [
-  {
-    id: 1,
-    title: "Fertility Centre",
-    description:
-      "Explore our wide range of medical specialties, led by...",
-    image: "/static/images/service_one.png",
-  },
-  {
-    id: 2,
-    title: "Lithotripsy",
-    description:
-      "Explore our wide range of medical specialties, led by...",
-    image: "/static/images/service_two.png",
-  },
-  {
-    id: 3,
-    title: "Neurology",
-    description:
-      "Explore our wide range of medical specialties, led by...",
-    image: "/static/images/service_three.png",
-  },
-  {
-    id: 4,
-    title: "Cancer Care Centre",
-    description:
-      "Explore our wide range of medical specialties, led by...",
-    image: "/static/images/service_four.png",
-  },
-];
-
-export default function Services() {
+export default async function Services() {
+  const services = await getServices();
+  
   return (
     <section className="py-12 md:py-16 lg:py-20 xl:py-[80px]">
       <Container>
@@ -73,11 +47,16 @@ export default function Services() {
             {/* Service Cards */}
             <div className="w-full lg:basis-1/2 order-1 lg:order-2">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5 mb-6 md:mb-8">
-                {serviceData.map((service) => (
-                  <ServiceCard key={service.id} service={service} />
+                {services?.map((service) => (
+                  <Suspense
+                    key={service._id}
+                    fallback={<ServiceCardLoader />}
+                  >
+                    <ServiceCard service={service} />
+                  </Suspense>
                 ))}
               </div>
-              
+
               <div className="w-full">
                 <Button
                   asChild

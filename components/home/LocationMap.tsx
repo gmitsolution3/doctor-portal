@@ -24,7 +24,7 @@ export default async function LocationMap() {
 
       {/* Map card content */}
       <div className="-z-50 flex flex-col lg:flex-row gap-x-5">
-        {locationList.map((location: IDoctorLocation, i: number) => (
+        {locationList?.map((location: IDoctorLocation, i: number) => (
           <MapCard
             key={i}
             posix={[
