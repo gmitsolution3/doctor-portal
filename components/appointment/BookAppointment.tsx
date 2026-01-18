@@ -30,7 +30,11 @@ const monthNames = [
   "December",
 ];
 
-export default function BookAppointment() {
+export default function BookAppointment({
+  appointmentType,
+}: {
+  appointmentType: string;
+}) {
   const [selectedDate, setSelectedDate] = useState<string | null>(
     null,
   );
@@ -47,21 +51,18 @@ export default function BookAppointment() {
     isLoading: isDateLoading,
     isError: isDateError,
     refetch: refetchDates,
-  } = useGetDates("OFFLINE");
+  } = useGetDates(appointmentType.toUpperCase());
 
   const { data: timeSlotData, isLoading: isTimeSlotLoading } =
     useGetTimeSlot({
       date: selectedDate,
-      type: "OFFLINE",
+      type: appointmentType.toUpperCase(),
       startTime: selectedTimeWindow?.startTime || null,
       endTime: selectedTimeWindow?.endTime || null,
     });
 
-  const {
-    bookAppointment,
-    error,
-    isLoading: isBookAppointmentLoading,
-  } = usePostBookAppointment();
+  const { bookAppointment, isLoading: isBookAppointmentLoading } =
+    usePostBookAppointment();
 
   const dates =
     dateData?.dates?.map((date: string) => {
@@ -101,7 +102,7 @@ export default function BookAppointment() {
   const handleBook = async (data: IBookData) => {
     const payload = {
       ...data,
-      type: "OFFLINE",
+      type: appointmentType.toUpperCase(),
       date: selectedDate,
       startTime: selectedTimeSlot?.start || "",
       endTime: selectedTimeSlot?.end || "",
@@ -114,10 +115,14 @@ export default function BookAppointment() {
       mutate([
         "doctor-time-slots",
         selectedDate,
-        "OFFLINE",
+        appointmentType.toUpperCase(),
         selectedTimeWindow?.startTime || "",
         selectedTimeWindow?.endTime || "",
       ]);
+
+      setSelectedDate(null);
+      setSelectedTimeWindow(null);
+      setSelectedTimeSlot(null);
     }
 
     return res;
@@ -134,44 +139,6 @@ export default function BookAppointment() {
             {currentMonthName} {currentDate.getFullYear()}
           </p>
         </div>
-
-        {/* <div className="flex gap-2 flex-wrap">
-          {isDateLoading ? (
-            <>
-              {Array.from({ length: 7 }).map((_, index) => (
-                <DateLoader key={index} />
-              ))}
-            </>
-          ) : (
-            dates.map((data: { date: string; dayOfWeek: string }) => (
-              <Button
-                key={data.date}
-                variant="outline"
-                onClick={() => handleDateClick(data.date)}
-                className={`w-12 h-20 rounded-3xl font-medium text-sm transition-colors border-[#E0E0E0] flex flex-col ${
-                  selectedDate === data.date
-                    ? "bg-primary hover:bg-primary"
-                    : "hover:bg-transparent"
-                } shadow-none hover:shadow-md `}
-              >
-                <span
-                  className={`${selectedDate === data.date ? "text-white" : "text-paragraph-third"}`}
-                >
-                  {data.dayOfWeek}
-                </span>
-                <span
-                  className={`bg-[#F7F7F7] ${
-                    selectedDate === data.date
-                      ? "text-primary"
-                      : "text-paragraph-third"
-                  } p-2 rounded-full`}
-                >
-                  {getDay(data.date)}
-                </span>
-              </Button>
-            ))
-          )}
-        </div> */}
 
         <div className="flex gap-2 flex-wrap">
           {isDateLoading ? (
@@ -197,11 +164,11 @@ export default function BookAppointment() {
                 </Button>
               </div>
             </div>
-          ) : dates.length === 0 ? (
+          ) : !isDateLoading && dates.length === 0 ? (
             <>
-              {Array.from({ length: 7 }).map((_, index) => (
-                <DateLoader key={index} />
-              ))}
+              <div className="flex items-center justify-center w-full p-4">
+                <p className="text-gray-500">No dates available</p>
+              </div>
             </>
           ) : (
             dates?.map(

@@ -1,7 +1,13 @@
-import DoctorIntroduction from "./../../../components/appointment/DoctorIntroduction";
-import BookAppointment from "./../../../components/appointment/BookAppointment";
+import DoctorIntroduction from "../../../components/appointment/DoctorIntroduction";
+import BookAppointment from "../../../components/appointment/BookAppointment";
 
-export default async function OfflineAppointment() {
+export default async function OfflineAppointment({
+  params,
+}: {
+  params: Promise<{ type: string }>;
+}) {
+  const { type: appointmentType } = await params;
+
   const doctorInfo = {
     doctorName: "Dr. John Doe",
     specialty: "Cardiologist",
@@ -22,7 +28,7 @@ export default async function OfflineAppointment() {
         </div>
 
         <div className="mt-10">
-          <BookAppointment />
+          <BookAppointment appointmentType={appointmentType} />
         </div>
       </div>
     </main>
