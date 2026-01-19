@@ -23,15 +23,23 @@ import {
 } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 import { ITimeWindow } from "@/types";
-import { toast } from "sonner"; // or use your preferred toast library
+import { toast } from "sonner";
 import { TimeScheduleFormData } from "@/components/modal/timeScheduleModal/timeSchedule.schema";
 import { usePostAddTimeSchedule } from "@/hooks/usePostAddTimeSchedule";
+import { BulkScheduleModal } from "@/components/modal/timeScheduleBulkModal/timeScheduleBulk.modal";
+import { BulkScheduleFormData } from "@/components/modal/timeScheduleBulkModal/timeScheduleBulk.schema";
+import { usePostAddTimeScheduleBulk } from "@/hooks/usePostAddTimeScheduleBulk";
 
 export default function TimeSchedule() {
   const [scheduleType, setScheduleType] = useState("OFFLINE");
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isBulkModalOpen, setIsBulkModalOpen] = useState(false);
 
-  const { addTimeSchedule, isLoading: isSubmittingAddTime } = usePostAddTimeSchedule();
+  const { addTimeSchedule, isLoading: isSubmittingAddTime } =
+    usePostAddTimeSchedule();
+
+  const { addTimeScheduleBulk, isLoading: isSubmittingAddTimeBulk } =
+    usePostAddTimeScheduleBulk();
 
   const { data, isLoading, isError, refetch } =
     useGetAllDates(scheduleType);
@@ -41,7 +49,7 @@ export default function TimeSchedule() {
   }, [scheduleType, refetch]);
 
   const handleBulkAddSchedule = () => {
-    console.log("Adding bulk appointments...");
+    setIsBulkModalOpen(true);
   };
 
   const handleAddSchedule = () => {
@@ -56,18 +64,15 @@ export default function TimeSchedule() {
     try {
       const res = await addTimeSchedule(data);
 
-      if(res.success) {
+      if (res.success) {
         toast.success(res.message);
         setIsModalOpen(false);
-        refetch(); 
-      } 
-  
+        refetch();
+      }
     } catch (error) {
       console.error("Error saving schedule:", error);
-      // Safely handle unknown error shape
-      if (error instanceof Error) {
-        toast.error(error.message);
-      } else if (
+
+      if (
         typeof error === "object" &&
         error !== null &&
         "response" in error &&
@@ -77,7 +82,34 @@ export default function TimeSchedule() {
       } else {
         toast.error("An unexpected error occurred");
       }
-    } 
+    }
+  };
+
+  const handleSubmitBulkSchedule = async (
+    data: BulkScheduleFormData,
+  ) => {
+    try {
+      const res = await addTimeScheduleBulk(data);
+
+      if (res.success) {
+        toast.success(res.message);
+        setIsBulkModalOpen(false);
+        refetch();
+      }
+    } catch (error) {
+      console.error("Error saving schedule:", error);
+
+      if (
+        typeof error === "object" &&
+        error !== null &&
+        "response" in error &&
+        (error as any).response?.data?.message
+      ) {
+        toast.error((error as any).response.data.message);
+      } else {
+        toast.error("An unexpected error occurred");
+      }
+    }
   };
 
   return (
@@ -100,7 +132,7 @@ export default function TimeSchedule() {
             <Button
               variant="outline"
               onClick={handleBulkAddSchedule}
-              className="text-paragraph-secondary"
+              className="text-paragraph-primary"
             >
               <Calendar className="mr-2 h-4 w-4" />
               Add Bulk
@@ -222,7 +254,7 @@ export default function TimeSchedule() {
                 size="sm"
                 onClick={() => refetch()}
                 disabled={isLoading}
-                className="text-paragraph-secondary"
+                className="text-paragraph-primary"
               >
                 {isLoading ? (
                   <RefreshCw className="animate-spin" />
@@ -278,6 +310,13 @@ export default function TimeSchedule() {
         onClose={() => setIsModalOpen(false)}
         onSubmit={handleSubmitSchedule}
         isLoading={isSubmittingAddTime}
+      />
+
+      <BulkScheduleModal
+        isOpen={isBulkModalOpen}
+        onClose={() => setIsBulkModalOpen(false)}
+        onSubmit={handleSubmitBulkSchedule}
+        isLoading={isSubmittingAddTimeBulk}
       />
     </main>
   );
