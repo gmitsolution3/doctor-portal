@@ -2,9 +2,9 @@
 
 import Container from "@/components/reusable/Container";
 import useGetAllDates from "@/hooks/useGetAllDates";
-
 import { useState, useEffect } from "react";
 import TimeScheduleTable from "@/components/adminDashboard/timeSchedule/TimeScheduleTable";
+import { TimeScheduleModal } from "@/components/modal/timeScheduleModal/TimeScheduleModal";
 import {
   Card,
   CardContent,
@@ -23,9 +23,15 @@ import {
 } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 import { ITimeWindow } from "@/types";
+import { toast } from "sonner"; // or use your preferred toast library
+import { TimeScheduleFormData } from "@/components/modal/timeScheduleModal/timeSchedule.schema";
+import { usePostAddTimeSchedule } from "@/hooks/usePostAddTimeSchedule";
 
 export default function TimeSchedule() {
   const [scheduleType, setScheduleType] = useState("OFFLINE");
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const { addTimeSchedule, isLoading: isSubmittingAddTime } = usePostAddTimeSchedule();
 
   const { data, isLoading, isError, refetch } =
     useGetAllDates(scheduleType);
@@ -39,11 +45,39 @@ export default function TimeSchedule() {
   };
 
   const handleAddSchedule = () => {
-    console.log("Adding new schedule...");
+    setIsModalOpen(true);
   };
 
   const handleScheduleTypeChange = (value: string) => {
     setScheduleType(value);
+  };
+
+  const handleSubmitSchedule = async (data: TimeScheduleFormData) => {
+    try {
+      const res = await addTimeSchedule(data);
+
+      if(res.success) {
+        toast.success(res.message);
+        setIsModalOpen(false);
+        refetch(); 
+      } 
+  
+    } catch (error) {
+      console.error("Error saving schedule:", error);
+      // Safely handle unknown error shape
+      if (error instanceof Error) {
+        toast.error(error.message);
+      } else if (
+        typeof error === "object" &&
+        error !== null &&
+        "response" in error &&
+        (error as any).response?.data?.message
+      ) {
+        toast.error((error as any).response.data.message);
+      } else {
+        toast.error("An unexpected error occurred");
+      }
+    } 
   };
 
   return (
@@ -237,6 +271,14 @@ export default function TimeSchedule() {
           </CardContent>
         </Card>
       </Container>
+
+      {/* Add the modal */}
+      <TimeScheduleModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        onSubmit={handleSubmitSchedule}
+        isLoading={isSubmittingAddTime}
+      />
     </main>
   );
 }
