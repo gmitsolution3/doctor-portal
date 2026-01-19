@@ -20,7 +20,12 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
-import { MoreHorizontal, Edit, Trash2, Power } from "lucide-react";
+import { MoreHorizontal, Trash2, Power } from "lucide-react";
+import { usePatchToggleDateAvailability } from "@/hooks/usePatchToggleDateAvailability";
+import { useDeleteDateAvailability } from "@/hooks/useDeleteDateAvailability";
+
+import { toast } from "sonner";
+import { mutate } from "swr";
 
 interface Appointment {
   _id: string;
@@ -40,6 +45,36 @@ interface AppointmentsTableProps {
 export default function TimeScheduleTable({
   data,
 }: AppointmentsTableProps) {
+  const { toggleAvailability } = usePatchToggleDateAvailability();
+  const { deleteAvailability } = useDeleteDateAvailability();
+
+  const handleToggleStatus = async (id: string, type: string) => {
+    const res = await toggleAvailability({ id });
+
+    if (res.success) {
+      toast.success(res.message);
+
+      mutate(`/doctor-availability/all-dates?type=${type}`);
+    } else {
+      toast.error("Fail to update status, Try again!");
+    }
+  };
+
+  const handleDeleteAvailability = async (
+    id: string,
+    type: string,
+  ) => {
+    const res = await deleteAvailability({ id });
+
+    if (res.success) {
+      toast.success(res.message);
+
+      mutate(`/doctor-availability/all-dates?type=${type}`);
+    } else {
+      toast.error("Fail to delete availability, Try again!");
+    }
+  };
+
   const columns: ColumnDef<Appointment>[] = [
     {
       accessorKey: "date",
@@ -119,29 +154,9 @@ export default function TimeScheduleTable({
     },
     {
       id: "actions",
+      header: "Actions",
       cell: ({ row }) => {
         const appointment = row.original;
-
-        const handleToggleStatus = () => {
-          console.log(
-            "Toggle status for appointment:",
-            appointment._id,
-          );
-          const newStatus = !appointment.isActive;
-          console.log(`Setting isActive to: ${newStatus}`);
-          // Add your API call to update status here
-          // Example:
-          // updateAppointmentStatus(appointment._id, newStatus);
-        };
-
-        const handleDelete = () => {
-          console.log("Delete appointment:", appointment._id);
-          // Add your delete confirmation and API call here
-          // Example:
-          // if (window.confirm("Are you sure you want to delete this appointment?")) {
-          //   deleteAppointment(appointment._id);
-          // }
-        };
 
         return (
           <DropdownMenu>
@@ -154,7 +169,14 @@ export default function TimeScheduleTable({
             <DropdownMenuContent align="end">
               <DropdownMenuSeparator />
 
-              <DropdownMenuItem onClick={handleToggleStatus}>
+              <DropdownMenuItem
+                onClick={() =>
+                  handleToggleStatus(
+                    appointment._id,
+                    appointment.type,
+                  )
+                }
+              >
                 <Power className="mr-2 h-4 w-4" />
                 <span>
                   {appointment.isActive ? "Disable" : "Enable"}
@@ -164,7 +186,12 @@ export default function TimeScheduleTable({
               <DropdownMenuSeparator />
 
               <DropdownMenuItem
-                onClick={handleDelete}
+                onClick={() =>
+                  handleDeleteAvailability(
+                    appointment._id,
+                    appointment.type,
+                  )
+                }
                 className="text-red-600 focus:text-red-600"
               >
                 <Trash2 className="mr-2 h-4 w-4" />

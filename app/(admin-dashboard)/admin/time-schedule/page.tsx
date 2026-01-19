@@ -1,7 +1,7 @@
 "use client";
 
 import Container from "@/components/reusable/Container";
-import useGetDates from "@/hooks/useGetDates";
+import useGetAllDates from "@/hooks/useGetAllDates";
 
 import { useState, useEffect } from "react";
 import TimeScheduleTable from "@/components/adminDashboard/timeSchedule/TimeScheduleTable";
@@ -28,20 +28,18 @@ export default function TimeSchedule() {
   const [scheduleType, setScheduleType] = useState("OFFLINE");
 
   const { data, isLoading, isError, refetch } =
-    useGetDates(scheduleType);
-
-  const timeWindows = data?.timeWindow || [];
+    useGetAllDates(scheduleType);
 
   useEffect(() => {
     refetch();
   }, [scheduleType, refetch]);
 
-  const handleBulkAddAppointment = () => {
+  const handleBulkAddSchedule = () => {
     console.log("Adding bulk appointments...");
   };
 
-  const handleAddAppointment = () => {
-    console.log("Adding new appointment...");
+  const handleAddSchedule = () => {
+    console.log("Adding new schedule...");
   };
 
   const handleScheduleTypeChange = (value: string) => {
@@ -61,13 +59,14 @@ export default function TimeSchedule() {
             </p>
           </div>
           <div className="flex items-center gap-2">
-            <Button onClick={handleAddAppointment}>
+            <Button onClick={handleAddSchedule}>
               <Plus className="mr-2 h-4 w-4" />
-              Add Appointment
+              Add Time Schedule
             </Button>
             <Button
               variant="outline"
-              onClick={handleBulkAddAppointment}
+              onClick={handleBulkAddSchedule}
+              className="text-paragraph-secondary"
             >
               <Calendar className="mr-2 h-4 w-4" />
               Add Bulk
@@ -85,7 +84,11 @@ export default function TimeSchedule() {
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">
-                {timeWindows.length}
+                {isLoading ? (
+                  <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary"></div>
+                ) : (
+                  data?.length
+                )}
               </div>
             </CardContent>
           </Card>
@@ -97,10 +100,11 @@ export default function TimeSchedule() {
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">
-                {
-                  timeWindows.filter((a: ITimeWindow) => a.isActive)
-                    .length
-                }
+                {isLoading ? (
+                  <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary"></div>
+                ) : (
+                  data?.filter((a: ITimeWindow) => a.isActive).length
+                )}
               </div>
             </CardContent>
           </Card>
@@ -133,11 +137,13 @@ export default function TimeSchedule() {
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">
-                {
-                  timeWindows.filter(
+                {isLoading ? (
+                  <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary"></div>
+                ) : (
+                  data?.filter(
                     (a: ITimeWindow) => new Date(a.date) > new Date(),
                   ).length
-                }
+                )}
               </div>
             </CardContent>
           </Card>
@@ -149,7 +155,7 @@ export default function TimeSchedule() {
               <CardTitle>All Schedules</CardTitle>
               <CardDescription className="mt-2">
                 View and manage time schedule for appointment slots.
-                Total: {timeWindows.length} schedules
+                Total: {data?.length} schedules
               </CardDescription>
             </div>
 
@@ -212,7 +218,7 @@ export default function TimeSchedule() {
                   Try Again
                 </Button>
               </div>
-            ) : timeWindows.length === 0 ? (
+            ) : data.length === 0 ? (
               <div className="flex flex-col items-center justify-center h-64 space-y-4">
                 <div className="rounded-full h-12 w-12 bg-gray-100 flex items-center justify-center">
                   <Calendar className="h-6 w-6 text-gray-400" />
@@ -220,13 +226,13 @@ export default function TimeSchedule() {
                 <p className="text-muted-foreground">
                   No {scheduleType.toLowerCase()} schedules found
                 </p>
-                <Button onClick={handleAddAppointment}>
+                <Button onClick={handleAddSchedule}>
                   <Plus className="mr-2 h-4 w-4" />
-                  Add {scheduleType} Appointment
+                  Add {scheduleType} Time Schedule
                 </Button>
               </div>
             ) : (
-              <TimeScheduleTable data={timeWindows} />
+              <TimeScheduleTable data={data} />
             )}
           </CardContent>
         </Card>

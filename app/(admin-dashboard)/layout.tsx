@@ -4,6 +4,7 @@ import "../globals.css";
 import { SidebarProvider } from "@/components/ui/sidebar";
 import { DashboardSidebar } from '@/components/adminDashboard/DashboardSidebar';
 import { DashboardHeader } from '@/components/adminDashboard/DashboardHeader';
+import { Toaster } from "sonner";
 
 const poppins = Poppins({
   weight: [
@@ -45,6 +46,7 @@ export default function AdminDashboardLayout({
             </div>
           </div>
         </SidebarProvider>
+        <Toaster position="top-right" richColors closeButton />
       </body>
     </html>
   );
