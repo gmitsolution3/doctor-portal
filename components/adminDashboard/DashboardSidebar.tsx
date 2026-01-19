@@ -27,6 +27,7 @@ import {
   Bell,
   PieChart,
   UserCircle,
+  CalendarCheck,
 } from "lucide-react";
 import {
   Avatar,
@@ -50,7 +51,7 @@ const managementItems = [
   {
     title: "Time Schedule",
     url: "/admin/time-schedule",
-    icon: Stethoscope,
+    icon: CalendarCheck,
   },
   { title: "Doctors", url: "/doctors", icon: Stethoscope },
   { title: "Messages", url: "/messages", icon: MessageSquare },
@@ -103,8 +104,8 @@ export function DashboardSidebar() {
                     <NavLink
                       href={item.url}
                       exact={item.url === "/admin"}
-                      className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sidebar-foreground transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
-                      activeClassName="bg-primary text-white font-medium"
+                      className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sidebar-foreground transition-colors hover:bg-primary/10 hover:text-primary"
+                      activeClassName="bg-primary/10 text-primary font-medium"
                     >
                       <item.icon className="h-5 w-5 shrink-0" />
                       {!isCollapsed && <span>{item.title}</span>}
@@ -127,8 +128,8 @@ export function DashboardSidebar() {
                   <SidebarMenuButton asChild tooltip={item.title}>
                     <NavLink
                       href={item.url}
-                      className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sidebar-foreground transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
-                      activeClassName="bg-primary text-white font-medium"
+                      className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sidebar-foreground transition-colors hover:bg-primary/10 hover:text-primary"
+                      activeClassName="bg-primary/10 text-primary font-medium"
                     >
                       <item.icon className="h-5 w-5 shrink-0" />
                       {!isCollapsed && <span>{item.title}</span>}
