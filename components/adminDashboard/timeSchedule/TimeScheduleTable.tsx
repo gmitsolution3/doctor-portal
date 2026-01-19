@@ -1,4 +1,3 @@
-import * as React from "react";
 import {
   ColumnDef,
   flexRender,
@@ -13,6 +12,15 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Button } from "@/components/ui/button";
+import { MoreHorizontal, Edit, Trash2, Power } from "lucide-react";
 
 interface Appointment {
   _id: string;
@@ -29,7 +37,9 @@ interface AppointmentsTableProps {
   data: Appointment[];
 }
 
-export default function TimeScheduleTable({ data }: AppointmentsTableProps) {
+export default function TimeScheduleTable({
+  data,
+}: AppointmentsTableProps) {
   const columns: ColumnDef<Appointment>[] = [
     {
       accessorKey: "date",
@@ -112,15 +122,56 @@ export default function TimeScheduleTable({ data }: AppointmentsTableProps) {
       cell: ({ row }) => {
         const appointment = row.original;
 
+        const handleToggleStatus = () => {
+          console.log(
+            "Toggle status for appointment:",
+            appointment._id,
+          );
+          const newStatus = !appointment.isActive;
+          console.log(`Setting isActive to: ${newStatus}`);
+          // Add your API call to update status here
+          // Example:
+          // updateAppointmentStatus(appointment._id, newStatus);
+        };
+
+        const handleDelete = () => {
+          console.log("Delete appointment:", appointment._id);
+          // Add your delete confirmation and API call here
+          // Example:
+          // if (window.confirm("Are you sure you want to delete this appointment?")) {
+          //   deleteAppointment(appointment._id);
+          // }
+        };
+
         return (
-          <button
-            onClick={() =>
-              console.log("Edit appointment:", appointment._id)
-            }
-            className="text-blue-600 hover:text-blue-900"
-          >
-            Edit
-          </button>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" className="h-8 w-8 p-0">
+                <span className="sr-only">Open menu</span>
+                <MoreHorizontal className="h-4 w-4" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuSeparator />
+
+              <DropdownMenuItem onClick={handleToggleStatus}>
+                <Power className="mr-2 h-4 w-4" />
+                <span>
+                  {appointment.isActive ? "Disable" : "Enable"}
+                </span>
+              </DropdownMenuItem>
+
+              <DropdownMenuSeparator />
+
+              <DropdownMenuItem
+                onClick={handleDelete}
+                className="text-red-600 focus:text-red-600"
+              >
+                <Trash2 className="mr-2 h-4 w-4" />
+                <span>Delete</span>
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         );
       },
     },
