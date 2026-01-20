@@ -1,7 +1,7 @@
 "use client";
 
 import Container from "@/components/reusable/Container";
-import useGetAllDates from "@/hooks/useGetAllDates";
+import useGetAllDates from "@/hooks/adminDashboard/timeSchedule/useGetAllDates";
 import { useState, useEffect } from "react";
 import TimeScheduleTable from "@/components/adminDashboard/timeSchedule/TimeScheduleTable";
 import { TimeScheduleModal } from "@/components/modal/timeScheduleModal/TimeScheduleModal";
@@ -25,10 +25,10 @@ import { Badge } from "@/components/ui/badge";
 import { ITimeWindow } from "@/types";
 import { toast } from "sonner";
 import { TimeScheduleFormData } from "@/components/modal/timeScheduleModal/timeSchedule.schema";
-import { usePostAddTimeSchedule } from "@/hooks/usePostAddTimeSchedule";
+import { usePostAddTimeSchedule } from "@/hooks/adminDashboard/timeSchedule/usePostAddTimeSchedule";
 import { BulkScheduleModal } from "@/components/modal/timeScheduleBulkModal/timeScheduleBulk.modal";
 import { BulkScheduleFormData } from "@/components/modal/timeScheduleBulkModal/timeScheduleBulk.schema";
-import { usePostAddTimeScheduleBulk } from "@/hooks/usePostAddTimeScheduleBulk";
+import { usePostAddTimeScheduleBulk } from "@/hooks/adminDashboard/timeSchedule/usePostAddTimeScheduleBulk";
 
 export default function TimeSchedule() {
   const [scheduleType, setScheduleType] = useState("OFFLINE");
@@ -115,24 +115,29 @@ export default function TimeSchedule() {
   return (
     <main>
       <Container>
-        <div className="flex items-center justify-between mb-6">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between mb-6">
           <div>
-            <h1 className="text-3xl font-bold tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
               Time Schedule Dashboard
             </h1>
-            <p className="text-muted-foreground">
+            <p className="text-sm sm:text-base text-muted-foreground">
               Manage time schedule for all appointment slots
             </p>
           </div>
-          <div className="flex items-center gap-2">
-            <Button onClick={handleAddSchedule}>
+
+          <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+            <Button
+              className="w-full sm:w-auto"
+              onClick={() => setIsModalOpen(true)}
+            >
               <Plus className="mr-2 h-4 w-4" />
               Add Time Schedule
             </Button>
+
             <Button
               variant="outline"
-              onClick={handleBulkAddSchedule}
-              className="text-paragraph-primary"
+              className="w-full sm:w-auto text-paragraph-primary"
+              onClick={() => setIsBulkModalOpen(true)}
             >
               <Calendar className="mr-2 h-4 w-4" />
               Add Bulk
@@ -149,7 +154,7 @@ export default function TimeSchedule() {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">
+              <div className="text-4xl font-bold">
                 {isLoading ? (
                   <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary"></div>
                 ) : (
@@ -165,7 +170,7 @@ export default function TimeSchedule() {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">
+              <div className="text-4xl font-bold">
                 {isLoading ? (
                   <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary"></div>
                 ) : (
@@ -202,7 +207,7 @@ export default function TimeSchedule() {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">
+              <div className="text-4xl font-bold">
                 {isLoading ? (
                   <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary"></div>
                 ) : (
