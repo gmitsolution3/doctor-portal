@@ -52,6 +52,7 @@ interface Appointment {
 interface AppointmentsTableProps {
   data: Appointment[];
   onViewDetails: (appointment: Appointment) => void;
+  onChangeStatus?: (appointment: Appointment) => void;
 }
 
 const calculateAge = (dateOfBirth: string) => {
@@ -73,8 +74,9 @@ const calculateAge = (dateOfBirth: string) => {
 export default function AdminAppointmentsTable({
   data,
   onViewDetails,
+  onChangeStatus,
 }: AppointmentsTableProps) {
-  const { changeAppointmentStatus, isLoading } =
+  const { changeAppointmentStatus } =
     usePatchUpdateAppointmentStatus();
 
   const handleCancelAppointment = async (id: string) => {
@@ -295,7 +297,9 @@ export default function AdminAppointmentsTable({
         };
 
         const handleChangeStatus = () => {
-          console.log("Change status:", appointment._id);
+          if (onChangeStatus) {
+            onChangeStatus(appointment);
+          }
         };
 
         const handleCancel = () => {

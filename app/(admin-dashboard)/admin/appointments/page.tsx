@@ -21,6 +21,7 @@ import {
 import AdminAppointmentsTable from "@/components/adminDashboard/appointments/AdminAppointmentsTable";
 import { useGetAllAppointments } from "@/hooks/adminDashboard/appointments/useGetAllAppointments";
 import AdminAppointmentDetailModal from "@/components/modal/adminAppointmentDetailModal/AdminAppointmentDetailModal";
+import AdminAppointmentChangeStatusModal from "./../../../../components/modal/adminAppointmentDetailModal/AdminAppointmentStatusChangeModal";
 
 interface Appointment {
   _id: string;
@@ -51,6 +52,10 @@ export default function AppointmentsPage() {
   const [selectedAppointment, setSelectedAppointment] =
     useState<Appointment | null>(null);
   const [isDetailModalOpen, setIsDetailModalOpen] = useState(false);
+
+  const [appointmentForStatusChange, setAppointmentForStatusChange] =
+    useState<Appointment | null>(null);
+  const [isStatusModalOpen, setIsStatusModalOpen] = useState(false);
 
   let isPaidStatus =
     paymentStatus === "ALL"
@@ -94,6 +99,12 @@ export default function AppointmentsPage() {
     setSelectedAppointment(appointment);
     setIsDetailModalOpen(true);
   };
+
+  const handleChangeStatusClick = (appointment: Appointment) => {
+    setAppointmentForStatusChange(appointment);
+    setIsStatusModalOpen(true);
+  };
+
 
   return (
     <main>
@@ -288,6 +299,7 @@ export default function AppointmentsPage() {
               <AdminAppointmentsTable
                 data={appointments}
                 onViewDetails={handleViewDetails}
+                onChangeStatus={handleChangeStatusClick}
               />
             )}
           </CardContent>
@@ -301,6 +313,15 @@ export default function AppointmentsPage() {
           setSelectedAppointment(null);
         }}
         appointment={selectedAppointment}
+      />
+
+      <AdminAppointmentChangeStatusModal
+        isOpen={isStatusModalOpen}
+        onClose={() => {
+          setIsStatusModalOpen(false);
+          setAppointmentForStatusChange(null);
+        }}
+        appointment={appointmentForStatusChange}
       />
     </main>
   );
