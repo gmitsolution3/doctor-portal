@@ -13,7 +13,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { RefreshCw, Plus, Calendar } from "lucide-react";
+import { RefreshCw, Plus, Calendar, Filter } from "lucide-react";
 import {
   Select,
   SelectContent,
@@ -236,7 +236,10 @@ export default function TimeSchedule() {
                 onValueChange={handleScheduleTypeChange}
               >
                 <SelectTrigger className="w-full sm:w-[180px]">
-                  <SelectValue placeholder="Select type" />
+                  <div className="flex items-center gap-2">
+                    <Filter className="h-4 w-4" />
+                    <SelectValue placeholder="Select type" />
+                  </div>
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="OFFLINE">
@@ -309,7 +312,7 @@ export default function TimeSchedule() {
         </Card>
       </Container>
 
-      {/* Add the modal */}
+      {/* Add schedule modal */}
       <TimeScheduleModal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
@@ -317,6 +320,7 @@ export default function TimeSchedule() {
         isLoading={isSubmittingAddTime}
       />
 
+      {/* Add bulk schedule modal */}
       <BulkScheduleModal
         isOpen={isBulkModalOpen}
         onClose={() => setIsBulkModalOpen(false)}

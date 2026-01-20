@@ -22,16 +22,13 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
-import {
-  MoreHorizontal,
-  Eye,
-  Calendar,
-  RefreshCw,
-  X,
-} from "lucide-react";
+import { MoreHorizontal, Eye, RefreshCw, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { format } from "date-fns";
 import { to12Hour } from "@/lib/timeFormater";
+import { usePatchUpdateAppointmentStatus } from "./../../../hooks/adminDashboard/appointments/usePatchUpdateAppointmentStatus";
+import { toast } from "sonner";
+import { mutate } from "swr";
 
 interface Appointment {
   _id: string;
@@ -57,24 +54,42 @@ interface AppointmentsTableProps {
   onViewDetails: (appointment: Appointment) => void;
 }
 
+const calculateAge = (dateOfBirth: string) => {
+  const dob = new Date(dateOfBirth);
+  const today = new Date();
+  let age = today.getFullYear() - dob.getFullYear();
+  const monthDiff = today.getMonth() - dob.getMonth();
+
+  if (
+    monthDiff < 0 ||
+    (monthDiff === 0 && today.getDate() < dob.getDate())
+  ) {
+    age--;
+  }
+
+  return age;
+};
+
 export default function AdminAppointmentsTable({
   data,
   onViewDetails,
 }: AppointmentsTableProps) {
-  const calculateAge = (dateOfBirth: string) => {
-    const dob = new Date(dateOfBirth);
-    const today = new Date();
-    let age = today.getFullYear() - dob.getFullYear();
-    const monthDiff = today.getMonth() - dob.getMonth();
+  const { changeAppointmentStatus, isLoading } =
+    usePatchUpdateAppointmentStatus();
 
-    if (
-      monthDiff < 0 ||
-      (monthDiff === 0 && today.getDate() < dob.getDate())
-    ) {
-      age--;
+  const handleCancelAppointment = async (id: string) => {
+    const res = await changeAppointmentStatus({
+      id,
+      status: "CANCELLED",
+    });
+
+    if (res.success) {
+      toast.success(res.message);
+      mutate(
+        (key) =>
+          typeof key === "string" && key.startsWith("/appointment"),
+      );
     }
-
-    return age;
   };
 
   // Define columns
@@ -283,12 +298,8 @@ export default function AdminAppointmentsTable({
           console.log("Change status:", appointment._id);
         };
 
-        const handleReschedule = () => {
-          console.log("Reschedule:", appointment._id);
-        };
-
         const handleCancel = () => {
-          console.log("Cancel appointment:", appointment._id);
+          handleCancelAppointment(appointment._id);
         };
 
         return (
@@ -307,10 +318,6 @@ export default function AdminAppointmentsTable({
               <DropdownMenuItem onClick={handleChangeStatus}>
                 <RefreshCw className="mr-2 h-4 w-4" />
                 Change Status
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={handleReschedule}>
-                <Calendar className="mr-2 h-4 w-4" />
-                Reschedule
               </DropdownMenuItem>
               <DropdownMenuItem
                 onClick={handleCancel}

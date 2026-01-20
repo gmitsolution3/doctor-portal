@@ -318,8 +318,8 @@ export default function AdminAppointmentDetailModal({
               <span className="text-sm font-medium block mb-2">
                 Problem Description:
               </span>
-              <div className="bg-gray-50 p-4 rounded-lg border">
-                <p className="text-sm whitespace-pre-wrap">
+              <div className="bg-gray-50  p-4 rounded-lg border">
+                <p className="text-sm whitespace-pre-wrap dark:text-black">
                   {appointment.patientProblem}
                 </p>
               </div>
