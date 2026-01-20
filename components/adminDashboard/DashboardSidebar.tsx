@@ -37,7 +37,7 @@ import {
 
 const mainMenuItems = [
   { title: "Dashboard", url: "/admin", icon: LayoutDashboard },
-  { title: "Appointments", url: "/appointments", icon: Calendar },
+  { title: "Appointments", url: "/admin/appointments", icon: Calendar },
   { title: "Patients", url: "/patients", icon: Users },
   { title: "Medical Records", url: "/records", icon: FileText },
   {
