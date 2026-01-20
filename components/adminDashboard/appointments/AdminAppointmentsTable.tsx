@@ -31,6 +31,7 @@ import {
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { format } from "date-fns";
+import { to12Hour } from "@/lib/timeFormater";
 
 interface Appointment {
   _id: string;
@@ -46,29 +47,20 @@ interface Appointment {
   patientDateOfBirth: string;
   patientProblem: string;
   consultationFee: number;
+  isPaid: boolean;
   createdAt: string;
   updatedAt: string;
 }
 
 interface AppointmentsTableProps {
   data: Appointment[];
+  onViewDetails: (appointment: Appointment) => void;
 }
 
 export default function AdminAppointmentsTable({
   data,
+  onViewDetails,
 }: AppointmentsTableProps) {
-  // Helper functions
-  const formatTime = (time24: string) => {
-    const [hourStr, minuteStr] = time24.split(":");
-    const hour = parseInt(hourStr, 10);
-    const minute = parseInt(minuteStr, 10);
-
-    const period = hour >= 12 ? "PM" : "AM";
-    const displayHour = hour % 12 || 12;
-
-    return `${displayHour}:${minute.toString().padStart(2, "0")} ${period}`;
-  };
-
   const calculateAge = (dateOfBirth: string) => {
     const dob = new Date(dateOfBirth);
     const today = new Date();
@@ -98,8 +90,8 @@ export default function AdminAppointmentsTable({
               {format(new Date(appointment.date), "MMM dd, yyyy")}
             </span>
             <span className="text-sm text-muted-foreground">
-              {formatTime(appointment.startTime)} -{" "}
-              {formatTime(appointment.endTime)}
+              {to12Hour(appointment.startTime)} -{" "}
+              {to12Hour(appointment.endTime)}
             </span>
           </div>
         );
@@ -277,11 +269,14 @@ export default function AdminAppointmentsTable({
     },
     {
       id: "actions",
+      header: "Actions",
       cell: ({ row }) => {
         const appointment = row.original;
 
         const handleViewDetails = () => {
-          console.log("View details:", appointment._id);
+          if (onViewDetails) {
+            onViewDetails(appointment);
+          }
         };
 
         const handleChangeStatus = () => {

@@ -20,6 +20,7 @@ import {
 } from "@/components/ui/select";
 import AdminAppointmentsTable from "@/components/adminDashboard/appointments/AdminAppointmentsTable";
 import { useGetAllAppointments } from "@/hooks/adminDashboard/appointments/useGetAllAppointments";
+import AdminAppointmentDetailModal from "@/components/modal/adminAppointmentDetailModal/AdminAppointmentDetailModal";
 
 interface Appointment {
   _id: string;
@@ -47,9 +48,16 @@ export default function AppointmentsPage() {
     useState<string>("ALL");
   const [paymentStatus, setPaymentStatus] = useState<string>("ALL");
 
-  let isPaidStatus = paymentStatus === "ALL" ? "" : paymentStatus === "PAID" ? true : false;
-  
-  console.log("paid status:", isPaidStatus);
+  const [selectedAppointment, setSelectedAppointment] =
+    useState<Appointment | null>(null);
+  const [isDetailModalOpen, setIsDetailModalOpen] = useState(false);
+
+  let isPaidStatus =
+    paymentStatus === "ALL"
+      ? ""
+      : paymentStatus === "PAID"
+        ? true
+        : false;
 
   const {
     data: appointments = [],
@@ -76,7 +84,15 @@ export default function AppointmentsPage() {
       .length || 0;
 
   const handleRefresh = () => {
+    setAppointmentType("ALL");
+    setAppointmentStatus("ALL");
+    setPaymentStatus("ALL");
     refetch();
+  };
+
+  const handleViewDetails = (appointment: Appointment) => {
+    setSelectedAppointment(appointment);
+    setIsDetailModalOpen(true);
   };
 
   return (
@@ -269,11 +285,23 @@ export default function AppointmentsPage() {
                 </p>
               </div>
             ) : (
-              <AdminAppointmentsTable data={appointments} />
+              <AdminAppointmentsTable
+                data={appointments}
+                onViewDetails={handleViewDetails}
+              />
             )}
           </CardContent>
         </Card>
       </Container>
+
+      <AdminAppointmentDetailModal
+        isOpen={isDetailModalOpen}
+        onClose={() => {
+          setIsDetailModalOpen(false);
+          setSelectedAppointment(null);
+        }}
+        appointment={selectedAppointment}
+      />
     </main>
   );
 }

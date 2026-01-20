@@ -25,6 +25,7 @@ import { usePatchToggleDateAvailability } from "@/hooks/adminDashboard/timeSched
 import { useDeleteDateAvailability } from "@/hooks/adminDashboard/timeSchedule/useDeleteDateAvailability";
 import { toast } from "sonner";
 import { mutate } from "swr";
+import { to12Hour } from "@/lib/timeFormater";
 
 interface Appointment {
   _id: string;
@@ -38,12 +39,6 @@ interface Appointment {
 
 interface Props {
   data: Appointment[];
-}
-
-function formatTime(time: string) {
-  const [h, m] = time.split(":").map(Number);
-  const period = h >= 12 ? "PM" : "AM";
-  return `${h % 12 || 12}:${m.toString().padStart(2, "0")} ${period}`;
 }
 
 function ActionMenu({ item, onToggle, onDelete }: any) {
@@ -109,12 +104,12 @@ export default function TimeScheduleTable({ data }: Props) {
     {
       accessorKey: "startTime",
       header: "Start",
-      cell: ({ row }) => formatTime(row.getValue("startTime")),
+      cell: ({ row }) => to12Hour(row.getValue("startTime")),
     },
     {
       accessorKey: "endTime",
       header: "End",
-      cell: ({ row }) => formatTime(row.getValue("endTime")),
+      cell: ({ row }) => to12Hour(row.getValue("endTime")),
     },
     {
       accessorKey: "type",
@@ -221,8 +216,8 @@ export default function TimeScheduleTable({ data }: Props) {
             </div>
 
             <div className="text-sm text-muted-foreground">
-              {formatTime(item.startTime)} –{" "}
-              {formatTime(item.endTime)}
+              {to12Hour(item.startTime)} –{" "}
+              {to12Hour(item.endTime)}
             </div>
 
             <div className="flex items-center justify-between">
