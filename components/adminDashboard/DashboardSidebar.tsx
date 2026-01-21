@@ -42,7 +42,7 @@ const mainMenuItems = [
   { title: "Medical Records", url: "/records", icon: FileText },
   {
     title: "Prescriptions",
-    url: "/prescriptions",
+    url: "/admin/prescription",
     icon: ClipboardList,
   },
 ];

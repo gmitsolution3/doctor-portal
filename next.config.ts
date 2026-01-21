@@ -15,6 +15,12 @@ const nextConfig: NextConfig = {
         port: "", // Leave empty if default port
         pathname: "/**",
       },
+      {
+        protocol: "https",
+        hostname: "res.cloudinary.com", // Replace with your hostname
+        port: "", // Leave empty if default port
+        pathname: "/**",
+      },
     ],
   },
 };

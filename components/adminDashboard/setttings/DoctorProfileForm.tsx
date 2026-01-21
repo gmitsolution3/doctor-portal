@@ -35,7 +35,7 @@ import ProfessionalInfoTab from "./tabs/ProfessionalInfoTab";
 import LocationTab from "./tabs/LocationTab";
 import ScheduleTab from "./tabs/ScheduleTab";
 import SocialMediaTab from "./tabs/SocialMediaTab";
-import { usePatchUpdateDoctorProfile } from "./../../../hooks/adminDashboard/settings/usePatchUpdateDoctorProfile";
+import { usePatchUpdateDoctorProfile } from "@/hooks/adminDashboard/settings/usePatchUpdateDoctorProfile";
 import { toast } from "sonner";
 import { mutate } from "swr";
 
@@ -123,8 +123,6 @@ const DoctorProfileForm = forwardRef<
       toast.success(res.message);
       mutate("/doctor-profile");
     }
-
-    console.log(res);
   }
 
   useImperativeHandle(ref, () => ({
