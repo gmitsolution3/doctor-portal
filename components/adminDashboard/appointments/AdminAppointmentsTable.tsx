@@ -22,7 +22,13 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
-import { MoreHorizontal, Eye, RefreshCw, X } from "lucide-react";
+import {
+  MoreHorizontal,
+  Eye,
+  RefreshCw,
+  X,
+  Calendar,
+} from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { format } from "date-fns";
 import { to12Hour } from "@/lib/timeFormater";
@@ -53,6 +59,7 @@ interface AppointmentsTableProps {
   data: Appointment[];
   onViewDetails: (appointment: Appointment) => void;
   onChangeStatus?: (appointment: Appointment) => void;
+  onReschedule?: (appointment: Appointment) => void;
 }
 
 const calculateAge = (dateOfBirth: string) => {
@@ -75,6 +82,7 @@ export default function AdminAppointmentsTable({
   data,
   onViewDetails,
   onChangeStatus,
+  onReschedule
 }: AppointmentsTableProps) {
   const { changeAppointmentStatus } =
     usePatchUpdateAppointmentStatus();
@@ -296,6 +304,12 @@ export default function AdminAppointmentsTable({
           }
         };
 
+        const handleReschedule = () => {
+          if (onReschedule) {
+            onReschedule(appointment);
+          }
+        };
+
         const handleChangeStatus = () => {
           if (onChangeStatus) {
             onChangeStatus(appointment);
@@ -318,6 +332,10 @@ export default function AdminAppointmentsTable({
               <DropdownMenuItem onClick={handleViewDetails}>
                 <Eye className="mr-2 h-4 w-4" />
                 View Details
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={handleReschedule}>
+                <Calendar className="mr-2 h-4 w-4" />
+                Reschedule
               </DropdownMenuItem>
               <DropdownMenuItem onClick={handleChangeStatus}>
                 <RefreshCw className="mr-2 h-4 w-4" />

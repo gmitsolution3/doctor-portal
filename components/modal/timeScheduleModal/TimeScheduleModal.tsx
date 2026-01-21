@@ -81,7 +81,6 @@ export function TimeScheduleModal({
   }, [form]);
 
   const handleSubmit = async (data: TimeScheduleFormData) => {
-
     await onSubmit(data);
     form.reset();
   };
@@ -143,7 +142,14 @@ export function TimeScheduleModal({
                               date ? format(date, "yyyy-MM-dd") : "",
                             )
                           }
-                          disabled={(date) => date < new Date()}
+                          disabled={(date) =>
+                            date <
+                            new Date(
+                              new Date().setDate(
+                                new Date().getDate() - 1,
+                              ),
+                            )
+                          }
                           initialFocus
                         />
                       </PopoverContent>

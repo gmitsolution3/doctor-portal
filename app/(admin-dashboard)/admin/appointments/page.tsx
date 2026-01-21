@@ -22,6 +22,7 @@ import AdminAppointmentsTable from "@/components/adminDashboard/appointments/Adm
 import { useGetAllAppointments } from "@/hooks/adminDashboard/appointments/useGetAllAppointments";
 import AdminAppointmentDetailModal from "@/components/modal/adminAppointmentDetailModal/AdminAppointmentDetailModal";
 import AdminAppointmentChangeStatusModal from "./../../../../components/modal/adminAppointmentDetailModal/AdminAppointmentStatusChangeModal";
+import RescheduleModal from "@/components/modal/adminAppointmentDetailModal/RescheduleModal";
 
 interface Appointment {
   _id: string;
@@ -57,6 +58,11 @@ export default function AppointmentsPage() {
     useState<Appointment | null>(null);
   const [isStatusModalOpen, setIsStatusModalOpen] = useState(false);
 
+  const [appointmentForReschedule, setAppointmentForReschedule] =
+    useState<Appointment | null>(null);
+  const [isRescheduleModalOpen, setIsRescheduleModalOpen] =
+    useState(false);
+
   let isPaidStatus =
     paymentStatus === "ALL"
       ? ""
@@ -78,7 +84,7 @@ export default function AppointmentsPage() {
   const totalAppointments = appointments?.length || 0;
   const totalRevenue =
     appointments?.reduce(
-      (sum: number, app: Appointment) => sum + app.consultationFee,
+      (sum: number, app: Appointment) => sum + (app.isPaid ? app.consultationFee : 0),
       0,
     ) || 0;
   const onlineAppointments =
@@ -105,6 +111,43 @@ export default function AppointmentsPage() {
     setIsStatusModalOpen(true);
   };
 
+  const handleRescheduleClick = (appointment: Appointment) => {
+    setAppointmentForReschedule(appointment);
+    setIsRescheduleModalOpen(true);
+  };
+
+  const handleRescheduleSubmit = async (
+    appointmentId: string,
+    newDate: string,
+    newStartTime: string,
+    newEndTime: string,
+    notes?: string,
+  ) => {
+    try {
+      // Call your API to reschedule
+      // await rescheduleAppointment(appointmentId, newDate, newStartTime, newEndTime, notes);
+      console.log(
+        "Rescheduling appointment:",
+        appointmentId,
+        "to",
+        newDate,
+        newStartTime,
+        newEndTime,
+        "notes:",
+        notes,
+      );
+
+      // Refresh the data
+      refetch();
+
+      // Show success message
+      // toast.success("Appointment rescheduled successfully");
+    } catch (error) {
+      console.error("Failed to reschedule appointment:", error);
+      // toast.error("Failed to reschedule appointment");
+      throw error;
+    }
+  };
 
   return (
     <main>
@@ -300,12 +343,14 @@ export default function AppointmentsPage() {
                 data={appointments}
                 onViewDetails={handleViewDetails}
                 onChangeStatus={handleChangeStatusClick}
+                onReschedule={handleRescheduleClick}
               />
             )}
           </CardContent>
         </Card>
       </Container>
 
+      {/* Appointment detail modal */}
       <AdminAppointmentDetailModal
         isOpen={isDetailModalOpen}
         onClose={() => {
@@ -315,6 +360,7 @@ export default function AppointmentsPage() {
         appointment={selectedAppointment}
       />
 
+      {/* Appointment status update modal */}
       <AdminAppointmentChangeStatusModal
         isOpen={isStatusModalOpen}
         onClose={() => {
@@ -322,6 +368,17 @@ export default function AppointmentsPage() {
           setAppointmentForStatusChange(null);
         }}
         appointment={appointmentForStatusChange}
+      />
+
+      {/* Reschedule modal */}
+      <RescheduleModal
+        isOpen={isRescheduleModalOpen}
+        onClose={() => {
+          setIsRescheduleModalOpen(false);
+          setAppointmentForReschedule(null);
+        }}
+        appointment={appointmentForReschedule}
+        onSubmit={handleRescheduleSubmit}
       />
     </main>
   );

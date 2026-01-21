@@ -19,7 +19,6 @@ import {
   CreditCard,
   FileText,
   X,
-  Printer,
   CheckCircle,
   XCircle,
 } from "lucide-react";
@@ -147,12 +146,6 @@ export default function AdminAppointmentDetailModal({
         {config.label}
       </Badge>
     );
-  };
-
-  const handleCancel = () => {
-    // Implement cancel functionality
-    console.log("Cancelling appointment:", appointment._id);
-    onClose();
   };
 
   return (
@@ -329,14 +322,6 @@ export default function AdminAppointmentDetailModal({
 
         <div className="flex flex-col sm:flex-row justify-end gap-3 pt-4 border-t">
           <div className="flex gap-2">
-            <Button
-              variant="destructive"
-              onClick={handleCancel}
-              className="flex items-center gap-2"
-            >
-              <X className="h-4 w-4" />
-              Cancel Appointment
-            </Button>
             <Button onClick={onClose}>Close</Button>
           </div>
         </div>
