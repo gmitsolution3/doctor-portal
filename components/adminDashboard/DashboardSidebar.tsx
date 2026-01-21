@@ -61,7 +61,7 @@ const managementItems = [
 
 const settingsItems = [
   { title: "Profile", url: "/profile", icon: UserCircle },
-  { title: "Settings", url: "/settings", icon: Settings },
+  { title: "Settings", url: "/admin/settings", icon: Settings },
 ];
 
 export function DashboardSidebar() {

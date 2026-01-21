@@ -1,0 +1,268 @@
+"use client";
+
+import { forwardRef, useImperativeHandle } from "react";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Button } from "@/components/ui/button";
+import { Form } from "@/components/ui/form";
+import * as z from "zod";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@/components/ui/tabs";
+import { Stepper, StepperItem } from "@/components/ui/stepper";
+import { Separator } from "@/components/ui/separator";
+import { Badge } from "@/components/ui/badge";
+import {
+  Avatar,
+  AvatarImage,
+  AvatarFallback,
+} from "@/components/ui/avatar";
+import { formSchema } from "./dortorFormSchema";
+import { IDoctorProfile } from "@/types";
+import BasicInfoTab from "./tabs/BasicInfoTab";
+import ProfessionalInfoTab from "./tabs/ProfessionalInfoTab";
+import LocationTab from "./tabs/LocationTab";
+import ScheduleTab from "./tabs/ScheduleTab";
+import SocialMediaTab from "./tabs/SocialMediaTab";
+import { usePatchUpdateDoctorProfile } from "./../../../hooks/adminDashboard/settings/usePatchUpdateDoctorProfile";
+import { toast } from "sonner";
+import { mutate } from "swr";
+
+export interface DoctorProfileFormRef {
+  submit: () => void;
+}
+
+interface DoctorFormProps {
+  doctor: IDoctorProfile;
+}
+
+const DoctorProfileForm = forwardRef<
+  DoctorProfileFormRef,
+  DoctorFormProps
+>(({ doctor }, ref) => {
+  const [activeTab, setActiveTab] = useState("basic");
+  const [currentStep, setCurrentStep] = useState(0);
+
+  const { updateDoctorProfile, isLoading } =
+    usePatchUpdateDoctorProfile();
+
+  const steps = [
+    { id: "basic", label: "Basic Info" },
+    { id: "professional", label: "Professional" },
+    { id: "location", label: "Locations" },
+    { id: "schedule", label: "Schedule" },
+    { id: "social", label: "Social Media" },
+  ];
+
+  const form = useForm<z.infer<typeof formSchema>>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      name: doctor.name,
+      email: doctor.email,
+      contactNumber: doctor.contactNumber,
+      photoUrl: doctor.photoUrl,
+      bio: doctor.bio,
+      specialization: doctor.specialization,
+      qualifications: doctor.qualifications,
+      designation: doctor.designation,
+      department: doctor.department,
+      hospital: doctor.hospital,
+      experience: doctor.experience,
+      startTime: doctor.startTime,
+      endTime: doctor.endTime,
+      consultationFee: doctor.consultationFee,
+      sessionDuration: doctor.sessionDuration,
+      locations: doctor.locations,
+      socialProfiles: doctor.socialProfiles,
+    },
+  });
+
+  const handleTabChange = (value: string) => {
+    setActiveTab(value);
+    setCurrentStep(steps.findIndex((step) => step.id === value));
+  };
+
+  const handleNext = () => {
+    const currentIndex = steps.findIndex(
+      (step) => step.id === activeTab,
+    );
+    if (currentIndex < steps.length - 1) {
+      setActiveTab(steps[currentIndex + 1].id);
+      setCurrentStep(currentIndex + 1);
+    }
+  };
+
+  const handlePrevious = () => {
+    const currentIndex = steps.findIndex(
+      (step) => step.id === activeTab,
+    );
+    if (currentIndex > 0) {
+      setActiveTab(steps[currentIndex - 1].id);
+      setCurrentStep(currentIndex - 1);
+    }
+  };
+
+  async function onSubmit(values: z.infer<typeof formSchema>) {
+    const res = await updateDoctorProfile({
+      id: doctor._id,
+      ...values,
+    });
+
+    if (res.success) {
+      toast.success(res.message);
+      mutate("/doctor-profile");
+    }
+
+    console.log(res);
+  }
+
+  useImperativeHandle(ref, () => ({
+    submit: () => form.handleSubmit(onSubmit)(),
+  }));
+
+  return (
+    <Form {...form}>
+      <form className="space-y-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className="lg:col-span-1">
+            <Card>
+              <CardHeader>
+                <CardTitle>Edit Profile</CardTitle>
+                <CardDescription>
+                  Complete all sections to update doctor profile
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-6">
+                  <div className="flex flex-col items-center space-y-4">
+                    <Avatar className="h-32 w-32">
+                      <AvatarImage
+                        src={doctor.photoUrl}
+                        alt={doctor.name}
+                        className="object-cover"
+                      />
+                      <AvatarFallback className="text-2xl">
+                        {doctor.name
+                          .split(" ")
+                          .map((n) => n[0])
+                          .join("")}
+                      </AvatarFallback>
+                    </Avatar>
+                    <div className="text-center">
+                      <h3 className="text-lg font-semibold">
+                        {doctor.name}
+                      </h3>
+                      <p className="text-sm text-muted-foreground">
+                        {doctor.designation}
+                      </p>
+                      <Badge variant="secondary" className="mt-2">
+                        {doctor.specialization}
+                      </Badge>
+                    </div>
+                  </div>
+
+                  <Separator />
+
+                  <Stepper value={currentStep} className="w-full">
+                    {steps.map((step, index) => (
+                      <StepperItem
+                        key={step.id}
+                        step={index}
+                        label={step.label}
+                        onClick={() => {
+                          setActiveTab(step.id);
+                          setCurrentStep(index);
+                        }}
+                        className="cursor-pointer"
+                      />
+                    ))}
+                  </Stepper>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+          <div className="lg:col-span-2">
+            <Card>
+              <CardHeader>
+                <Tabs
+                  value={activeTab}
+                  onValueChange={handleTabChange}
+                >
+                  <TabsList className="grid grid-cols-5 mb-4">
+                    {steps.map((step) => (
+                      <TabsTrigger key={step.id} value={step.id}>
+                        {step.label}
+                      </TabsTrigger>
+                    ))}
+                  </TabsList>
+                </Tabs>
+              </CardHeader>
+              <CardContent>
+                <Tabs
+                  value={activeTab}
+                  onValueChange={handleTabChange}
+                >
+                  <TabsContent value="basic" className="space-y-4">
+                    <BasicInfoTab form={form} />
+                  </TabsContent>
+
+                  <TabsContent
+                    value="professional"
+                    className="space-y-4"
+                  >
+                    <ProfessionalInfoTab form={form} />
+                  </TabsContent>
+
+                  <TabsContent value="location" className="space-y-4">
+                    <LocationTab form={form} />
+                  </TabsContent>
+
+                  <TabsContent value="schedule" className="space-y-4">
+                    <ScheduleTab form={form} />
+                  </TabsContent>
+
+                  <TabsContent value="social" className="space-y-4">
+                    <SocialMediaTab form={form} />
+                  </TabsContent>
+                </Tabs>
+
+                <div className="flex justify-between pt-6">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={handlePrevious}
+                    disabled={currentStep === 0}
+                    className="text-paragraph-primary"
+                  >
+                    Previous
+                  </Button>
+                  <div className="flex gap-2">
+                    {currentStep < steps.length - 1 && (
+                      <Button type="button" onClick={handleNext}>
+                        Next Step
+                      </Button>
+                    )}
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </form>
+    </Form>
+  );
+});
+
+export default DoctorProfileForm;

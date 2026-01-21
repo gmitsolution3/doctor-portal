@@ -11,7 +11,6 @@ interface LocationInfo {
 }
 
 export interface IDoctorLocation {
-  _id: string;
   geolocation: Geolocation;
   locationInfo: LocationInfo;
   isPrimary: boolean;
@@ -25,10 +24,10 @@ interface SocialProfiles {
 }
 
 export interface IDoctorProfile {
-  _id: string;
-  id: string;
+  _id?: string;
+  id?: string;
   name: string;
-  fullName: string;
+  fullName?: string;
   specialization: string;
   qualifications: string[];
   designation: string;
@@ -44,7 +43,7 @@ export interface IDoctorProfile {
   hospital: string;
   contactNumber: string;
   email: string;
-  photoUrl: string;
-  createdAt: string;
-  updatedAt: string;
+  photoUrl?: string | undefined;
+  createdAt?: string;
+  updatedAt?: string;
 }
