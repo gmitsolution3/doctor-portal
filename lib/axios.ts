@@ -7,4 +7,21 @@ const axiosInstance = axios.create({
   },
 });
 
+axiosInstance.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    // Extract only what you need
+    const customError = {
+      message: error.response?.data?.message || 'An error occurred',
+      errors: error.response?.data?.errors,
+      status: error.response?.status,
+      // Add any other backend-specific fields
+      ...error.response?.data
+    };
+    
+    // You can throw this custom error or return a rejected promise
+    return Promise.reject(customError);
+  }
+);
+
 export default axiosInstance;
