@@ -1,16 +1,13 @@
 import Container from "../reusable/Container";
 import Image from "next/image";
 import { ChevronRight } from "lucide-react";
-import AboutCountUp from '../AboutCountUp';
+import AboutCountUp from "../AboutCountUp";
+import { getDoctorInformation } from "@/lib/services/getDoctorInformation";
 
-export default function About() {
-  const certificateList = [
-    "MBBS, MS (Neurosurgery)",
-    "FACS, FICS (USA)",
-    "Fellowship Diploma-Skull Base Surgery (Ramaiyah University,Bengalore, India)",
-    "Trained in Neuro Endoscopy - Brain & Spine",
-    "Associate Professor & Head of Department (Department of Neurosurgery)",
-  ];
+export default async function About() {
+  const doctorInformation = await getDoctorInformation();
+
+  const doctorData = doctorInformation?.[0];
 
   return (
     <section className="py-12 md:py-16 lg:py-[80px]">
@@ -25,18 +22,23 @@ export default function About() {
               <div className="after:absolute after:top-1/2 after:left-14 md:after:left-16 after:content-[''] after:w-16 md:after:w-[7%] after:h-[3px] after:bg-primary after:rounded-full"></div>
             </div>
             <h2 className="text-heading-primary text-2xl sm:text-3xl md:text-4xl font-bold mb-3">
-              Dr. Anik Kumar Saha
+              {doctorData?.name}
             </h2>
             <p className="text-paragraph font-medium text-sm md:text-base">
-              Neuro Surgeon in Uttara, Dhaka, Bangladesh – Dr. Md.
-              Humayun Rashid
+              {doctorData?.specialization} in {doctorData?.hospital}
             </p>
 
             <ul className="mt-6 md:mt-8 space-y-4 md:space-y-5 lg:max-w-3/5">
-              {certificateList.map((item, i) => (
-                <li key={i} className="flex items-start md:items-center gap-x-2">
+              {doctorData?.qualifications?.map((item, i) => (
+                <li
+                  key={i}
+                  className="flex items-start md:items-center gap-x-2"
+                >
                   <span className="inline-block bg-primary p-0 rounded text-white flex-shrink-0 mt-1 md:mt-0">
-                    <ChevronRight size={22} className="md:w-[25px] md:h-[25px]" />
+                    <ChevronRight
+                      size={22}
+                      className="md:w-[25px] md:h-[25px]"
+                    />
                   </span>
                   <p className="text-heading-primary font-semibold text-sm md:text-base leading-relaxed">
                     {item}
@@ -63,7 +65,7 @@ export default function About() {
               {/* Doctor Image */}
               <div className="relative w-full">
                 <Image
-                  src="/static/images/doctor-about.png"
+                  src={doctorData?.photoUrl as string}
                   alt="Doctor's about"
                   height={700}
                   width={700}

@@ -3,8 +3,13 @@ import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { Button } from "../ui/button";
 import Link from "next/link";
+import { getDoctorInformation } from "@/lib/services/getDoctorInformation";
 
-export default function AboutDetail() {
+export default async function AboutDetail() {
+  const doctorInformation = await getDoctorInformation();
+
+  const doctorData = doctorInformation?.[0];
+
   return (
     <section className="py-12 md:py-16 lg:py-20 xl:py-[80px] bg-gray-100/20">
       <Container>
@@ -60,30 +65,19 @@ export default function AboutDetail() {
 
               {/* Doctor Name */}
               <h2 className="text-heading-primary text-2xl sm:text-3xl md:text-4xl font-bold mb-2 md:mb-3">
-                Dr. Anik Kumar Saha
+                {doctorData?.name}
               </h2>
 
               {/* Subtitle */}
               <p className="text-paragraph font-medium text-sm md:text-base mb-6 md:mb-8">
-                Neuro Surgeon in Uttara, Dhaka, Bangladesh – Dr. Md.
-                Humayun Rashid
+                {doctorData?.specialization} in {doctorData?.hospital}{" "}
+                - {doctorData?.name}
               </p>
 
               {/* Description */}
               <div className="mt-6 md:mt-8">
                 <p className="text-paragraph text-sm md:text-base leading-relaxed">
-                  Hello! I'm Dr. Lorem Ipsum, a dedicated physician
-                  with a deep passion for helping people live
-                  healthier and more fulfilling lives. Over the years,
-                  I have developed a holistic approach to medicine
-                  that focuses not just on treating illnesses, but on
-                  understanding each patient's lifestyle, emotions,
-                  and overall wellbeing. My goal is to build lasting
-                  relationships with my patients, based on trust,
-                  empathy, and open communication. I earned my medical
-                  degree from a reputed institution and have since
-                  worked with patients from all walks of life, gaining
-                  valuable experience.
+                  {doctorData?.bio}
                 </p>
               </div>
 
