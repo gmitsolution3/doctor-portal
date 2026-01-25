@@ -1,14 +1,25 @@
 import Container from "@/components/reusable/Container";
 import Image from "next/image";
 import { getDoctorInformation } from "@/lib/services/getDoctorInformation";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, Calendar, Clock, MapPin, Mail, Phone, Award, Facebook, Linkedin, Twitter, Instagram } from "lucide-react";
 
 export default async function AboutMe() {
   const doctorInformation = await getDoctorInformation();
 
   const doctorData = doctorInformation?.[0];
 
-  console.log(doctorData)
+  // Format consultation hours
+  const consultationHours = `${doctorData?.startTime} - ${doctorData?.endTime}`;
+
+  // Find primary location
+  const primaryLocation = doctorData?.locations?.find(loc => loc.isPrimary);
+  
+  // Format experience with proper suffix
+  const experienceText = `${doctorData?.experience}${doctorData?.experience === 1 ? ' year' : ' years'} of experience`;
+
+  // Remove duplicate qualifications
+  const uniqueQualifications = doctorData?.qualifications ? 
+    Array.from(new Set(doctorData.qualifications)) : [];
 
   return (
     <section className="py-12 md:py-16 lg:py-[80px]">
@@ -31,6 +42,128 @@ export default async function AboutMe() {
                 {doctorData?.bio}
               </p>
             </div>
+
+            {/* Doctor's Information Grid */}
+            <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
+              {/* Experience */}
+              <div className="flex items-start gap-3">
+                <div className="bg-primary/10 p-2 rounded-full">
+                  <Award className="w-5 h-5 text-primary" />
+                </div>
+                <div>
+                  <p className="text-sm text-gray-600">Experience</p>
+                  <p className="font-semibold text-heading-primary">{experienceText}</p>
+                </div>
+              </div>
+
+              {/* Consultation Fee */}
+              <div className="flex items-start gap-3">
+                <div className="bg-primary/10 p-2 rounded-full">
+                  <Calendar className="w-5 h-5 text-primary" />
+                </div>
+                <div>
+                  <p className="text-sm text-gray-600">Consultation Fee</p>
+                  <p className="font-semibold text-heading-primary">৳{doctorData?.consultationFee}</p>
+                </div>
+              </div>
+
+              {/* Session Duration */}
+              <div className="flex items-start gap-3">
+                <div className="bg-primary/10 p-2 rounded-full">
+                  <Clock className="w-5 h-5 text-primary" />
+                </div>
+                <div>
+                  <p className="text-sm text-gray-600">Session Duration</p>
+                  <p className="font-semibold text-heading-primary">{doctorData?.sessionDuration} minutes</p>
+                </div>
+              </div>
+
+              {/* Contact */}
+              <div className="flex items-start gap-3">
+                <div className="bg-primary/10 p-2 rounded-full">
+                  <Phone className="w-5 h-5 text-primary" />
+                </div>
+                <div>
+                  <p className="text-sm text-gray-600">Contact</p>
+                  <p className="font-semibold text-heading-primary">{doctorData?.contactNumber}</p>
+                </div>
+              </div>
+
+              {/* Email */}
+              {doctorData?.email && (
+                <div className="flex items-start gap-3">
+                  <div className="bg-primary/10 p-2 rounded-full">
+                    <Mail className="w-5 h-5 text-primary" />
+                  </div>
+                  <div>
+                    <p className="text-sm text-gray-600">Email</p>
+                    <p className="font-semibold text-heading-primary text-sm">{doctorData.email}</p>
+                  </div>
+                </div>
+              )}
+
+              {/* Primary Location */}
+              {primaryLocation && (
+                <div className="flex items-start gap-3">
+                  <div className="bg-primary/10 p-2 rounded-full">
+                    <MapPin className="w-5 h-5 text-primary" />
+                  </div>
+                  <div>
+                    <p className="text-sm text-gray-600">Primary Location</p>
+                    <p className="font-semibold text-heading-primary text-sm">{primaryLocation.locationInfo.title}</p>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Social Profiles */}
+            {doctorData?.socialProfiles && (
+              <div className="mt-8">
+                <h4 className="text-heading-primary font-semibold mb-3">Connect with me</h4>
+                <div className="flex gap-4">
+                  {doctorData.socialProfiles.facebook && (
+                    <a 
+                      href={doctorData.socialProfiles.facebook} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="bg-blue-600 text-white p-2 rounded-full hover:bg-blue-700 transition"
+                    >
+                      <Facebook />
+                    </a>
+                  )}
+                  {doctorData.socialProfiles.linkedin && (
+                    <a 
+                      href={doctorData.socialProfiles.linkedin} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="bg-blue-800 text-white p-2 rounded-full hover:bg-blue-900 transition"
+                    >
+                      <Linkedin />
+                    </a>
+                  )}
+                  {doctorData.socialProfiles.twitter && (
+                    <a 
+                      href={doctorData.socialProfiles.twitter} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="bg-blue-400 text-white p-2 rounded-full hover:bg-blue-500 transition"
+                    >
+                      <Twitter />
+                    </a>
+                  )}
+                  {doctorData.socialProfiles.instagram && (
+                    <a 
+                      href={doctorData.socialProfiles.instagram} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="bg-pink-600 text-white p-2 rounded-full hover:bg-pink-700 transition"
+                    >
+                      <Instagram />
+                    </a>
+                  )}
+                </div>
+              </div>
+            )}
           </div>
 
           {/* About image */}
@@ -57,6 +190,13 @@ export default async function AboutMe() {
                   className="w-full h-auto rounded-lg"
                   priority
                 />
+                
+                {/* Designation Badge */}
+                {doctorData?.designation && (
+                  <div className="absolute bottom-4 left-4 bg-white/90 backdrop-blur-sm px-4 py-2 rounded-lg shadow-lg">
+                    <p className="font-semibold text-heading-primary text-sm">{doctorData.designation}</p>
+                  </div>
+                )}
               </div>
             </div>
           </div>
@@ -116,24 +256,76 @@ export default async function AboutMe() {
               {doctorData?.specialization} in {doctorData?.hospital}
             </p>
 
-            <ul className="mt-6 md:mt-8 space-y-4 md:space-y-5 lg:max-w-3/5">
-              {doctorData?.qualifications?.map((item, i) => (
-                <li
-                  key={i}
-                  className="flex items-start md:items-center gap-x-2"
-                >
-                  <span className="inline-block bg-primary p-0 rounded text-white flex-shrink-0 mt-1 md:mt-0">
-                    <ChevronRight
-                      size={22}
-                      className="md:w-[25px] md:h-[25px]"
-                    />
-                  </span>
-                  <p className="text-heading-primary font-semibold text-sm md:text-base leading-relaxed">
-                    {item}
-                  </p>
-                </li>
-              ))}
-            </ul>
+            {/* Additional Information */}
+            <div className="mt-4 mb-6 p-4 bg-gray-50 rounded-lg">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <p className="text-sm text-gray-600">Department</p>
+                  <p className="font-semibold text-heading-primary">{doctorData?.department}</p>
+                </div>
+                <div>
+                  <p className="text-sm text-gray-600">Consultation Hours</p>
+                  <p className="font-semibold text-heading-primary">{consultationHours}</p>
+                </div>
+                {primaryLocation?.locationInfo?.detail && (
+                  <div className="sm:col-span-2">
+                    <p className="text-sm text-gray-600">Location Address</p>
+                    <p className="font-semibold text-heading-primary text-sm">{primaryLocation.locationInfo.detail}</p>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Qualifications List */}
+            <div className="mt-2">
+              <h4 className="text-heading-primary font-semibold mb-4">Qualifications</h4>
+              <ul className="space-y-4 md:space-y-5">
+                {uniqueQualifications?.map((item, i) => (
+                  <li
+                    key={i}
+                    className="flex items-start md:items-center gap-x-2"
+                  >
+                    <span className="inline-block bg-primary p-0 rounded text-white flex-shrink-0 mt-1 md:mt-0">
+                      <ChevronRight
+                        size={22}
+                        className="md:w-[25px] md:h-[25px]"
+                      />
+                    </span>
+                    <p className="text-heading-primary font-semibold text-sm md:text-base leading-relaxed">
+                      {item}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* All Locations */}
+            {doctorData?.locations && doctorData.locations.length > 0 && (
+              <div className="mt-8">
+                <h4 className="text-heading-primary font-semibold mb-4">Practice Locations</h4>
+                <div className="space-y-4">
+                  {doctorData.locations.map((location, index) => (
+                    <div key={index} className="p-3 border border-gray-200 rounded-lg">
+                      <div className="flex justify-between items-start">
+                        <div>
+                          <p className="font-semibold text-heading-primary">{location.locationInfo.title}</p>
+                          <p className="text-sm text-gray-600 mt-1">{location.locationInfo.detail}</p>
+                          {location.locationInfo.phone && (
+                            <p className="text-sm text-gray-600 mt-1">Phone: {location.locationInfo.phone}</p>
+                          )}
+                          {location.locationInfo.email && (
+                            <p className="text-sm text-gray-600 mt-1">Email: {location.locationInfo.email}</p>
+                          )}
+                        </div>
+                        {location.isPrimary && (
+                          <span className="bg-primary text-white text-xs px-2 py-1 rounded">Primary</span>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </Container>
