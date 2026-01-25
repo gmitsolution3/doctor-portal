@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import "../globals.css";
 import { SidebarProvider } from "@/components/ui/sidebar";
-import { DashboardSidebar } from '@/components/adminDashboard/DashboardSidebar';
-import { DashboardHeader } from '@/components/adminDashboard/DashboardHeader';
+import { DashboardSidebar } from "@/components/adminDashboard/DashboardSidebar";
+import { DashboardHeader } from "@/components/adminDashboard/DashboardHeader";
 import { Toaster } from "sonner";
+import { requireAuth } from "@/lib/requireAuth";
 
 const poppins = Poppins({
   weight: [
@@ -27,11 +28,13 @@ export const metadata: Metadata = {
   description: "Doctor Portal Website by gm it sollution",
 };
 
-export default function AdminDashboardLayout({
+export default async function AdminDashboardLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  await requireAuth(["ADMIN"]);
+
   return (
     <html lang="en">
       <body className={`${poppins.className} antialiased`}>

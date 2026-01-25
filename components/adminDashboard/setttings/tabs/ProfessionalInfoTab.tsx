@@ -27,7 +27,7 @@ export default function ProfessionalInfoTab({
   const removeQualification = (index: number) => {
     form.setValue(
       "qualifications",
-      qualifications.filter((_, i) => i !== index),
+      qualifications.filter((_: string, i: number) => i !== index),
     );
   };
 
@@ -156,7 +156,16 @@ export default function ProfessionalInfoTab({
           </Button>
         </div>
         <FormMessage>
-          {form.formState.errors.qualifications?.message}
+          {(() => {
+            const err = form.formState.errors.qualifications as any;
+            if (!err) return null;
+            if (Array.isArray(err)) {
+              const msgs = err.map((e: any) => e?.message ?? e).filter(Boolean);
+              return msgs.length ? msgs.join(", ") : null;
+            }
+            if (typeof err === "string") return err;
+            return err?.message ?? JSON.stringify(err);
+          })()}
         </FormMessage>
       </div>
     </div>

@@ -3,6 +3,7 @@ import { Check } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 interface StepperItemProps extends React.HTMLAttributes<HTMLDivElement> {
+  "data-value"?: number
   step: number
   label: string
   onClick?: () => void
@@ -14,6 +15,8 @@ interface StepperProps extends React.HTMLAttributes<HTMLDivElement> {
 
 const StepperItem = React.forwardRef<HTMLDivElement, StepperItemProps>(
   ({ className, step, label, onClick, ...props }, ref) => {
+    const current = props["data-value"] ?? 0
+
     return (
       <div
         ref={ref}
@@ -26,11 +29,11 @@ const StepperItem = React.forwardRef<HTMLDivElement, StepperItemProps>(
       >
         <div className={cn(
           "flex h-8 w-8 items-center justify-center rounded-full border-2",
-          step <= props["data-value"] 
+          step <= current
             ? "border-primary bg-primary text-primary-foreground" 
             : "border-muted-foreground/25"
         )}>
-          {step < props["data-value"] ? (
+          {step < current ? (
             <Check className="h-4 w-4" />
           ) : (
             <span className="text-sm font-medium">{step + 1}</span>
@@ -38,7 +41,7 @@ const StepperItem = React.forwardRef<HTMLDivElement, StepperItemProps>(
         </div>
         <div className={cn(
           "text-sm font-medium",
-          step <= props["data-value"] ? "text-primary" : "text-muted-foreground"
+          step <= current ? "text-primary" : "text-muted-foreground"
         )}>
           {label}
         </div>

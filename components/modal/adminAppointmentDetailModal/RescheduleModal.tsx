@@ -59,20 +59,12 @@ interface RescheduleModalProps {
   isOpen: boolean;
   onClose: () => void;
   appointment: Appointment | null;
-  onSubmit: (
-    appointmentId: string,
-    newDate: string,
-    newStartTime: string,
-    newEndTime: string,
-    notes?: string,
-  ) => Promise<void>;
 }
 
 export default function RescheduleModal({
   isOpen,
   onClose,
   appointment,
-  onSubmit,
 }: RescheduleModalProps) {
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(
     appointment ? new Date(appointment.date) : undefined,

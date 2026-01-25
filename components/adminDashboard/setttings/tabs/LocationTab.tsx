@@ -1,28 +1,35 @@
-import { FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
-import { Input } from '@/components/ui/input';
-import { UseFormReturn } from 'react-hook-form';
-import { Button } from '@/components/ui/button';
-import { Plus, X, MapPin } from 'lucide-react';
-import { Separator } from '@/components/ui/separator';
-import { Badge } from '@/components/ui/badge';
+import {
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { UseFormReturn } from "react-hook-form";
+import { Button } from "@/components/ui/button";
+import { Plus, X, MapPin } from "lucide-react";
+import { Separator } from "@/components/ui/separator";
+import { Badge } from "@/components/ui/badge";
+import { IDoctorLocation } from "@/types";
 
 interface LocationTabProps {
   form: UseFormReturn<any>;
 }
 
 export default function LocationTab({ form }: LocationTabProps) {
-  const locations = form.watch('locations') || [];
+  const locations = form.watch("locations") || [];
 
   const addLocation = () => {
-    form.setValue('locations', [
+    form.setValue("locations", [
       ...locations,
       {
         geolocation: { lat: 0, long: 0 },
         locationInfo: {
-          title: '',
-          detail: '',
-          email: '',
-          phone: '',
+          title: "",
+          detail: "",
+          email: "",
+          phone: "",
         },
         isPrimary: locations.length === 0,
       },
@@ -31,8 +38,8 @@ export default function LocationTab({ form }: LocationTabProps) {
 
   const removeLocation = (index: number) => {
     form.setValue(
-      'locations',
-      locations.filter((_, i) => i !== index)
+      "locations",
+      locations.filter((_: IDoctorLocation, i: number) => i !== index),
     );
   };
 
@@ -41,25 +48,31 @@ export default function LocationTab({ form }: LocationTabProps) {
       ...loc,
       isPrimary: i === index,
     }));
-    form.setValue('locations', updated);
+    form.setValue("locations", updated);
   };
 
-  const updateLocation = (index: number, field: string, value: any) => {
+  const updateLocation = (
+    index: number,
+    field: string,
+    value: any,
+  ) => {
     const updated = [...locations];
-    if (field.includes('.')) {
-      const [parent, child] = field.split('.');
+    if (field.includes(".")) {
+      const [parent, child] = field.split(".");
       updated[index][parent][child] = value;
     } else {
       updated[index][field] = value;
     }
-    form.setValue('locations', updated);
+    form.setValue("locations", updated);
   };
 
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <h3 className="text-lg font-semibold">Practice Locations</h3>
+          <h3 className="text-lg font-semibold">
+            Practice Locations
+          </h3>
           <p className="text-sm text-muted-foreground">
             Add all locations where the doctor practices
           </p>
@@ -74,7 +87,10 @@ export default function LocationTab({ form }: LocationTabProps) {
 
       <div className="space-y-6">
         {locations.map((location: any, index: number) => (
-          <div key={index} className="border rounded-lg p-4 space-y-4">
+          <div
+            key={index}
+            className="border rounded-lg p-4 space-y-4"
+          >
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-2">
                 <MapPin className="h-4 w-4 text-muted-foreground" />
@@ -111,8 +127,12 @@ export default function LocationTab({ form }: LocationTabProps) {
                 <FormControl>
                   <Input
                     value={location.locationInfo.title}
-                    onChange={e =>
-                      updateLocation(index, 'locationInfo.title', e.target.value)
+                    onChange={(e) =>
+                      updateLocation(
+                        index,
+                        "locationInfo.title",
+                        e.target.value,
+                      )
                     }
                     placeholder="Hospital Name"
                   />
@@ -124,8 +144,12 @@ export default function LocationTab({ form }: LocationTabProps) {
                 <FormControl>
                   <Input
                     value={location.locationInfo.phone}
-                    onChange={e =>
-                      updateLocation(index, 'locationInfo.phone', e.target.value)
+                    onChange={(e) =>
+                      updateLocation(
+                        index,
+                        "locationInfo.phone",
+                        e.target.value,
+                      )
                     }
                     placeholder="+8801712345678"
                   />
@@ -137,8 +161,12 @@ export default function LocationTab({ form }: LocationTabProps) {
                 <FormControl>
                   <Input
                     value={location.locationInfo.detail}
-                    onChange={e =>
-                      updateLocation(index, 'locationInfo.detail', e.target.value)
+                    onChange={(e) =>
+                      updateLocation(
+                        index,
+                        "locationInfo.detail",
+                        e.target.value,
+                      )
                     }
                     placeholder="Full address details"
                   />
@@ -151,8 +179,12 @@ export default function LocationTab({ form }: LocationTabProps) {
                   <Input
                     type="email"
                     value={location.locationInfo.email}
-                    onChange={e =>
-                      updateLocation(index, 'locationInfo.email', e.target.value)
+                    onChange={(e) =>
+                      updateLocation(
+                        index,
+                        "locationInfo.email",
+                        e.target.value,
+                      )
                     }
                     placeholder="location@hospital.com"
                   />
@@ -166,11 +198,11 @@ export default function LocationTab({ form }: LocationTabProps) {
                     type="number"
                     step="any"
                     value={location.geolocation.lat}
-                    onChange={e =>
+                    onChange={(e) =>
                       updateLocation(
                         index,
-                        'geolocation.lat',
-                        parseFloat(e.target.value)
+                        "geolocation.lat",
+                        parseFloat(e.target.value),
                       )
                     }
                     placeholder="23.8103"
@@ -185,11 +217,11 @@ export default function LocationTab({ form }: LocationTabProps) {
                     type="number"
                     step="any"
                     value={location.geolocation.long}
-                    onChange={e =>
+                    onChange={(e) =>
                       updateLocation(
                         index,
-                        'geolocation.long',
-                        parseFloat(e.target.value)
+                        "geolocation.long",
+                        parseFloat(e.target.value),
                       )
                     }
                     placeholder="90.4125"

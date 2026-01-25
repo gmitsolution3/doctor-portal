@@ -22,7 +22,7 @@ export default function DoctorIntroduction({
               <Image
                 height={800}
                 width={800}
-                src={doctorInfo.photoUrl}
+                src={doctorInfo.photoUrl as string}
                 alt={doctorInfo.name}
                 className="w-full h-full object-cover"
               />
@@ -74,8 +74,8 @@ export default function DoctorIntroduction({
 
             {/* Social Media Icons */}
             <div className="social-icons flex items-center gap-4 mt-6">
-              {Object.keys(doctorInfo?.socialProfiles)?.length > 0 &&
-                Object.keys(doctorInfo?.socialProfiles)?.map(
+              {Object?.keys(doctorInfo?.socialProfiles)?.length > 0 &&
+                Object?.keys(doctorInfo?.socialProfiles)?.map(
                   (platform) => (
                     <a
                       key={platform}

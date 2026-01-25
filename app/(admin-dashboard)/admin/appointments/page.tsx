@@ -116,39 +116,6 @@ export default function AppointmentsPage() {
     setIsRescheduleModalOpen(true);
   };
 
-  const handleRescheduleSubmit = async (
-    appointmentId: string,
-    newDate: string,
-    newStartTime: string,
-    newEndTime: string,
-    notes?: string,
-  ) => {
-    try {
-      // Call your API to reschedule
-      // await rescheduleAppointment(appointmentId, newDate, newStartTime, newEndTime, notes);
-      console.log(
-        "Rescheduling appointment:",
-        appointmentId,
-        "to",
-        newDate,
-        newStartTime,
-        newEndTime,
-        "notes:",
-        notes,
-      );
-
-      // Refresh the data
-      refetch();
-
-      // Show success message
-      // toast.success("Appointment rescheduled successfully");
-    } catch (error) {
-      console.error("Failed to reschedule appointment:", error);
-      // toast.error("Failed to reschedule appointment");
-      throw error;
-    }
-  };
-
   return (
     <main>
       <Container>
@@ -378,7 +345,6 @@ export default function AppointmentsPage() {
           setAppointmentForReschedule(null);
         }}
         appointment={appointmentForReschedule}
-        onSubmit={handleRescheduleSubmit}
       />
     </main>
   );

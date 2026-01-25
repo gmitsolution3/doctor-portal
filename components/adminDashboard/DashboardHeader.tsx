@@ -19,13 +19,28 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useState } from "react";
+import { usePostLogoutUser } from "@/hooks/auth/usePostLogoutUser";
+import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 
 export function DashboardHeader() {
   const [isDark, setIsDark] = useState(false);
+  const router = useRouter();
+
+  const { logoutUser } = usePostLogoutUser();
 
   const toggleTheme = () => {
     setIsDark(!isDark);
     document.documentElement.classList.toggle("dark");
+  };
+
+  const handleLogout = async () => {
+    const res = await logoutUser();
+
+    if (res.success) {
+      toast.success(res.message);
+      router.push("/");
+    }
   };
 
   return (
@@ -121,7 +136,10 @@ export function DashboardHeader() {
             <DropdownMenuItem>Settings</DropdownMenuItem>
             <DropdownMenuItem>Help & Support</DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem className="text-destructive">
+            <DropdownMenuItem
+              onClick={handleLogout}
+              className="text-destructive"
+            >
               Sign out
             </DropdownMenuItem>
           </DropdownMenuContent>

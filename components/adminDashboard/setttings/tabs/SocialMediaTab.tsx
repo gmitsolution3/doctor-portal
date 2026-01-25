@@ -95,22 +95,26 @@ export default function SocialMediaTab({ form }: SocialMediaTabProps) {
       <div className="bg-muted/50 p-4 rounded-lg">
         <h4 className="font-medium mb-2">Profile Links Preview</h4>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-          {Object.entries(form.watch('socialProfiles')).map(([platform, url]) => (
-            url && (
+          {(
+            Object.entries(
+              (form.watch('socialProfiles') ?? {}) as Record<string, string | undefined>
+            )
+          )
+            .filter(([, url]) => Boolean(url))
+            .map(([platform, url]) => (
               <a
                 key={platform}
-                href={url as string}
+                href={url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-sm text-blue-600 hover:underline flex items-center space-x-2"
               >
                 <span className="capitalize">{platform}</span>
                 <span className="text-muted-foreground truncate">
-                  {url as string}
+                  {url}
                 </span>
               </a>
-            )
-          ))}
+            ))}
         </div>
       </div>
     </div>
