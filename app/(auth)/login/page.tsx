@@ -54,12 +54,14 @@ export default function LoginPage() {
       if (res.success) {
         toast.success(res.message);
 
-        if (res.data.user.role === "ADMIN") {
+        if (res?.data?.user?.role === "ADMIN") {
           form.reset();
-          router.push("/admin");
+          window.location.href = "/admin";
+          // router.push("");
         } else {
           form.reset();
-          router.push("/user");
+          // router.push("/user");
+          window.location.href = "/user";
         }
       }
     } catch (error) {
