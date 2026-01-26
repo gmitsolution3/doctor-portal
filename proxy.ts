@@ -4,6 +4,8 @@ import type { NextRequest } from "next/server";
 export function proxy(req: NextRequest) {
   const token = req.cookies.get("accessToken");
 
+  console.log(token)
+
   const protectedRoutes = ["/admin"];
 
   const isProtected = protectedRoutes.some((path) =>
