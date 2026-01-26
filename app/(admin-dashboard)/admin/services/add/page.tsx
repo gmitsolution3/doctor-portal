@@ -106,7 +106,7 @@ export default function AddServiceForm() {
       description: "",
       shortDescription: "",
       detailedDescription: "",
-      icon: "brain",
+      icon: "",
       images: {
         primary: "",
         banner: "",
@@ -328,6 +328,7 @@ export default function AddServiceForm() {
                                 type="button"
                                 variant="outline"
                                 onClick={generateSlug}
+                                className="text-paragraph-primary"
                               >
                                 Generate
                               </Button>
@@ -584,6 +585,7 @@ export default function AddServiceForm() {
                         type="button"
                         variant="outline"
                         size="sm"
+                        className="text-paragraph-primary"
                         onClick={() => {
                           const gallery = [
                             ...form.getValues("images.gallery"),
@@ -717,6 +719,7 @@ export default function AddServiceForm() {
                   <Button
                     type="button"
                     variant="outline"
+                    className="text-paragraph-primary"
                     onClick={() =>
                       appendFeature({
                         title: "",
@@ -919,6 +922,7 @@ export default function AddServiceForm() {
                   <Button
                     type="button"
                     variant="outline"
+                    className="text-paragraph-primary"
                     onClick={() =>
                       appendProcedure({
                         name: "",
@@ -1214,6 +1218,7 @@ export default function AddServiceForm() {
                   <Button
                     type="button"
                     variant="outline"
+                    className="text-paragraph-primary"
                     onClick={() =>
                       appendFaq({ question: "", answer: "" })
                     }

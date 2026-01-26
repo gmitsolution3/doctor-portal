@@ -144,6 +144,7 @@ export default function AdminServicesPage() {
   };
 
   const handleEditService = (service: IDoctorService) => {
+    router.push(`/admin/services/update/${service._id}`)
     console.log("Editing service:", service._id);
   };
 
