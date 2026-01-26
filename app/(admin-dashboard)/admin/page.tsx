@@ -1,3 +1,5 @@
+"use client";
+
 import { AdminStatsCard } from "@/components/adminDashboard/AdminStatCard";
 import { AdminAppointmentsList } from "@/components/adminDashboard/AdminAppointmentList";
 import { RecentPatients } from "@/components/adminDashboard/RecentPatients";
