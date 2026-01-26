@@ -16,6 +16,8 @@ import {
   AlertCircle,
 } from "lucide-react";
 import { getServiceById } from "@/lib/services/getServiceById";
+import { Button } from "@/components/ui/button";
+import Link from "next/link";
 
 const iconMap: Record<string, React.ReactNode> = {
   brain: <Brain className="w-6 h-6" />,
@@ -314,9 +316,12 @@ export default async function MyServiceDetail({
                 )}
               </div>
 
-              <button className="w-full mt-6 bg-primary text-white py-3 rounded-lg font-semibold hover:bg-primary/90 transition-colors">
-                Book an Appointment
-              </button>
+              <Button
+                asChild
+                className="w-full mt-6 bg-primary text-white py-3 rounded-lg font-semibold hover:bg-primary/90 transition-colors"
+              >
+                <Link href="/appointment">Book an Appointment</Link>
+              </Button>
             </div>
 
             {/* FAQs */}
@@ -376,6 +381,8 @@ export default async function MyServiceDetail({
 }
 
 /* import Container from "@/components/reusable/Container";
+import { Button } from '@/components/ui/button';
+import { Link } from 'next/link';
 
 export default async function MyServiceDetail({ params }: {
   params: Promise<{id: string}>

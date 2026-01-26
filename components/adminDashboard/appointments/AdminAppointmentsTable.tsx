@@ -35,6 +35,7 @@ import { to12Hour } from "@/lib/timeFormater";
 import { usePatchUpdateAppointmentStatus } from "./../../../hooks/adminDashboard/appointments/usePatchUpdateAppointmentStatus";
 import { toast } from "sonner";
 import { mutate } from "swr";
+import { useRouter } from "next/navigation";
 
 interface Appointment {
   _id: string;
@@ -82,10 +83,12 @@ export default function AdminAppointmentsTable({
   data,
   onViewDetails,
   onChangeStatus,
-  onReschedule
+  onReschedule,
 }: AppointmentsTableProps) {
   const { changeAppointmentStatus } =
     usePatchUpdateAppointmentStatus();
+
+  const router = useRouter();
 
   const handleCancelAppointment = async (id: string) => {
     const res = await changeAppointmentStatus({
@@ -320,6 +323,12 @@ export default function AdminAppointmentsTable({
           handleCancelAppointment(appointment._id);
         };
 
+        const handleGeneratePrescription = () => {
+          router.push(
+            `/admin/prescription?name=${appointment.patientName}&age=${calculateAge(appointment.patientDateOfBirth)}&gender=${appointment.patientGender}&diagnosis=${appointment.patientProblem}`,
+          );
+        };
+
         return (
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -332,6 +341,10 @@ export default function AdminAppointmentsTable({
               <DropdownMenuItem onClick={handleViewDetails}>
                 <Eye className="mr-2 h-4 w-4" />
                 View Details
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={handleGeneratePrescription}>
+                <Calendar className="mr-2 h-4 w-4" />
+                Generate Prescription
               </DropdownMenuItem>
               <DropdownMenuItem onClick={handleReschedule}>
                 <Calendar className="mr-2 h-4 w-4" />

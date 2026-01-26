@@ -9,7 +9,7 @@ interface IServiceProps {
     title: string;
     description: string;
     image: string;
-    icon: string;
+    icon?: string;
   };
 }
 

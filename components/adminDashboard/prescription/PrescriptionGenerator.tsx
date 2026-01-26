@@ -1,14 +1,24 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import PrescriptionForm from "./PrescriptionForm";
 import PrescriptionPreview from "./PrescriptionPreview";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@/components/ui/tabs";
 import {
   Plus,
   Printer,
@@ -19,6 +29,8 @@ import {
   User,
   Calendar,
 } from "lucide-react";
+import { useSearchParams } from "next/navigation";
+import { useGetSession } from "./../../../hooks/auth/useGetSession";
 
 const prescriptionSchema = z.object({
   patientName: z.string().min(1, "Patient name is required"),
@@ -34,7 +46,7 @@ const prescriptionSchema = z.object({
       frequency: z.string().min(1, "Frequency is required"),
       duration: z.string().min(1, "Duration is required"),
       instructions: z.string().optional(),
-    })
+    }),
   ),
   doctorName: z.string().min(1, "Doctor name is required"),
   doctorSignature: z.string().optional(),
@@ -45,11 +57,21 @@ const prescriptionSchema = z.object({
 export type PrescriptionFormData = z.infer<typeof prescriptionSchema>;
 
 export default function PrescriptionGenerator() {
-  const [activeTab, setActiveTab] = useState<"create" | "preview">("create");
+  const [activeTab, setActiveTab] = useState<"create" | "preview">(
+    "create",
+  );
   const [prescriptionHistory, setPrescriptionHistory] = useState<
     PrescriptionFormData[]
   >([]);
   const previewRef = useRef<HTMLDivElement>(null);
+
+  const searchParams = useSearchParams();
+  const { session } = useGetSession();
+
+  const name = searchParams.get("name");
+  const age = searchParams.get("age");
+  const gender = searchParams.get("gender");
+  const diagnosis = searchParams.get("diagnosis");
 
   const form = useForm<PrescriptionFormData>({
     resolver: zodResolver(prescriptionSchema),
@@ -69,12 +91,31 @@ export default function PrescriptionGenerator() {
           instructions: "",
         },
       ],
-      doctorName: "Dr. John Smith",
+      doctorName: "",
       doctorSignature: "",
       date: new Date().toISOString().split("T")[0],
       followUpDate: "",
     },
   });
+
+  useEffect(() => {
+    // Set form values from URL params if they exist
+    if (name || age || gender || diagnosis) {
+      const updates: Partial<PrescriptionFormData> = {};
+
+      if (name) updates.patientName = name;
+      if (age) updates.patientAge = age;
+      if (gender) updates.patientGender = gender;
+      if (diagnosis) updates.diagnosis = diagnosis;
+
+      if (session) updates.doctorName = session?.name;
+
+      form.reset({
+        ...form.getValues(),
+        ...updates,
+      });
+    }
+  }, [name, age, gender, diagnosis, form, session]);
 
   const onSubmit = (data: PrescriptionFormData) => {
     setPrescriptionHistory([...prescriptionHistory, data]);
@@ -96,7 +137,10 @@ export default function PrescriptionGenerator() {
 
   const handleSaveTemplate = () => {
     const data = form.getValues();
-    localStorage.setItem("lastPrescriptionTemplate", JSON.stringify(data));
+    localStorage.setItem(
+      "lastPrescriptionTemplate",
+      JSON.stringify(data),
+    );
     alert("Template saved successfully!");
   };
 
@@ -141,7 +185,9 @@ export default function PrescriptionGenerator() {
     {
       title: "Today's Prescriptions",
       value: prescriptionHistory
-        .filter((p) => p.date === new Date().toISOString().split("T")[0])
+        .filter(
+          (p) => p.date === new Date().toISOString().split("T")[0],
+        )
         .length.toString(),
       icon: <Calendar className="h-4 w-4" />,
       color: "bg-green-500",
@@ -158,7 +204,9 @@ export default function PrescriptionGenerator() {
                 <p className="text-sm font-medium text-muted-foreground">
                   {stat.title}
                 </p>
-                <p className="text-2xl font-bold mt-1">{stat.value}</p>
+                <p className="text-2xl font-bold mt-1">
+                  {stat.value}
+                </p>
               </div>
               <div className={`p-2 rounded-full ${stat.color}`}>
                 {stat.icon}
@@ -179,7 +227,7 @@ export default function PrescriptionGenerator() {
               <Button
                 variant="outline"
                 onClick={handleLoadTemplate}
-                className="gap-2"
+                className="gap-2 text-paragraph-primary"
               >
                 <RotateCcw className="h-4 w-4" />
                 Load Template
@@ -187,7 +235,7 @@ export default function PrescriptionGenerator() {
               <Button
                 variant="outline"
                 onClick={handleSaveTemplate}
-                className="gap-2"
+                className="gap-2 text-paragraph-primary"
               >
                 <Save className="h-4 w-4" />
                 Save Template
@@ -196,10 +244,17 @@ export default function PrescriptionGenerator() {
           </div>
         </CardHeader>
         <CardContent>
-          <Tabs value={activeTab} onValueChange={(v: any) => setActiveTab(v)}>
+          <Tabs
+            value={activeTab}
+            onValueChange={(v: any) => setActiveTab(v)}
+          >
             <TabsList className="grid w-full md:w-auto grid-cols-2">
-              <TabsTrigger value="create">Create Prescription</TabsTrigger>
-              <TabsTrigger value="preview">Preview & Print</TabsTrigger>
+              <TabsTrigger value="create">
+                Create Prescription
+              </TabsTrigger>
+              <TabsTrigger value="preview">
+                Preview & Print
+              </TabsTrigger>
             </TabsList>
 
             <TabsContent value="create" className="space-y-6">
@@ -216,7 +271,11 @@ export default function PrescriptionGenerator() {
                     <Printer className="h-4 w-4" />
                     Print Prescription
                   </Button>
-                  <Button variant="outline" onClick={() => setActiveTab("create")} className="gap-2">
+                  <Button
+                    variant="outline"
+                    onClick={() => setActiveTab("create")}
+                    className="gap-2"
+                  >
                     <Plus className="h-4 w-4" />
                     Create Another
                   </Button>
@@ -238,33 +297,35 @@ export default function PrescriptionGenerator() {
           </CardHeader>
           <CardContent>
             <div className="space-y-2">
-              {prescriptionHistory.slice(-5).map((prescription, index) => (
-                <Card key={index} className="p-4">
-                  <div className="flex justify-between items-center">
-                    <div className="flex items-center gap-4">
-                      <User className="h-8 w-8 text-primary" />
-                      <div>
-                        <h4 className="font-semibold">
-                          {prescription.patientName}
-                        </h4>
-                        <p className="text-sm text-muted-foreground">
-                          {prescription.diagnosis}
-                        </p>
+              {prescriptionHistory
+                .slice(-5)
+                .map((prescription, index) => (
+                  <Card key={index} className="p-4">
+                    <div className="flex justify-between items-center">
+                      <div className="flex items-center gap-4">
+                        <User className="h-8 w-8 text-primary" />
+                        <div>
+                          <h4 className="font-semibold">
+                            {prescription.patientName}
+                          </h4>
+                          <p className="text-sm text-muted-foreground">
+                            {prescription.diagnosis}
+                          </p>
+                        </div>
                       </div>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => {
+                          form.reset(prescription);
+                          setActiveTab("create");
+                        }}
+                      >
+                        Reuse
+                      </Button>
                     </div>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => {
-                        form.reset(prescription);
-                        setActiveTab("create");
-                      }}
-                    >
-                      Reuse
-                    </Button>
-                  </div>
-                </Card>
-              ))}
+                  </Card>
+                ))}
             </div>
           </CardContent>
         </Card>

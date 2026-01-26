@@ -7,8 +7,6 @@ import ServiceCard from "@/components/reusable/ServiceCard";
 export default async function MyServices() {
   const serviceList = await getServices();
 
-  console.log(serviceList)
-
   return (
     <section className="py-12 md:py-16 lg:py-[80px]">
       <Container>
@@ -19,16 +17,22 @@ export default async function MyServices() {
         </div>
 
         <div className="w-full lg:basis-1/2 order-1 lg:order-2 mt-20">
-          <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 md:gap-5 mb-6 md:mb-8">
-            {serviceList?.map((service) => (
-              <Suspense
-                key={service._id}
-                fallback={<ServiceCardLoader />}
-              >
-                <ServiceCard service={service} />
-              </Suspense>
-            ))}
-          </div>
+          {serviceList!.length > 0 ? (
+            <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 md:gap-5 mb-6 md:mb-8">
+              {serviceList?.map((service) => (
+                <Suspense
+                  key={service._id}
+                  fallback={<ServiceCardLoader />}
+                >
+                  <ServiceCard service={service} />
+                </Suspense>
+              ))}
+            </div>
+          ) : (
+            <h3 className="text-center my-5 font-bold text-3xl">
+              No Services Available!
+            </h3>
+          )}
         </div>
       </Container>
     </section>

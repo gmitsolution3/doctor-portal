@@ -28,19 +28,27 @@ import {
   PieChart,
   UserCircle,
   CalendarCheck,
-  FileCog
+  FileCog,
 } from "lucide-react";
 import {
   Avatar,
   AvatarFallback,
   AvatarImage,
 } from "@/components/ui/avatar";
+import useGetDoctorProfile from "./../../hooks/adminDashboard/settings/useGetDoctorProfile";
+import { usePostLogoutUser } from "@/hooks/auth/usePostLogoutUser";
+import {toast} from "sonner";
+import { useRouter } from "next/navigation";
 
 const mainMenuItems = [
   { title: "Dashboard", url: "/admin", icon: LayoutDashboard },
-  { title: "Appointments", url: "/admin/appointments", icon: Calendar },
-  { title: "Patients", url: "/patients", icon: Users },
-  { title: "Medical Records", url: "/records", icon: FileText },
+  {
+    title: "Appointments",
+    url: "/admin/appointments",
+    icon: Calendar,
+  },
+  // { title: "Patients", url: "/patients", icon: Users },
+  // { title: "Medical Records", url: "/records", icon: FileText },
   {
     title: "Prescriptions",
     url: "/admin/prescription",
@@ -59,20 +67,37 @@ const managementItems = [
     url: "/admin/services",
     icon: FileCog,
   },
-  { title: "Doctors", url: "/doctors", icon: Stethoscope },
-  { title: "Messages", url: "/messages", icon: MessageSquare },
-  { title: "Reports", url: "/reports", icon: PieChart },
-  { title: "Notifications", url: "/notifications", icon: Bell },
+  // { title: "Doctors", url: "/doctors", icon: Stethoscope },
+  // { title: "Messages", url: "/messages", icon: MessageSquare },
+  // { title: "Reports", url: "/reports", icon: PieChart },
+  // { title: "Notifications", url: "/notifications", icon: Bell },
 ];
 
 const settingsItems = [
-  { title: "Profile", url: "/profile", icon: UserCircle },
+  { title: "Profile", url: "/admin/profile", icon: UserCircle },
   { title: "Settings", url: "/admin/settings", icon: Settings },
 ];
 
 export function DashboardSidebar() {
   const { state } = useSidebar();
   const isCollapsed = state === "collapsed";
+
+  const router = useRouter();
+
+  const { logoutUser } = usePostLogoutUser();
+
+  const { data, isLoading } = useGetDoctorProfile();
+
+  const doctorProfile = data?.[0] || {};
+
+  const handleLogout = async () => {
+    const res = await logoutUser();
+
+    if (res.success) {
+      toast.success(res.message);
+      router.replace("/");
+    }
+  };
 
   return (
     <Sidebar
@@ -172,31 +197,42 @@ export function DashboardSidebar() {
         </SidebarGroup>
       </SidebarContent>
 
-      <SidebarFooter className="border-t border-sidebar-border p-4">
-        <div className="flex items-center gap-3">
-          <Avatar className="h-10 w-10 shrink-0">
-            <AvatarImage src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=100&h=100&fit=crop&crop=face" />
-            <AvatarFallback className="bg-primary text-primary-foreground">
-              DR
-            </AvatarFallback>
-          </Avatar>
-          {!isCollapsed && (
-            <div className="flex flex-1 flex-col overflow-hidden">
-              <span className="truncate text-sm font-medium text-sidebar-foreground">
-                Dr. Sarah Wilson
-              </span>
-              <span className="truncate text-xs text-muted-foreground">
-                Cardiologist
-              </span>
-            </div>
-          )}
-          {!isCollapsed && (
-            <button className="rounded-lg p-2 text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground">
-              <LogOut className="h-4 w-4" />
-            </button>
-          )}
-        </div>
-      </SidebarFooter>
+      {isLoading || (
+        <SidebarFooter className="border-t border-sidebar-border p-4">
+          <div className="flex items-center gap-3">
+            <Avatar className="h-10 w-10 shrink-0">
+              <AvatarImage
+                src={
+                  doctorProfile.photoUrl ||
+                  "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=100&h=100&fit=crop&crop=face"
+                }
+                className="object-contain"
+              />
+              <AvatarFallback className="bg-primary text-primary-foreground">
+                DR
+              </AvatarFallback>
+            </Avatar>
+            {!isCollapsed && (
+              <div className="flex flex-1 flex-col overflow-hidden">
+                <span className="truncate text-sm font-medium text-sidebar-foreground">
+                  {doctorProfile.name}
+                </span>
+                <span className="truncate text-xs text-muted-foreground">
+                  {doctorProfile.specialization}
+                </span>
+              </div>
+            )}
+            {!isCollapsed && (
+              <button
+                onClick={handleLogout}
+                className="rounded-lg p-2 text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+              >
+                <LogOut className="h-4 w-4" />
+              </button>
+            )}
+          </div>
+        </SidebarFooter>
+      )}
     </Sidebar>
   );
 }

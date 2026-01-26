@@ -10,7 +10,7 @@ import { Suspense } from "react";
 
 export default async function Services() {
   const services = await getServices();
-  
+
   return (
     <section className="py-12 md:py-16 lg:py-20 xl:py-[80px]">
       <Container>
@@ -46,18 +46,22 @@ export default async function Services() {
 
             {/* Service Cards */}
             <div className="w-full lg:basis-1/2 order-1 lg:order-2">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5 mb-6 md:mb-8">
-                {services?.map((service) => (
-                  <Suspense
-                    key={service._id}
-                    fallback={<ServiceCardLoader />}
-                  >
-                    <ServiceCard service={service} />
-                  </Suspense>
-                ))}
-              </div>
+              {services!.length > 0 ? (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5 mb-6 md:mb-8">
+                  {services?.map((service) => (
+                    <Suspense
+                      key={service._id}
+                      fallback={<ServiceCardLoader />}
+                    >
+                      <ServiceCard service={service} />
+                    </Suspense>
+                  ))}
+                </div>
+              ) : (
+                <h3 className="text-center my-5 font-bold text-3xl">No Services Available!</h3>
+              )}
 
-              <div className="w-full">
+              {services!.length > 0 && <div className="w-full">
                 <Button
                   asChild
                   size="lg"
@@ -71,7 +75,8 @@ export default async function Services() {
                     <ArrowRight className="w-4 h-4 md:w-5 md:h-5" />
                   </Link>
                 </Button>
-              </div>
+              </div>}
+              
             </div>
           </div>
         </div>

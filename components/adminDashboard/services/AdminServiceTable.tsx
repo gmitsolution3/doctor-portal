@@ -204,7 +204,7 @@ export default function ServicesTable({
               <Button
                 variant="ghost"
                 size="sm"
-                onClick={() => window.open(`/services/${service.slug}`, '_blank')}
+                onClick={() => window.open(`/my-services/${service._id}`, '_blank')}
                 className="h-6 w-6 p-0"
               >
                 <ExternalLink className="h-3 w-3" />

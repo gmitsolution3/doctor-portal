@@ -20,12 +20,18 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useState } from "react";
 import { usePostLogoutUser } from "@/hooks/auth/usePostLogoutUser";
+import useGetDoctorProfile from "@/hooks/adminDashboard/settings/useGetDoctorProfile";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
+import Link from "next/link";
 
 export function DashboardHeader() {
   const [isDark, setIsDark] = useState(false);
   const router = useRouter();
+
+  const { data, isLoading } = useGetDoctorProfile();
+
+  const doctorProfile = data?.[0] || {};
 
   const { logoutUser } = usePostLogoutUser();
 
@@ -39,7 +45,7 @@ export function DashboardHeader() {
 
     if (res.success) {
       toast.success(res.message);
-      router.push("/");
+      router.replace("/");
     }
   };
 
@@ -119,22 +125,27 @@ export function DashboardHeader() {
               className="relative flex items-center gap-2 px-2"
             >
               <Avatar className="h-8 w-8">
-                <AvatarImage src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=100&h=100&fit=crop&crop=face" />
+                <AvatarImage
+                  src={
+                    doctorProfile.photoUrl ||
+                    "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=100&h=100&fit=crop&crop=face"
+                  }
+                  className="object-contain"
+                />
                 <AvatarFallback className="bg-primary text-primary-foreground text-xs">
                   DR
                 </AvatarFallback>
               </Avatar>
               <span className="hidden text-sm font-medium lg:block">
-                Dr. Wilson
+                {doctorProfile.name}
               </span>
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DropdownMenuLabel>My Account</DropdownMenuLabel>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem>Profile</DropdownMenuItem>
+            <DropdownMenuItem>
+              <Link href="/admin/profile">Profile</Link>
+            </DropdownMenuItem>
             <DropdownMenuItem>Settings</DropdownMenuItem>
-            <DropdownMenuItem>Help & Support</DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem
               onClick={handleLogout}

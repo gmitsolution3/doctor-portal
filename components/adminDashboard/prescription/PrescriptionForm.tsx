@@ -60,7 +60,7 @@ export default function PrescriptionForm({
     if (currentMedications.length > 1) {
       form.setValue(
         "medications",
-        currentMedications.filter((_, i) => i !== index)
+        currentMedications.filter((_, i) => i !== index),
       );
     }
   };
@@ -77,7 +77,10 @@ export default function PrescriptionForm({
               <FormItem>
                 <FormLabel>Patient Name *</FormLabel>
                 <FormControl>
-                  <Input placeholder="Enter patient name" {...field} />
+                  <Input
+                    placeholder="Enter patient name"
+                    {...field}
+                  />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -99,6 +102,7 @@ export default function PrescriptionForm({
           />
 
           <FormField
+            key={form.watch("patientGender")}
             control={control}
             name="patientGender"
             render={({ field }) => (
@@ -153,7 +157,7 @@ export default function PrescriptionForm({
               variant="outline"
               size="sm"
               onClick={addMedication}
-              className="gap-2"
+              className="gap-2 text-paragraph-primary"
             >
               <Plus className="h-4 w-4" />
               Add Medication
@@ -192,13 +196,17 @@ export default function PrescriptionForm({
         {/* Doctor Information */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <FormField
+            key={form.watch("doctorName")}
             control={control}
             name="doctorName"
             render={({ field }) => (
               <FormItem>
                 <FormLabel>Doctor's Name *</FormLabel>
                 <FormControl>
-                  <Input placeholder="Enter doctor's name" {...field} />
+                  <Input
+                    placeholder="Enter doctor's name"
+                    {...field}
+                  />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -237,7 +245,11 @@ export default function PrescriptionForm({
 
         {/* Submit Button */}
         <div className="flex gap-2">
-          <Button type="submit" disabled={isSubmitting} className="gap-2">
+          <Button
+            type="submit"
+            disabled={isSubmitting}
+            className="gap-2"
+          >
             {isSubmitting ? (
               <Loader2 className="h-4 w-4 animate-spin" />
             ) : (
@@ -250,6 +262,7 @@ export default function PrescriptionForm({
             variant="outline"
             onClick={() => form.reset()}
             disabled={isSubmitting}
+            className="text-paragraph-primary"
           >
             Clear Form
           </Button>
