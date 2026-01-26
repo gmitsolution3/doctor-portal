@@ -9,6 +9,7 @@ interface IServiceProps {
     title: string;
     description: string;
     image: string;
+    icon: string;
   };
 }
 
@@ -18,7 +19,7 @@ export default function ServiceCard({ service }: IServiceProps) {
       <div className="text-center">
         <div className="bg-[#EAF2FC] p-3 rounded-full inline-block">
           <Image
-            src={service.image}
+            src={service.icon as string}
             alt="Service Icon"
             height={500}
             width={500}
@@ -42,7 +43,7 @@ export default function ServiceCard({ service }: IServiceProps) {
           className="text-primary hover:text-primary hover:bg-transparent group p-0 mt-4 md:mt-5 font-semibold text-sm md:text-base"
           asChild
         >
-          <Link href="/about-me">
+          <Link href={`/my-services/${service._id}`}>
             Read More{" "}
             <span className="group-hover:translate-x-1 duration-300 transition-transform">
               <ArrowRight className="w-4 h-4 md:w-5 md:h-5" />

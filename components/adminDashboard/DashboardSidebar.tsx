@@ -28,6 +28,7 @@ import {
   PieChart,
   UserCircle,
   CalendarCheck,
+  FileCog
 } from "lucide-react";
 import {
   Avatar,
@@ -52,6 +53,11 @@ const managementItems = [
     title: "Time Schedule",
     url: "/admin/time-schedule",
     icon: CalendarCheck,
+  },
+  {
+    title: "Services",
+    url: "/admin/services",
+    icon: FileCog,
   },
   { title: "Doctors", url: "/doctors", icon: Stethoscope },
   { title: "Messages", url: "/messages", icon: MessageSquare },
