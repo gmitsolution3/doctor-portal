@@ -5,7 +5,6 @@ import { SidebarProvider } from "@/components/ui/sidebar";
 import { DashboardSidebar } from "@/components/adminDashboard/DashboardSidebar";
 import { DashboardHeader } from "@/components/adminDashboard/DashboardHeader";
 import { Toaster } from "sonner";
-import { requireAuth } from "@/lib/requireAuth";
 import { AuthGuard } from "@/components/AuthGurd";
 
 const poppins = Poppins({
@@ -34,7 +33,6 @@ export default async function AdminDashboardLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  // await requireAuth(["ADMIN"]);
 
   return (
     <>

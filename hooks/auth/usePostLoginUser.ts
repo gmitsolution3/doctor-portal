@@ -1,19 +1,14 @@
-import axios from "axios";
+import axios from "@/lib/axios";
 import useSWRMutation from "swr/mutation";
 
 const loginUser = async (url: string, { arg }: { arg: any }) => {
-  const response = await axios.post(url, arg, {
-    withCredentials: true,
-    headers: {
-      "Content-Type": "application/json",
-    },
-  });
+  const response = await axios.post(url, arg);
   return response.data;
 };
 
 export function usePostLoginUser() {
   const { trigger, data, error, isMutating } = useSWRMutation(
-    `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth/login`,
+    `/auth/login`,
     loginUser,
   );
 
