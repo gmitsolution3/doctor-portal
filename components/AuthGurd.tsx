@@ -3,6 +3,7 @@
 
 import { useEffect, useState } from "react";
 import { ReactNode } from "react";
+import DashboardPreloader from "./reusable/loader/DashboardPreloader";
 
 export function AuthGuard({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
@@ -27,7 +28,7 @@ export function AuthGuard({ children }: { children: ReactNode }) {
   }, []);
 
   if (loading) {
-    return <div className="p-4">Checking session...</div>;
+    return <DashboardPreloader />;
   }
 
   return children;
