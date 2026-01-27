@@ -57,7 +57,7 @@ export default function LoginPage() {
         if (res?.data?.user?.role === "ADMIN") {
           // form.reset();
           // window.location.href = "/admin";
-          // router.push("");
+          router.push("/admin");
         } else {
           form.reset();
           // router.push("/user");
