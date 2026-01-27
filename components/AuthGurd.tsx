@@ -2,14 +2,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ReactNode } from "react";
 
-export function AuthGuard() {
+export function AuthGuard({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     fetch(
       "https://doctor-portal-system-backend.vercel.app/api/v1/auth/me",
-      { credentials: "include" }
+      { credentials: "include" },
     )
       .then(async (res) => {
         if (!res.ok) {
@@ -17,7 +18,7 @@ export function AuthGuard() {
         } else {
           setLoading(false);
 
-          console.log(await res.json())
+          console.log(await res.json());
         }
       })
       .catch(() => {
@@ -29,5 +30,5 @@ export function AuthGuard() {
     return <div className="p-4">Checking session...</div>;
   }
 
-  return null;
+  return children;
 }
