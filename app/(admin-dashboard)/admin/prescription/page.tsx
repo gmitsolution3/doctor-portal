@@ -13,7 +13,7 @@ export default function Prescription() {
     <main>
       <div className="container mx-auto">
         <div className="mb-6">
-          <h1 className="text-xl text-3xl font-bold tracking-tight">
+          <h1 className="text-xl text-3xl font-bold tracking-tight">  
             Prescription Generator
           </h1>
           <p className="text-sm sm:text-base text-muted-foreground mt-2">
