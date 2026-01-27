@@ -119,12 +119,12 @@ export default function AppointmentsPage() {
   return (
     <main>
       <Container>
-        <div className="flex items-center justify-between mb-6">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between mb-6">
           <div>
-            <h1 className="text-3xl font-bold tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
               Appointments Dashboard
             </h1>
-            <p className="text-muted-foreground">
+            <p  className="text-sm sm:text-base text-muted-foreground">
               View and manage all patient appointments
             </p>
           </div>
@@ -214,7 +214,7 @@ export default function AppointmentsPage() {
               </CardDescription>
             </div>
 
-            <div className="flex items-center gap-4 w-full sm:w-auto">
+            <div className="flex flex-col lg:flex-row lg:items-center gap-4 w-full sm:w-auto">
               {/* Type Filter */}
               <Select
                 value={appointmentType}

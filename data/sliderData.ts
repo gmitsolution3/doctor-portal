@@ -5,8 +5,8 @@ export const sliderData = [
     title: "Your Trusted Specialist in Internal Medicine",
     description:
       "Over 15 years of experience in preventive care, chronic disease management, and patient-centered healthcare. Providing compassionate care, accurate diagnosis.",
-    appointmentBookUrl: "/",
-    onlineConsultancyUrl: "/",
+    appointmentBookUrl: "//appointment/offline",
+    onlineConsultancyUrl: "/appointment/online",
   },
   {
     id: 2,
@@ -14,8 +14,8 @@ export const sliderData = [
     title: "Your Trusted Specialist in Internal Medicine",
     description:
       "Over 15 years of experience in preventive care, chronic disease management, and patient-centered healthcare. Providing compassionate care, accurate diagnosis.",
-    appointmentBookUrl: "/",
-    onlineConsultancyUrl: "/",
+    appointmentBookUrl: "//appointment/offline",
+    onlineConsultancyUrl: "/appointment/online",
   },
   {
     id: 3,
@@ -23,8 +23,8 @@ export const sliderData = [
     title: "Your Trusted Specialist in Internal Medicine",
     description:
       "Over 15 years of experience in preventive care, chronic disease management, and patient-centered healthcare. Providing compassionate care, accurate diagnosis.",
-    appointmentBookUrl: "/",
-    onlineConsultancyUrl: "/",
+    appointmentBookUrl: "/appointment/offline",
+    onlineConsultancyUrl: "/appointment/online",
   },
   {
     id: 4,
@@ -32,7 +32,7 @@ export const sliderData = [
     title: "Your Trusted Specialist in Internal Medicine",
     description:
       "Over 15 years of experience in preventive care, chronic disease management, and patient-centered healthcare. Providing compassionate care, accurate diagnosis.",
-    appointmentBookUrl: "/",
-    onlineConsultancyUrl: "/",
+    appointmentBookUrl: "/appointment/offline",
+    onlineConsultancyUrl: "/appointment/online",
   },
 ];

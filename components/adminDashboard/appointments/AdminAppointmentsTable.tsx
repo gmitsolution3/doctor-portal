@@ -79,6 +79,74 @@ const calculateAge = (dateOfBirth: string) => {
   return age;
 };
 
+function ActionMenu({ appointment, onViewDetails, onReschedule, onChangeStatus, handleCancelAppointment, handleGeneratePrescription }: any) {
+  const router = useRouter();
+
+  const handleViewDetails = () => {
+    if (onViewDetails) {
+      onViewDetails(appointment);
+    }
+  };
+
+  const handleReschedule = () => {
+    if (onReschedule) {
+      onReschedule(appointment);
+    }
+  };
+
+  const handleChangeStatus = () => {
+    if (onChangeStatus) {
+      onChangeStatus(appointment);
+    }
+  };
+
+  const handleCancel = () => {
+    handleCancelAppointment(appointment._id);
+  };
+
+  const handlePrescription = () => {
+    router.push(
+      `/admin/prescription?name=${appointment.patientName}&age=${calculateAge(appointment.patientDateOfBirth)}&gender=${appointment.patientGender}&diagnosis=${appointment.patientProblem}`,
+    );
+  };
+
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="ghost" className="h-8 w-8 p-0">
+          <span className="sr-only">Open menu</span>
+          <MoreHorizontal className="h-4 w-4" />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuItem onClick={handleViewDetails}>
+          <Eye className="mr-2 h-4 w-4" />
+          View Details
+        </DropdownMenuItem>
+        <DropdownMenuItem onClick={handlePrescription}>
+          <Calendar className="mr-2 h-4 w-4" />
+          Generate Prescription
+        </DropdownMenuItem>
+        <DropdownMenuItem onClick={handleReschedule}>
+          <Calendar className="mr-2 h-4 w-4" />
+          Reschedule
+        </DropdownMenuItem>
+        <DropdownMenuItem onClick={handleChangeStatus}>
+          <RefreshCw className="mr-2 h-4 w-4" />
+          Change Status
+        </DropdownMenuItem>
+        <DropdownMenuItem
+          onClick={handleCancel}
+          className="text-red-600 focus:text-red-600"
+        >
+          <X className="mr-2 h-4 w-4" />
+          Cancel Appointment
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
 export default function AdminAppointmentsTable({
   data,
   onViewDetails,
@@ -301,68 +369,19 @@ export default function AdminAppointmentsTable({
       cell: ({ row }) => {
         const appointment = row.original;
 
-        const handleViewDetails = () => {
-          if (onViewDetails) {
-            onViewDetails(appointment);
-          }
-        };
-
-        const handleReschedule = () => {
-          if (onReschedule) {
-            onReschedule(appointment);
-          }
-        };
-
-        const handleChangeStatus = () => {
-          if (onChangeStatus) {
-            onChangeStatus(appointment);
-          }
-        };
-
-        const handleCancel = () => {
-          handleCancelAppointment(appointment._id);
-        };
-
-        const handleGeneratePrescription = () => {
-          router.push(
-            `/admin/prescription?name=${appointment.patientName}&age=${calculateAge(appointment.patientDateOfBirth)}&gender=${appointment.patientGender}&diagnosis=${appointment.patientProblem}`,
-          );
-        };
-
         return (
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="ghost" className="h-8 w-8 p-0">
-                <span className="sr-only">Open menu</span>
-                <MoreHorizontal className="h-4 w-4" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              <DropdownMenuItem onClick={handleViewDetails}>
-                <Eye className="mr-2 h-4 w-4" />
-                View Details
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={handleGeneratePrescription}>
-                <Calendar className="mr-2 h-4 w-4" />
-                Generate Prescription
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={handleReschedule}>
-                <Calendar className="mr-2 h-4 w-4" />
-                Reschedule
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={handleChangeStatus}>
-                <RefreshCw className="mr-2 h-4 w-4" />
-                Change Status
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={handleCancel}
-                className="text-red-600 focus:text-red-600"
-              >
-                <X className="mr-2 h-4 w-4" />
-                Cancel Appointment
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+          <ActionMenu
+            appointment={appointment}
+            onViewDetails={onViewDetails}
+            onReschedule={onReschedule}
+            onChangeStatus={onChangeStatus}
+            handleCancelAppointment={handleCancelAppointment}
+            handleGeneratePrescription={() => {
+              router.push(
+                `/admin/prescription?name=${appointment.patientName}&age=${calculateAge(appointment.patientDateOfBirth)}&gender=${appointment.patientGender}&diagnosis=${appointment.patientProblem}`,
+              );
+            }}
+          />
         );
       },
     },
@@ -375,53 +394,234 @@ export default function AdminAppointmentsTable({
   });
 
   return (
-    <div className="rounded-md border">
-      <Table>
-        <TableHeader>
-          {table.getHeaderGroups().map((headerGroup) => (
-            <TableRow key={headerGroup.id}>
-              {headerGroup.headers.map((header) => (
-                <TableHead key={header.id}>
-                  {header.isPlaceholder
-                    ? null
-                    : flexRender(
-                        header.column.columnDef.header,
-                        header.getContext(),
-                      )}
-                </TableHead>
-              ))}
-            </TableRow>
-          ))}
-        </TableHeader>
-        <TableBody>
-          {table.getRowModel().rows?.length ? (
-            table.getRowModel().rows.map((row) => (
-              <TableRow
-                key={row.id}
-                data-state={row.getIsSelected() && "selected"}
-              >
-                {row.getVisibleCells().map((cell) => (
-                  <TableCell key={cell.id}>
-                    {flexRender(
-                      cell.column.columnDef.cell,
-                      cell.getContext(),
-                    )}
-                  </TableCell>
+    <>
+      {/* Desktop Table - hidden on mobile */}
+      <div className="hidden sm:block rounded-md border overflow-x-auto">
+        <Table className="min-w-[1000px]">
+          <TableHeader>
+            {table.getHeaderGroups().map((headerGroup) => (
+              <TableRow key={headerGroup.id}>
+                {headerGroup.headers.map((header) => (
+                  <TableHead key={header.id}>
+                    {header.isPlaceholder
+                      ? null
+                      : flexRender(
+                          header.column.columnDef.header,
+                          header.getContext(),
+                        )}
+                  </TableHead>
                 ))}
               </TableRow>
-            ))
-          ) : (
-            <TableRow>
-              <TableCell
-                colSpan={columns.length}
-                className="h-24 text-center"
+            ))}
+          </TableHeader>
+          <TableBody>
+            {table.getRowModel().rows?.length ? (
+              table.getRowModel().rows.map((row) => (
+                <TableRow
+                  key={row.id}
+                  data-state={row.getIsSelected() && "selected"}
+                >
+                  {row.getVisibleCells().map((cell) => (
+                    <TableCell key={cell.id}>
+                      {flexRender(
+                        cell.column.columnDef.cell,
+                        cell.getContext(),
+                      )}
+                    </TableCell>
+                  ))}
+                </TableRow>
+              ))
+            ) : (
+              <TableRow>
+                <TableCell
+                  colSpan={columns.length}
+                  className="h-24 text-center"
+                >
+                  No appointments found.
+                </TableCell>
+              </TableRow>
+            )}
+          </TableBody>
+        </Table>
+      </div>
+
+      {/* Mobile Cards - shown on small screens */}
+      <div className="sm:hidden space-y-4">
+        {data.map((appointment) => {
+          const getGenderBadge = (gender: string) => {
+            const config = {
+              male: {
+                color: "bg-blue-50 text-blue-700",
+                label: "Male",
+              },
+              female: {
+                color: "bg-pink-50 text-pink-700",
+                label: "Female",
+              },
+              other: {
+                color: "bg-purple-50 text-purple-700",
+                label: "Other",
+              },
+            }[gender] || {
+              color: "bg-gray-50 text-gray-700",
+              label: "Other",
+            };
+
+            return (
+              <Badge
+                variant="outline"
+                className={`${config.color} border-0 text-xs`}
               >
-                No appointments found.
-              </TableCell>
-            </TableRow>
-          )}
-        </TableBody>
-      </Table>
-    </div>
+                {config.label}
+              </Badge>
+            );
+          };
+
+          const getStatusBadge = (status: string) => {
+            const statusConfig = {
+              BOOKED: {
+                color: "bg-blue-100 text-blue-800",
+                label: "Booked",
+              },
+              COMPLETED: {
+                color: "bg-green-100 text-green-800",
+                label: "Completed",
+              },
+              CANCELLED: {
+                color: "bg-red-100 text-red-800",
+                label: "Cancelled",
+              },
+              PENDING: {
+                color: "bg-yellow-100 text-yellow-800",
+                label: "Pending",
+              },
+            }[status] || {
+              color: "bg-gray-100 text-gray-800",
+              label: status,
+            };
+
+            return (
+              <Badge
+                variant="outline"
+                className={`${statusConfig.color} border-0 text-xs`}
+              >
+                {statusConfig.label}
+              </Badge>
+            );
+          };
+
+          const getTypeBadge = (type: string) => {
+            const typeConfig = {
+              ONLINE: {
+                color: "bg-green-100 text-green-800",
+                label: "Online",
+              },
+              OFFLINE: {
+                color: "bg-blue-100 text-blue-800",
+                label: "Offline",
+              },
+            }[type] || {
+              color: "bg-gray-100 text-gray-800",
+              label: type,
+            };
+
+            return (
+              <Badge
+                variant="outline"
+                className={`${typeConfig.color} border-0 text-xs`}
+              >
+                {typeConfig.label}
+              </Badge>
+            );
+          };
+
+          const getPaymentBadge = (isPaid: boolean) => {
+            const statusConfig = isPaid ? {
+              color: "bg-green-100 text-green-800",
+              label: "Paid",
+            } : {
+              color: "bg-red-100 text-red-800",
+              label: "Not Paid",
+            };
+
+            return (
+              <Badge
+                variant="outline"
+                className={`${statusConfig.color} border-0 text-xs`}
+              >
+                {statusConfig.label}
+              </Badge>
+            );
+          };
+
+          return (
+            <div
+              key={appointment._id}
+              className="border rounded-lg p-4 space-y-3"
+            >
+              <div className="flex justify-between items-start">
+                <div>
+                  <p className="font-semibold">
+                    {format(new Date(appointment.date), "MMM dd, yyyy")}
+                  </p>
+                  <p className="text-sm text-muted-foreground">
+                    {to12Hour(appointment.startTime)} - {to12Hour(appointment.endTime)}
+                  </p>
+                </div>
+                <ActionMenu
+                  appointment={appointment}
+                  onViewDetails={onViewDetails}
+                  onReschedule={onReschedule}
+                  onChangeStatus={onChangeStatus}
+                  handleCancelAppointment={handleCancelAppointment}
+                  handleGeneratePrescription={() => {
+                    router.push(
+                      `/admin/prescription?name=${appointment.patientName}&age=${calculateAge(appointment.patientDateOfBirth)}&gender=${appointment.patientGender}&diagnosis=${appointment.patientProblem}`,
+                    );
+                  }}
+                />
+              </div>
+
+              <div className="space-y-2">
+                <div className="flex justify-between items-center">
+                  <span className="font-medium">{appointment.patientName}</span>
+                  <span className="text-sm text-muted-foreground">
+                    {calculateAge(appointment.patientDateOfBirth)} yrs
+                  </span>
+                </div>
+                <div className="flex items-center gap-2">
+                  {getGenderBadge(appointment.patientGender)}
+                  <span className="text-sm truncate">{appointment.patientEmail}</span>
+                </div>
+                <p className="text-sm">{appointment.patientPhone}</p>
+              </div>
+
+              <div className="flex flex-wrap gap-2">
+                {getTypeBadge(appointment.type)}
+                {getStatusBadge(appointment.status)}
+                {getPaymentBadge(appointment.isPaid)}
+              </div>
+
+              <div className="flex justify-between items-center pt-2 border-t">
+                <div>
+                  <p className="text-sm text-muted-foreground">Consultation Fee</p>
+                  <p className="font-medium">৳{appointment.consultationFee}</p>
+                </div>
+                <div>
+                  <p className="text-sm text-muted-foreground text-right">Problem</p>
+                  <p className="text-sm truncate max-w-[150px]">{appointment.patientProblem}</p>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+        
+        {data.length === 0 && (
+          <div className="border rounded-lg p-8 text-center">
+            <p className="text-muted-foreground">No appointments found.</p>
+          </div>
+        )}
+      </div>
+    </>
   );
 }
