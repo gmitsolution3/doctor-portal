@@ -8,6 +8,7 @@ import DateLoader from "@/components/reusable/loader/DateLoader";
 import TimeLoader from "@/components/reusable/loader/TimeLoader";
 
 import { ITimeWindow, ITimeSlot, IBookData } from "@/types";
+import { IDoctorProfile } from "@/types";
 import { mutate } from "swr";
 import AppointmentForm from "./AppointmentForm";
 import useGetTimeSlot from "@/hooks/useGetTimeSlot";
@@ -32,8 +33,10 @@ const monthNames = [
 
 export default function BookAppointment({
   appointmentType,
+  doctorInfo,
 }: {
   appointmentType: string;
+  doctorInfo: IDoctorProfile;
 }) {
   const [selectedDate, setSelectedDate] = useState<string | null>(
     null,
@@ -75,6 +78,7 @@ export default function BookAppointment({
         dayOfWeek: currentDayOfWeek,
       };
     }) || [];
+
   const timeWindows = dateData?.timeWindow || [];
   const timeSlots = timeSlotData?.data || [];
 
@@ -106,7 +110,7 @@ export default function BookAppointment({
       date: selectedDate,
       startTime: selectedTimeSlot?.start || "",
       endTime: selectedTimeSlot?.end || "",
-      consultationFee: 750,
+      consultationFee: doctorInfo.consultationFee,
     };
 
     const res = await bookAppointment(payload);

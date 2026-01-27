@@ -28,7 +28,10 @@ export default async function OfflineAppointment({
         </Suspense>
 
         <div className="mt-10">
-          <BookAppointment appointmentType={appointmentType} />
+          <BookAppointment
+            appointmentType={appointmentType}
+            doctorInfo={doctorInformation as IDoctorProfile}
+          />
         </div>
 
         <div className="mt-10">
