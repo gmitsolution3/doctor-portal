@@ -144,7 +144,7 @@ export default function AdminServicesPage() {
   };
 
   const handleEditService = (service: IDoctorService) => {
-    router.push(`/admin/services/update/${service._id}`)
+    router.push(`/admin/services/update/${service._id}`);
     console.log("Editing service:", service._id);
   };
 
@@ -159,18 +159,21 @@ export default function AdminServicesPage() {
 
   return (
     <main>
-      <Container>
-        <div className="flex items-center justify-between mb-6">
+      <div className="container mx-auto">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between mb-6">
           <div>
-            <h1 className="text-3xl font-bold tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
               Services Management
             </h1>
-            <p className="text-muted-foreground">
+            <p className="text-sm sm:text-base text-muted-foreground">
               Manage and organize all medical services
             </p>
           </div>
-          <div className="flex items-center gap-2">
-            <Button onClick={handleAddService}>
+          <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+            <Button
+              className="w-full sm:w-auto"
+              onClick={handleAddService}
+            >
               <Plus className="mr-2 h-4 w-4" />
               Add New Service
             </Button>
@@ -186,15 +189,13 @@ export default function AdminServicesPage() {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              {isLoading ? (
-                <div className="animate-pulse">
-                  <div className="h-10 w-20 bg-gray-200 rounded"></div>
-                </div>
-              ) : (
-                <div className="text-4xl text-paragraph-secondary font-bold">
-                  {totalServices}
-                </div>
-              )}
+              <div className="text-4xl font-bold">
+                {isLoading ? (
+                  <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary"></div>
+                ) : (
+                  totalServices
+                )}
+              </div>
             </CardContent>
           </Card>
           <Card>
@@ -204,15 +205,13 @@ export default function AdminServicesPage() {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              {isLoading ? (
-                <div className="animate-pulse">
-                  <div className="h-10 w-16 bg-gray-200 rounded"></div>
-                </div>
-              ) : (
-                <div className="text-4xl text-paragraph-secondary font-bold">
-                  {activeServices}
-                </div>
-              )}
+              <div className="text-4xl font-bold">
+                {isLoading ? (
+                  <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary"></div>
+                ) : (
+                  activeServices
+                )}
+              </div>
             </CardContent>
           </Card>
           <Card>
@@ -222,15 +221,13 @@ export default function AdminServicesPage() {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              {isLoading ? (
-                <div className="animate-pulse">
-                  <div className="h-10 w-16 bg-gray-200 rounded"></div>
-                </div>
-              ) : (
-                <div className="text-4xl text-paragraph-secondary font-bold">
-                  {specialtyServices}
-                </div>
-              )}
+              <div className="text-4xl font-bold">
+                {isLoading ? (
+                  <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary"></div>
+                ) : (
+                  specialtyServices
+                )}
+              </div>
             </CardContent>
           </Card>
           <Card>
@@ -240,15 +237,13 @@ export default function AdminServicesPage() {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              {isLoading ? (
-                <div className="animate-pulse">
-                  <div className="h-10 w-16 bg-gray-200 rounded"></div>
-                </div>
-              ) : (
-                <div className="text-4xl text-paragraph-secondary font-bold">
+              <div className="text-4xl font-bold">
+                {isLoading ? (
+                  <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary"></div>
+                ) : (
                   0
-                </div>
-              )}
+                )}
+              </div>
             </CardContent>
           </Card>
         </div>
@@ -263,39 +258,41 @@ export default function AdminServicesPage() {
               </CardDescription>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 w-full sm:w-auto">
-              <div className="flex items-center gap-4 w-full sm:w-auto">
-                {/* Status Filter */}
-                <Select
-                  value={statusFilter}
-                  onValueChange={setStatusFilter}
-                  disabled={isLoading}
-                >
-                  <SelectTrigger className="w-full sm:w-[150px]">
+            <div className="flex items-center gap-4 w-full sm:w-auto">
+              <Select
+                value={statusFilter}
+                onValueChange={setStatusFilter}
+              >
+                <SelectTrigger className="w-full sm:w-[180px]">
+                  <div className="flex items-center gap-2">
+                    <Filter className="h-4 w-4" />
+                    <SelectValue placeholder="Status" />
+                  </div>
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">
                     <div className="flex items-center gap-2">
-                      <Filter className="h-4 w-4" />
-                      <SelectValue placeholder="Status" />
+                      <div className="h-2 w-2 rounded-full bg-gray-500" />
+                      All Status
                     </div>
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="all">All Status</SelectItem>
-                    <SelectItem value="active">Active</SelectItem>
-                    <SelectItem value="inactive">Inactive</SelectItem>
-                  </SelectContent>
-                </Select>
-                <Button
-                  variant="outline"
-                  onClick={handleRefresh}
-                  disabled={isLoading}
-                  className="text-paragraph-primary"
-                >
-                  {isLoading ? (
-                    <RefreshCw className="animate-spin" />
-                  ) : (
-                    <RefreshCw />
-                  )}
-                </Button>
-              </div>
+                  </SelectItem>
+                  <SelectItem value="active">Active</SelectItem>
+                  <SelectItem value="inactive">Inactive</SelectItem>
+                </SelectContent>
+              </Select>
+
+              <Button
+                variant="outline"
+                onClick={handleRefresh}
+                disabled={isLoading}
+                className="text-paragraph-primary"
+              >
+                {isLoading ? (
+                  <RefreshCw className="animate-spin" />
+                ) : (
+                  <RefreshCw />
+                )}
+              </Button>
             </div>
           </CardHeader>
           <CardContent>
@@ -329,7 +326,7 @@ export default function AdminServicesPage() {
             )}
           </CardContent>
         </Card>
-      </Container>
+      </div>
     </main>
   );
 }
