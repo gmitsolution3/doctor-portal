@@ -59,7 +59,7 @@ export default function LoginPage() {
           router.push("/admin");
         } else {
           form.reset();
-          // router.push("/user");
+          router.push("/user");
         }
       }
     } catch (error) {

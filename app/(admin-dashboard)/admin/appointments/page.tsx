@@ -118,17 +118,26 @@ export default function AppointmentsPage() {
 
   return (
     <main>
-      <Container>
+      <div className="container mx-auto">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between mb-6">
           <div>
+            
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
               Appointments Dashboard
             </h1>
-            <p  className="text-sm sm:text-base text-muted-foreground">
+            <p className="text-sm sm:text-base text-muted-foreground">
               View and manage all patient appointments
             </p>
           </div>
-          <div className="flex items-center gap-2"></div>
+          <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+            <Button
+              variant="outline"
+              className="w-full sm:w-auto text-paragraph-primary"
+            >
+              <Download className="mr-2 h-4 w-4" />
+              Export
+            </Button>
+          </div>
         </div>
 
         {/* Stats cards */}
@@ -140,13 +149,13 @@ export default function AppointmentsPage() {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              {isLoading ? (
-                <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary"></div>
-              ) : (
-                <div className="text-4xl text-paragraph-primary font-bold">
-                  {totalAppointments}
-                </div>
-              )}
+              <div className="text-4xl font-bold">
+                {isLoading ? (
+                  <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary"></div>
+                ) : (
+                  totalAppointments
+                )}
+              </div>
             </CardContent>
           </Card>
           <Card>
@@ -156,13 +165,13 @@ export default function AppointmentsPage() {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              {isLoading ? (
-                <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary"></div>
-              ) : (
-                <div className="text-4xl text-paragraph-primary font-bold">
-                  ৳{totalRevenue}
-                </div>
-              )}
+              <div className="text-4xl font-bold">
+                {isLoading ? (
+                  <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary"></div>
+                ) : (
+                  `৳${totalRevenue}`
+                )}
+              </div>
             </CardContent>
           </Card>
           <Card>
@@ -172,13 +181,13 @@ export default function AppointmentsPage() {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              {isLoading ? (
-                <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary"></div>
-              ) : (
-                <div className="text-4xl text-paragraph-primary font-bold">
-                  {onlineAppointments}
-                </div>
-              )}
+              <div className="text-4xl font-bold">
+                {isLoading ? (
+                  <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary"></div>
+                ) : (
+                  onlineAppointments
+                )}
+              </div>
             </CardContent>
           </Card>
           <Card>
@@ -188,13 +197,13 @@ export default function AppointmentsPage() {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              {isLoading ? (
-                <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary"></div>
-              ) : (
-                <div className="text-4xl text-paragraph-primary font-bold">
-                  {offlineAppointments}
-                </div>
-              )}
+              <div className="text-4xl font-bold">
+                {isLoading ? (
+                  <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary"></div>
+                ) : (
+                  offlineAppointments
+                )}
+              </div>
             </CardContent>
           </Card>
         </div>
@@ -204,50 +213,60 @@ export default function AppointmentsPage() {
             <div>
               <CardTitle>All Appointments</CardTitle>
               <CardDescription className="mt-2">
-                {isLoading ? (
-                  <div className="animate-pulse">
-                    <div className="h-4 w-48 bg-gray-200 rounded"></div>
-                  </div>
-                ) : (
-                  `View and manage all patient appointments. Total: ${appointments.length} appointments`
-                )}
+                View and manage all patient appointments. Total: {appointments?.length} appointments
               </CardDescription>
             </div>
 
             <div className="flex flex-col lg:flex-row lg:items-center gap-4 w-full sm:w-auto">
-              {/* Type Filter */}
               <Select
                 value={appointmentType}
                 onValueChange={setAppointmentType}
-                disabled={isLoading}
               >
-                <SelectTrigger className="w-full sm:w-[150px]">
+                <SelectTrigger className="w-full sm:w-[180px]">
                   <div className="flex items-center gap-2">
                     <Filter className="h-4 w-4" />
                     <SelectValue placeholder="Type" />
                   </div>
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="ALL">All Types</SelectItem>
-                  <SelectItem value="ONLINE">Online</SelectItem>
-                  <SelectItem value="OFFLINE">Offline</SelectItem>
+                  <SelectItem value="ALL">
+                    <div className="flex items-center gap-2">
+                      <div className="h-2 w-2 rounded-full bg-gray-500" />
+                      All Types
+                    </div>
+                  </SelectItem>
+                  <SelectItem value="ONLINE">
+                    <div className="flex items-center gap-2">
+                      <div className="h-2 w-2 rounded-full bg-green-500" />
+                      Online
+                    </div>
+                  </SelectItem>
+                  <SelectItem value="OFFLINE">
+                    <div className="flex items-center gap-2">
+                      <div className="h-2 w-2 rounded-full bg-blue-500" />
+                      Offline
+                    </div>
+                  </SelectItem>
                 </SelectContent>
               </Select>
 
-              {/* Status Filter */}
               <Select
                 value={appointmentStatus}
                 onValueChange={setAppointmentStatus}
-                disabled={isLoading}
               >
-                <SelectTrigger className="w-full sm:w-[150px]">
+                <SelectTrigger className="w-full sm:w-[180px]">
                   <div className="flex items-center gap-2">
                     <Filter className="h-4 w-4" />
                     <SelectValue placeholder="Status" />
                   </div>
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="ALL">All Status</SelectItem>
+                  <SelectItem value="ALL">
+                    <div className="flex items-center gap-2">
+                      <div className="h-2 w-2 rounded-full bg-gray-500" />
+                      All Status
+                    </div>
+                  </SelectItem>
                   <SelectItem value="BOOKED">Booked</SelectItem>
                   <SelectItem value="COMPLETED">Completed</SelectItem>
                   <SelectItem value="CANCELLED">Cancelled</SelectItem>
@@ -255,13 +274,11 @@ export default function AppointmentsPage() {
                 </SelectContent>
               </Select>
 
-              {/* Payment Filter */}
               <Select
                 value={paymentStatus}
                 onValueChange={setPaymentStatus}
-                disabled={isLoading}
               >
-                <SelectTrigger className="w-full sm:w-[150px]">
+                <SelectTrigger className="w-full sm:w-[180px]">
                   <div className="flex items-center gap-2">
                     <Filter className="h-4 w-4" />
                     <SelectValue placeholder="Payment" />
@@ -296,7 +313,7 @@ export default function AppointmentsPage() {
                   Loading appointments...
                 </p>
               </div>
-            ) : appointments.length === 0 ? (
+            ) : appointments?.length === 0 ? (
               <div className="flex flex-col items-center justify-center h-64 space-y-4">
                 <div className="rounded-full h-12 w-12 bg-gray-100 flex items-center justify-center">
                   <Calendar className="h-6 w-6 text-gray-400" />
@@ -315,7 +332,7 @@ export default function AppointmentsPage() {
             )}
           </CardContent>
         </Card>
-      </Container>
+      </div>
 
       {/* Appointment detail modal */}
       <AdminAppointmentDetailModal
