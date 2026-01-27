@@ -29,6 +29,15 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async rewrites() {
+    return [
+      {
+        source: "/api/:path*",
+        destination:
+          "https://doctor-portal-system-backend.vercel.app/:path*",
+      },
+    ];
+  },
 };
 
 export default nextConfig;
