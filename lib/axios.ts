@@ -1,13 +1,7 @@
 import axios from "axios";
 
-const isServer = typeof window === "undefined";
-
 const axiosInstance = axios.create({
-  baseURL: isServer
-    ? process.env.NEXT_PUBLIC_API_BASE_URL
-      ? `${process.env.NEXT_PUBLIC_API_BASE_URL}/api`
-      : "http://localhost:3000/api"
-    : "/api",
+  baseURL: process.env.NEXT_PUBLIC_API_BASE_URL,
   withCredentials: true,
   headers: {
     "Content-Type": "application/json",
