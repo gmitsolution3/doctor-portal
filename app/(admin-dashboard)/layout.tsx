@@ -6,6 +6,7 @@ import { DashboardSidebar } from "@/components/adminDashboard/DashboardSidebar";
 import { DashboardHeader } from "@/components/adminDashboard/DashboardHeader";
 import { Toaster } from "sonner";
 import { requireAuth } from "@/lib/requireAuth";
+import { AuthGuard } from "@/components/AuthGurd";
 
 const poppins = Poppins({
   weight: [
@@ -33,24 +34,27 @@ export default async function AdminDashboardLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  await requireAuth(["ADMIN"]);
+  // await requireAuth(["ADMIN"]);
 
   return (
-    <html lang="en">
-      <body className={`${poppins.className} antialiased`}>
-        <SidebarProvider>
-          <div className="flex min-h-screen w-full">
-            <DashboardSidebar />
-            <div className="flex flex-1 flex-col">
-              <DashboardHeader />
-              <main className="flex-1 overflow-auto bg-background p-4 lg:p-6">
-                {children}
-              </main>
+    <>
+      <AuthGuard />
+      <html lang="en">
+        <body className={`${poppins.className} antialiased`}>
+          <SidebarProvider>
+            <div className="flex min-h-screen w-full">
+              <DashboardSidebar />
+              <div className="flex flex-1 flex-col">
+                <DashboardHeader />
+                <main className="flex-1 overflow-auto bg-background p-4 lg:p-6">
+                  {children}
+                </main>
+              </div>
             </div>
-          </div>
-        </SidebarProvider>
-        <Toaster position="top-right" richColors closeButton />
-      </body>
-    </html>
+          </SidebarProvider>
+          <Toaster position="top-right" richColors closeButton />
+        </body>
+      </html>
+    </>
   );
 }

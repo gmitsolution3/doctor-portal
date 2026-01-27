@@ -1,4 +1,4 @@
-import axios from "@/lib/axios";
+import axios from "axios";
 import useSWRMutation from "swr/mutation";
 import { mutate } from "swr";
 import { toast } from "sonner";
@@ -14,7 +14,7 @@ const logoutUser = async (url: string, { arg }: { arg: any }) => {
 
 export function usePostLogoutUser() {
   const { trigger, data, error, isMutating } = useSWRMutation(
-    "/auth/logout",
+    `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth/logout`,
     logoutUser,
   );
 
