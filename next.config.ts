@@ -34,7 +34,7 @@ const nextConfig: NextConfig = {
       {
         source: "/api/:path*",
         destination:
-          "https://doctor-portal-system-backend.vercel.app/:path*",
+          "https://doctor-portal-system-backend.vercel.app/api/v1/:path*",
       },
     ];
   },
