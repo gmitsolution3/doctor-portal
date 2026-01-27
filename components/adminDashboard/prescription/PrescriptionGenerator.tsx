@@ -195,8 +195,8 @@ export default function PrescriptionGenerator() {
   ];
 
   return (
-    <div className="space-y-6">
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div className="space-y-6 px-4 sm:px-6 lg:px-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {stats.map((stat, index) => (
           <Card key={index}>
             <CardContent className="p-4 flex items-center justify-between">
@@ -218,16 +218,17 @@ export default function PrescriptionGenerator() {
 
       <Card>
         <CardHeader>
-          <div className="flex items-center justify-between">
-            <CardTitle className="text-2xl font-bold flex items-center gap-2">
-              <Pill className="h-6 w-6" />
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <CardTitle className="text-xl sm:text-2xl font-bold flex items-center gap-2">
+              <Pill className="h-5 w-5 sm:h-6 sm:w-6" />
               Prescription Generator
             </CardTitle>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2 w-full sm:w-auto">
               <Button
                 variant="outline"
                 onClick={handleLoadTemplate}
-                className="gap-2 text-paragraph-primary"
+                className="gap-2 text-paragraph-primary w-full sm:w-auto"
+                size="sm"
               >
                 <RotateCcw className="h-4 w-4" />
                 Load Template
@@ -235,7 +236,8 @@ export default function PrescriptionGenerator() {
               <Button
                 variant="outline"
                 onClick={handleSaveTemplate}
-                className="gap-2 text-paragraph-primary"
+                className="gap-2 text-paragraph-primary w-full sm:w-auto"
+                size="sm"
               >
                 <Save className="h-4 w-4" />
                 Save Template
@@ -248,7 +250,7 @@ export default function PrescriptionGenerator() {
             value={activeTab}
             onValueChange={(v: any) => setActiveTab(v)}
           >
-            <TabsList className="grid w-full md:w-auto grid-cols-2">
+            <TabsList className="grid w-full grid-cols-2">
               <TabsTrigger value="create">
                 Create Prescription
               </TabsTrigger>
@@ -263,23 +265,29 @@ export default function PrescriptionGenerator() {
 
             <TabsContent value="preview">
               <div className="space-y-4">
-                <div ref={previewRef}>
+                <div ref={previewRef} className="overflow-x-auto">
                   <PrescriptionPreview data={form.watch()} />
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  <Button onClick={handlePrint} className="gap-2">
+                  <Button
+                    onClick={handlePrint}
+                    className="gap-2 w-full sm:w-auto"
+                  >
                     <Printer className="h-4 w-4" />
                     Print Prescription
                   </Button>
                   <Button
                     variant="outline"
                     onClick={() => setActiveTab("create")}
-                    className="gap-2"
+                    className="gap-2 w-full sm:w-auto"
                   >
                     <Plus className="h-4 w-4" />
                     Create Another
                   </Button>
-                  <Button variant="outline" className="gap-2">
+                  <Button
+                    variant="outline"
+                    className="gap-2 w-full sm:w-auto"
+                  >
                     <Download className="h-4 w-4" />
                     Download PDF
                   </Button>
@@ -293,7 +301,9 @@ export default function PrescriptionGenerator() {
       {prescriptionHistory.length > 0 && (
         <Card>
           <CardHeader>
-            <CardTitle>Recent Prescriptions</CardTitle>
+            <CardTitle className="text-xl sm:text-2xl">
+              Recent Prescriptions
+            </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-2">
@@ -301,7 +311,7 @@ export default function PrescriptionGenerator() {
                 .slice(-5)
                 .map((prescription, index) => (
                   <Card key={index} className="p-4">
-                    <div className="flex justify-between items-center">
+                    <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                       <div className="flex items-center gap-4">
                         <User className="h-8 w-8 text-primary" />
                         <div>
@@ -320,6 +330,7 @@ export default function PrescriptionGenerator() {
                           form.reset(prescription);
                           setActiveTab("create");
                         }}
+                        className="w-full sm:w-auto"
                       >
                         Reuse
                       </Button>
