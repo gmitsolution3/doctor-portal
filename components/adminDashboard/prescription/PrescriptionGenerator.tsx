@@ -180,7 +180,7 @@ export default function PrescriptionGenerator() {
       title: "Total Prescriptions",
       value: prescriptionHistory.length.toString(),
       icon: <Pill className="h-4 w-4" />,
-      color: "bg-blue-500",
+      color: "bg-blue-500 text-white",
     },
     {
       title: "Today's Prescriptions",
@@ -190,12 +190,12 @@ export default function PrescriptionGenerator() {
         )
         .length.toString(),
       icon: <Calendar className="h-4 w-4" />,
-      color: "bg-green-500",
+      color: "bg-green-500 text-white",
     },
   ];
 
   return (
-    <div className="space-y-6 px-4 sm:px-6 lg:px-8">
+    <div className="space-y-6">
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {stats.map((stat, index) => (
           <Card key={index}>
@@ -279,17 +279,10 @@ export default function PrescriptionGenerator() {
                   <Button
                     variant="outline"
                     onClick={() => setActiveTab("create")}
-                    className="gap-2 w-full sm:w-auto"
+                    className="gap-2 w-full sm:w-auto text-paragraph-primary"
                   >
                     <Plus className="h-4 w-4" />
                     Create Another
-                  </Button>
-                  <Button
-                    variant="outline"
-                    className="gap-2 w-full sm:w-auto"
-                  >
-                    <Download className="h-4 w-4" />
-                    Download PDF
                   </Button>
                 </div>
               </div>
