@@ -132,25 +132,25 @@ const DoctorProfileForm = forwardRef<
   return (
     <Form {...form}>
       <form className="space-y-8">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
           <div className="lg:col-span-1">
             <Card>
               <CardHeader>
-                <CardTitle>Edit Profile</CardTitle>
-                <CardDescription>
+                <CardTitle className="text-lg sm:text-xl">Edit Profile</CardTitle>
+                <CardDescription className="text-xs sm:text-sm">
                   Complete all sections to update doctor profile
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <div className="space-y-6">
-                  <div className="flex flex-col items-center space-y-4">
-                    <Avatar className="h-32 w-32">
+                <div className="space-y-4 sm:space-y-6">
+                  <div className="flex flex-col items-center space-y-3 sm:space-y-4">
+                    <Avatar className="h-24 w-24 sm:h-32 sm:w-32">
                       <AvatarImage
                         src={doctor.photoUrl}
                         alt={doctor.name}
                         className="object-cover"
                       />
-                      <AvatarFallback className="text-2xl">
+                      <AvatarFallback className="text-lg sm:text-2xl">
                         {doctor.name
                           .split(" ")
                           .map((n) => n[0])
@@ -158,13 +158,13 @@ const DoctorProfileForm = forwardRef<
                       </AvatarFallback>
                     </Avatar>
                     <div className="text-center">
-                      <h3 className="text-lg font-semibold">
+                      <h3 className="text-base sm:text-lg font-semibold">
                         {doctor.name}
                       </h3>
-                      <p className="text-sm text-muted-foreground">
+                      <p className="text-xs sm:text-sm text-muted-foreground">
                         {doctor.designation}
                       </p>
-                      <Badge variant="secondary" className="mt-2">
+                      <Badge variant="secondary" className="mt-1 sm:mt-2 text-xs">
                         {doctor.specialization}
                       </Badge>
                     </div>
@@ -182,7 +182,7 @@ const DoctorProfileForm = forwardRef<
                           setActiveTab(step.id);
                           setCurrentStep(index);
                         }}
-                        className="cursor-pointer"
+                        className="cursor-pointer text-xs sm:text-sm"
                       />
                     ))}
                   </Stepper>
@@ -193,21 +193,32 @@ const DoctorProfileForm = forwardRef<
 
           <div className="lg:col-span-2">
             <Card>
-              <CardHeader>
+              <CardHeader className="px-4 sm:px-6">
                 <Tabs
                   value={activeTab}
                   onValueChange={handleTabChange}
                 >
-                  <TabsList className="grid grid-cols-5 mb-4">
+                  <TabsList className="grid grid-cols-5 mb-4 gap-2">
                     {steps.map((step) => (
-                      <TabsTrigger key={step.id} value={step.id}>
-                        {step.label}
+                      <TabsTrigger 
+                        key={step.id} 
+                        value={step.id}
+                        className="text-xs sm:text-sm px-2 py-1.5 sm:px-3 sm:py-2 truncate"
+                      >
+                        <span className="hidden xs:inline">{step.label}</span>
+                        <span className="xs:hidden">
+                          {step.id === "basic" && "Basic"}
+                          {step.id === "professional" && "Prof"}
+                          {step.id === "location" && "Location"}
+                          {step.id === "schedule" && "Schedule"}
+                          {step.id === "social" && "Social"}
+                        </span>
                       </TabsTrigger>
                     ))}
                   </TabsList>
                 </Tabs>
               </CardHeader>
-              <CardContent>
+              <CardContent className="px-4 sm:px-6">
                 <Tabs
                   value={activeTab}
                   onValueChange={handleTabChange}
@@ -236,19 +247,23 @@ const DoctorProfileForm = forwardRef<
                   </TabsContent>
                 </Tabs>
 
-                <div className="flex justify-between pt-6">
+                <div className="flex justify-between pt-4 sm:pt-6 flex-wrap gap-2 sm:gap-0">
                   <Button
                     type="button"
                     variant="outline"
                     onClick={handlePrevious}
                     disabled={currentStep === 0}
-                    className="text-paragraph-primary"
+                    className="text-paragraph-primary text-xs sm:text-sm px-3 sm:px-4 py-2 h-9 sm:h-10"
                   >
                     Previous
                   </Button>
                   <div className="flex gap-2">
                     {currentStep < steps.length - 1 && (
-                      <Button type="button" onClick={handleNext}>
+                      <Button 
+                        type="button" 
+                        onClick={handleNext}
+                        className="text-xs sm:text-sm px-3 sm:px-4 py-2 h-9 sm:h-10"
+                      >
                         Next Step
                       </Button>
                     )}

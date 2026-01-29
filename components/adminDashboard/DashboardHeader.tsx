@@ -57,7 +57,7 @@ export function DashboardHeader() {
         </SidebarTrigger>
         <SidebarTrigger className="hidden lg:flex" />
 
-        <div className="hidden md:block">
+        {/* <div className="hidden md:block">
           <div className="relative">
             <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
@@ -65,7 +65,7 @@ export function DashboardHeader() {
               className="w-64 bg-muted/50 pl-10 lg:w-80"
             />
           </div>
-        </div>
+        </div> */}
       </div>
 
       <div className="flex items-center gap-2 lg:gap-4">
@@ -81,7 +81,7 @@ export function DashboardHeader() {
           )}
         </Button>
 
-        <DropdownMenu>
+        {/* <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" size="icon" className="relative">
               <Bell className="h-5 w-5" />
@@ -116,7 +116,7 @@ export function DashboardHeader() {
               </span>
             </DropdownMenuItem>
           </DropdownMenuContent>
-        </DropdownMenu>
+        </DropdownMenu> */}
 
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
