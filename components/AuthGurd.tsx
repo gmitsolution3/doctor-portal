@@ -18,8 +18,6 @@ export function AuthGuard({ children }: { children: ReactNode }) {
           window.location.href = "/login";
         } else {
           setLoading(false);
-
-          console.log(await res.json());
         }
       })
       .catch(() => {
