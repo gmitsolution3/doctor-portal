@@ -7,6 +7,7 @@ import { INavItems } from "@/types";
 import ActiveLink from "../reusable/ActiveLink";
 import MobileMenu from "./MobileMenu";
 import { Menu, X, Calendar } from "lucide-react";
+import Link from "next/link";
 
 export default function HeaderNavigation() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -16,10 +17,8 @@ export default function HeaderNavigation() {
     { name: "About Me", href: "/about-me" },
     { name: "My Services", href: "/my-services" },
     { name: "Appointment", href: "/appointment" },
-    { name: "Media Gallery", href: "/media-gallery" },
     { name: "Articles", href: "/articles" },
-    { name: "Events", href: "/events" },
-    { name: "Biography", href: "/biography" },
+    { name: "Biography", href: "/about-me" },
     { name: "Contact Me", href: "/contact-me" },
   ];
 
@@ -59,18 +58,25 @@ export default function HeaderNavigation() {
 
             {/* CTA button */}
             <div className="ml-auto">
-              <Button
-                className="bg-white text-primary hover:bg-white/90 transition-colors hidden lg:block"
-                size="lg"
-              >
-                Telemedicine
-              </Button>
-              <Button
-                className="bg-white text-primary hover:bg-white/90 transition-colors hidden md:inline-flex lg:hidden "
-                size="default"
-              >
-                Telemedicine
-              </Button>
+              <Link href="/appointment/online">
+                <Button
+                  className="bg-white text-primary hover:bg-white/90 transition-colors hidden lg:block"
+                  size="lg"
+                >
+                  Online Consultancy
+                </Button>
+              </Link>
+
+              <Link href="/appointment/online">
+                <Button
+                  className="bg-white text-primary hover:bg-white/90 transition-colors hidden md:inline-flex lg:hidden "
+                  size="default"
+                >
+                  Online Cnsultancy
+                </Button>
+              </Link>
+
+               <Link href="/appointment/online">
               <Button
                 className="bg-white text-primary hover:bg-white/90 transition-colors inline-flex md:hidden lg:hidden "
                 size="icon"
@@ -79,6 +85,7 @@ export default function HeaderNavigation() {
                   <Calendar />
                 </span>
               </Button>
+              </Link>
             </div>
           </div>
         </Container>
