@@ -4,6 +4,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useGetPaymentDetail } from "@/hooks/payment/useGetPaymentDetail";
 import { useEffect, useRef, useState } from "react";
 import { jsPDF } from "jspdf";
+import { Button } from "@/components/ui/button";
 
 export default function PaymentConfirmed() {
   const router = useRouter();
@@ -480,21 +481,27 @@ export default function PaymentConfirmed() {
           )}
 
           {downloadComplete ? (
-            <div className="flex items-center justify-center mb-2 text-green-600">
-              <svg
-                className="w-4 h-4 mr-2"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M5 13l4 4L19 7"
-                />
-              </svg>
-              <span>Receipt downloaded successfully!</span>
+            <div>
+              <div className="flex items-center justify-center mb-2 text-green-600">
+                <svg
+                  className="w-4 h-4 mr-2"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
+                    d="M5 13l4 4L19 7"
+                  />
+                </svg>
+                <span>Receipt downloaded successfully!</span>
+              </div>
+
+              <Button onClick={() => router.push("/")} className="mt-5">
+                Back To Home
+              </Button>
             </div>
           ) : (
             <p className="text-xs">
