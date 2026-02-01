@@ -14,8 +14,6 @@ export default function HeaderTopBar() {
 
   const doctorInformation = data?.[0] || {};
 
-  console.log(doctorInformation);
-
   return (
     <section className="py-3 md:py-5 bg-white">
       <Container>

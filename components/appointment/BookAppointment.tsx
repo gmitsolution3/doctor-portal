@@ -13,6 +13,7 @@ import { mutate } from "swr";
 import AppointmentForm from "./AppointmentForm";
 import useGetTimeSlot from "@/hooks/useGetTimeSlot";
 import usePostBookAppointment from "./../../hooks/usePostBookAppointment";
+import { usePostCreatePayment } from "./../../hooks/payment/usePostCreatePayment";
 
 import { RefreshCw } from "lucide-react";
 
@@ -67,6 +68,8 @@ export default function BookAppointment({
   const { bookAppointment, isLoading: isBookAppointmentLoading } =
     usePostBookAppointment();
 
+  const { createPayment } = usePostCreatePayment();
+
   const dates =
     dateData?.dates?.map((date: string) => {
       const d = new Date(date);
@@ -115,6 +118,8 @@ export default function BookAppointment({
 
     const res = await bookAppointment(payload);
 
+    console.log(res);
+
     if (res.success) {
       mutate([
         "doctor-time-slots",
@@ -129,11 +134,23 @@ export default function BookAppointment({
       setSelectedTimeSlot(null);
     }
 
+    if (appointmentType === "online") {
+   
+      const paymentIntentRes = await createPayment({
+        amount: doctorInfo?.consultationFee,
+        appointmentId: res?.data?._id
+      });
+
+      if(paymentIntentRes?.success) {
+        window.location.href = paymentIntentRes?.data?.bkashURL;
+      }
+    }
+
     return res;
   };
 
   return (
-    <div className="flex items-start justify-between gap-x-10">
+    <div className="flex flex-col lg:flex-row items-start justify-between gap-x-10">
       <div className={selectedDate ? "basis-2/5" : "basis-full"}>
         <div className="flex items-center justify-between mb-6">
           <h3 className="text-2xl font-semibold text-heading-primary">
@@ -269,7 +286,7 @@ export default function BookAppointment({
       </div>
 
       {selectedDate && selectedTimeSlot && (
-        <div className="grow-1">
+        <div className="grow-1 mt-10 lg:mt-0">
           <AppointmentForm
             onBook={handleBook}
             isBookAppointmentLoading={isBookAppointmentLoading}

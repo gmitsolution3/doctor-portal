@@ -19,7 +19,7 @@ export default async function OfflineAppointment({
 
   return (
     <main className="!py-[80px]">
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-6xl mx-auto px-5 lg:px-0">
         <Suspense fallback={<DoctorIntroductionLoader />}>
           <DoctorIntroduction
             doctorInfo={doctorInformation as IDoctorProfile}
