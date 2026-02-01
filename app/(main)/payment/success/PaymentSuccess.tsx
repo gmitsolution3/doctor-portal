@@ -44,7 +44,7 @@ export default function PaymentSuccess() {
           setPaymentStatus("success");
           // Redirect to confirmed page after 2 seconds
           setTimeout(() => {
-            router.push("/payment/confirmed");
+            router.push(`/payment/confirmed?paymentID=${paymentID}`);
           }, 2000);
         } else {
           setPaymentStatus("failed");
