@@ -5,6 +5,7 @@ import { useGetPaymentDetail } from "@/hooks/payment/useGetPaymentDetail";
 import { useEffect, useRef, useState } from "react";
 import { jsPDF } from "jspdf";
 import { Button } from "@/components/ui/button";
+import { sendPdfByEmail } from "@/lib/services/sendPdfByEmail";
 
 export default function PaymentConfirmed() {
   const router = useRouter();
@@ -35,7 +36,7 @@ export default function PaymentConfirmed() {
     );
   };
 
-  const generatePDF = () => {
+  const generatePDF = async () => {
     if (
       !data ||
       isDownloading ||
@@ -62,7 +63,7 @@ export default function PaymentConfirmed() {
       const contentWidth = pageWidth - marginLeft - marginRight;
 
       // Colors
-      const primaryColor: [number, number, number] = [41, 128, 185]; // Professional blue
+      const primaryColor: [number, number, number] = [0, 89, 84]; // Professional blue
       const secondaryColor: [number, number, number] = [52, 152, 219]; // Light blue
       const successColor: [number, number, number] = [46, 204, 113]; // Green
       const darkColor: [number, number, number] = [44, 62, 80]; // Dark gray/blue
@@ -315,6 +316,10 @@ export default function PaymentConfirmed() {
       );
 
       // Save PDF with professional filename
+      const pdfBlob = pdf.output("blob");
+
+      await sendPdfByEmail(pdfBlob, data);
+
       const timestamp = new Date().toISOString().split("T")[0];
       pdf.save(`Receipt_${data.trxID}_${timestamp}.pdf`);
 
@@ -499,7 +504,10 @@ export default function PaymentConfirmed() {
                 <span>Receipt downloaded successfully!</span>
               </div>
 
-              <Button onClick={() => router.push("/")} className="mt-5">
+              <Button
+                onClick={() => router.push("/")}
+                className="mt-5"
+              >
                 Back To Home
               </Button>
             </div>
