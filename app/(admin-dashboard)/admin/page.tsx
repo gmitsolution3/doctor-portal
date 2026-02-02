@@ -6,7 +6,7 @@ import { RecentPatients } from "@/components/adminDashboard/RecentPatients";
 import { PatientChart } from "@/components/adminDashboard/PatientChart";
 import { AdminQuickActions } from "@/components/adminDashboard/AdminQuickActions";
 import { Users, Calendar, Activity, TrendingUp } from "lucide-react";
-import useGetDoctorProfile from "./../../../hooks/adminDashboard/settings/useGetDoctorProfile";
+import useGetDoctorProfile from "../../../hooks/adminDashboard/profile/useGetDoctorProfile";
 import { useGetDashboardStats } from "@/hooks/adminDashboard/dashboard/useGetDashboardStats";
 import { DashboardCardLoader } from "@/components/reusable/loader/DashboardCardLoader";
 

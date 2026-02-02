@@ -76,7 +76,19 @@ export async function POST(req: Request) {
                   </tr>
                   <tr>
                     <td>Time</td>
-                    <td align="right">${appointment.startTime} – ${appointment.endTime}</td>
+                    <td align="right">${appointment.startTime} - ${appointment.endTime}</td>
+                  </tr>
+                  <tr>
+                    <td>Meeting</td>
+                    <td align="right">
+                      <a
+                        href="${appointment.meeting.meetLink}"
+                        target="_blank"
+                        style="color:#005954; text-decoration:none; font-weight:bold;"
+                      >
+                        Join Google Meet
+                      </a>
+                    </td>
                   </tr>
                   <tr>
                     <td>Type</td>

@@ -7,7 +7,7 @@ import Container from "../reusable/Container";
 import { socialData } from "@/data/socialData";
 import { Facebook, Linkedin, Instagram } from "lucide-react";
 
-import useGetDoctorProfile from "./../../hooks/adminDashboard/settings/useGetDoctorProfile";
+import useGetDoctorProfile from "../../hooks/adminDashboard/profile/useGetDoctorProfile";
 
 export default function HeaderTopBar() {
   const { data, isLoading } = useGetDoctorProfile();

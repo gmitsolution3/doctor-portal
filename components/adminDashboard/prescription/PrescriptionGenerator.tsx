@@ -34,7 +34,7 @@ import {
   Stethoscope,
 } from "lucide-react";
 import { useSearchParams } from "next/navigation";
-import useGetDoctorProfile from "./../../../hooks/adminDashboard/settings/useGetDoctorProfile";
+import useGetDoctorProfile from "../../../hooks/adminDashboard/profile/useGetDoctorProfile";
 import { sendPrescriptionPdfByEmail } from "@/lib/services/sendPdfByEmail";
 
 const prescriptionSchema = z.object({

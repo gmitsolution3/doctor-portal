@@ -35,7 +35,7 @@ import ProfessionalInfoTab from "./tabs/ProfessionalInfoTab";
 import LocationTab from "./tabs/LocationTab";
 import ScheduleTab from "./tabs/ScheduleTab";
 import SocialMediaTab from "./tabs/SocialMediaTab";
-import { usePatchUpdateDoctorProfile } from "@/hooks/adminDashboard/settings/usePatchUpdateDoctorProfile";
+import { usePatchUpdateDoctorProfile } from "@/hooks/adminDashboard/profile/usePatchUpdateDoctorProfile";
 import { toast } from "sonner";
 import { mutate } from "swr";
 
@@ -136,7 +136,9 @@ const DoctorProfileForm = forwardRef<
           <div className="lg:col-span-1">
             <Card>
               <CardHeader>
-                <CardTitle className="text-lg sm:text-xl">Edit Profile</CardTitle>
+                <CardTitle className="text-lg sm:text-xl">
+                  Edit Profile
+                </CardTitle>
                 <CardDescription className="text-xs sm:text-sm">
                   Complete all sections to update doctor profile
                 </CardDescription>
@@ -164,7 +166,10 @@ const DoctorProfileForm = forwardRef<
                       <p className="text-xs sm:text-sm text-muted-foreground">
                         {doctor.designation}
                       </p>
-                      <Badge variant="secondary" className="mt-1 sm:mt-2 text-xs">
+                      <Badge
+                        variant="secondary"
+                        className="mt-1 sm:mt-2 text-xs"
+                      >
                         {doctor.specialization}
                       </Badge>
                     </div>
@@ -200,12 +205,14 @@ const DoctorProfileForm = forwardRef<
                 >
                   <TabsList className="grid grid-cols-5 mb-4 gap-2">
                     {steps.map((step) => (
-                      <TabsTrigger 
-                        key={step.id} 
+                      <TabsTrigger
+                        key={step.id}
                         value={step.id}
                         className="text-xs sm:text-sm px-2 py-1.5 sm:px-3 sm:py-2 truncate"
                       >
-                        <span className="hidden xs:inline">{step.label}</span>
+                        <span className="hidden xs:inline">
+                          {step.label}
+                        </span>
                         <span className="xs:hidden">
                           {step.id === "basic" && "Basic"}
                           {step.id === "professional" && "Prof"}
@@ -259,8 +266,8 @@ const DoctorProfileForm = forwardRef<
                   </Button>
                   <div className="flex gap-2">
                     {currentStep < steps.length - 1 && (
-                      <Button 
-                        type="button" 
+                      <Button
+                        type="button"
                         onClick={handleNext}
                         className="text-xs sm:text-sm px-3 sm:px-4 py-2 h-9 sm:h-10"
                       >

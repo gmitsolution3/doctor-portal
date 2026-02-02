@@ -20,7 +20,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useState } from "react";
 import { usePostLogoutUser } from "@/hooks/auth/usePostLogoutUser";
-import useGetDoctorProfile from "@/hooks/adminDashboard/settings/useGetDoctorProfile";
+import useGetDoctorProfile from "@/hooks/adminDashboard/profile/useGetDoctorProfile";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import Link from "next/link";

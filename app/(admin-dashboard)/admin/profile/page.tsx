@@ -13,7 +13,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { ArrowLeft, Save } from "lucide-react";
-import useGetDoctorProfile from "@/hooks/adminDashboard/settings/useGetDoctorProfile";
+import useGetDoctorProfile from "@/hooks/adminDashboard/profile/useGetDoctorProfile";
 import DoctorProfileLoader from "@/components/reusable/loader/DoctorProfileLoader";
 
 export default function AdminSettings() {

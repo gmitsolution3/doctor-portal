@@ -35,9 +35,9 @@ import {
   AvatarFallback,
   AvatarImage,
 } from "@/components/ui/avatar";
-import useGetDoctorProfile from "./../../hooks/adminDashboard/settings/useGetDoctorProfile";
+import useGetDoctorProfile from "../../hooks/adminDashboard/profile/useGetDoctorProfile";
 import { usePostLogoutUser } from "@/hooks/auth/usePostLogoutUser";
-import {toast} from "sonner";
+import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 
 const mainMenuItems = [
