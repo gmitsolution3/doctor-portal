@@ -10,7 +10,7 @@ export function AuthGuard({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     fetch(
-      "https://doctor-portal-system-backend.vercel.app/api/v1/auth/me",
+      `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth/me`,
       { credentials: "include" },
     )
       .then(async (res) => {

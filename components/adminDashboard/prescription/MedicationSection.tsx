@@ -50,7 +50,15 @@ const COMMON_MEDICATIONS = [
   "Tramadol",
 ];
 
-const DOSAGE_UNITS = ["mg", "g", "ml", "tablet", "capsule", "drop", "spray"];
+const DOSAGE_UNITS = [
+  "mg",
+  "g",
+  "ml",
+  "tablet",
+  "capsule",
+  "drop",
+  "spray",
+];
 const FREQUENCY_OPTIONS = [
   "Once daily",
   "Twice daily",
@@ -112,32 +120,9 @@ export default function MedicationSection({
           render={({ field }) => (
             <FormItem>
               <FormLabel>Medication Name *</FormLabel>
-              <Select
-                onValueChange={field.onChange}
-                defaultValue={field.value}
-                value={field.value}
-              >
-                <FormControl>
-                  <SelectTrigger>
-                    <SelectValue placeholder="Select or type medication" />
-                  </SelectTrigger>
-                </FormControl>
-                <SelectContent>
-                  <div className="p-2">
-                    <Input
-                      placeholder="Search medication..."
-                      value={medicationName}
-                      onChange={(e) => field.onChange(e.target.value)}
-                      className="mb-2"
-                    />
-                  </div>
-                  {COMMON_MEDICATIONS.map((med) => (
-                    <SelectItem key={med} value={med}>
-                      {med}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <FormControl>
+                <Input placeholder="Enter medicine name" {...field} />
+              </FormControl>
               <FormMessage />
             </FormItem>
           )}

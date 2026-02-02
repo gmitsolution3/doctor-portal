@@ -23,3 +23,20 @@ export async function sendPdfByEmail(pdfBlob: Blob, data: any) {
     }),
   });
 }
+
+export async function sendPrescriptionPdfByEmail(
+  pdfBlob: Blob,
+  data: any,
+) {
+  const base64Pdf = await blobToBase64(pdfBlob);
+
+  await fetch("/api/send-prescription", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      pdfBase64: base64Pdf,
+      fileName: `prescription.pdf`,
+      email: data.email,
+    }),
+  });
+}

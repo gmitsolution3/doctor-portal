@@ -21,6 +21,8 @@ export function RecentPatients() {
 
   const currentHour = dayjs().format("HH:mm");
 
+  console.log(data);
+
   return (
     <Card className="h-full">
       <CardHeader className="flex flex-row items-center justify-between">
@@ -53,16 +55,16 @@ export function RecentPatients() {
         <CardContent className="grid grid-cols-1 md:grid-cols-4 gap-5">
           {data?.map((slot: ITimeWindow) => {
             const isDisabled =
-              Number(currentHour) < Number(slot.startTime);
+              Number(currentHour) < Number(slot.endTime);
+
             return (
               <div
                 key={slot._id}
                 className={cn(
                   "p-3 border rounded-md text-left transition-all",
                   "hover:border-primary hover:bg-blue-50",
-                  !slot.isActive ||
-                    (!isDisabled &&
-                      "opacity-50 cursor-not-allowed bg-gray-100"),
+                  (!slot.isActive || isDisabled) &&
+                    "opacity-50 cursor-not-allowed bg-gray-100",
                 )}
               >
                 <div className="flex items-center justify-between mb-1">
@@ -85,12 +87,11 @@ export function RecentPatients() {
                   <Clock className="h-3 w-3" />
                   {to12Hour(slot.endTime)}
                 </div>
-                {!slot.isActive ||
-                  (!isDisabled && (
-                    <div className="mt-2 text-xs text-red-600">
-                      Unavailable
-                    </div>
-                  ))}
+                {(!slot.isActive || isDisabled) && (
+                  <div className="mt-2 text-xs text-red-600">
+                    {!slot.isActive ? "Disabled" : "Unavailable"}
+                  </div>
+                )}
               </div>
             );
           })}

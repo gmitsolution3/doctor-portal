@@ -79,7 +79,14 @@ const calculateAge = (dateOfBirth: string) => {
   return age;
 };
 
-function ActionMenu({ appointment, onViewDetails, onReschedule, onChangeStatus, handleCancelAppointment, handleGeneratePrescription }: any) {
+function ActionMenu({
+  appointment,
+  onViewDetails,
+  onReschedule,
+  onChangeStatus,
+  handleCancelAppointment,
+  handleGeneratePrescription,
+}: any) {
   const router = useRouter();
 
   const handleViewDetails = () => {
@@ -106,7 +113,7 @@ function ActionMenu({ appointment, onViewDetails, onReschedule, onChangeStatus, 
 
   const handlePrescription = () => {
     router.push(
-      `/admin/prescription?name=${appointment.patientName}&age=${calculateAge(appointment.patientDateOfBirth)}&gender=${appointment.patientGender}&diagnosis=${appointment.patientProblem}`,
+      `/admin/prescription?name=${appointment.patientName}&age=${calculateAge(appointment.patientDateOfBirth)}&gender=${appointment.patientGender}&diagnosis=${appointment.patientProblem}&email=${appointment.patientEmail}`,
     );
   };
 
@@ -378,7 +385,7 @@ export default function AdminAppointmentsTable({
             handleCancelAppointment={handleCancelAppointment}
             handleGeneratePrescription={() => {
               router.push(
-                `/admin/prescription?name=${appointment.patientName}&age=${calculateAge(appointment.patientDateOfBirth)}&gender=${appointment.patientGender}&diagnosis=${appointment.patientProblem}`,
+                `/admin/prescription?name=${appointment.patientName}&age=${calculateAge(appointment.patientDateOfBirth)}&gender=${appointment.patientGender}&diagnosis=${appointment.patientProblem}&email=${appointment.patientEmail}`,
               );
             }}
           />
@@ -536,13 +543,15 @@ export default function AdminAppointmentsTable({
           };
 
           const getPaymentBadge = (isPaid: boolean) => {
-            const statusConfig = isPaid ? {
-              color: "bg-green-100 text-green-800",
-              label: "Paid",
-            } : {
-              color: "bg-red-100 text-red-800",
-              label: "Not Paid",
-            };
+            const statusConfig = isPaid
+              ? {
+                  color: "bg-green-100 text-green-800",
+                  label: "Paid",
+                }
+              : {
+                  color: "bg-red-100 text-red-800",
+                  label: "Not Paid",
+                };
 
             return (
               <Badge
@@ -562,10 +571,14 @@ export default function AdminAppointmentsTable({
               <div className="flex justify-between items-start">
                 <div>
                   <p className="font-semibold">
-                    {format(new Date(appointment.date), "MMM dd, yyyy")}
+                    {format(
+                      new Date(appointment.date),
+                      "MMM dd, yyyy",
+                    )}
                   </p>
                   <p className="text-sm text-muted-foreground">
-                    {to12Hour(appointment.startTime)} - {to12Hour(appointment.endTime)}
+                    {to12Hour(appointment.startTime)} -{" "}
+                    {to12Hour(appointment.endTime)}
                   </p>
                 </div>
                 <ActionMenu
@@ -584,14 +597,18 @@ export default function AdminAppointmentsTable({
 
               <div className="space-y-2">
                 <div className="flex justify-between items-center">
-                  <span className="font-medium">{appointment.patientName}</span>
+                  <span className="font-medium">
+                    {appointment.patientName}
+                  </span>
                   <span className="text-sm text-muted-foreground">
                     {calculateAge(appointment.patientDateOfBirth)} yrs
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
                   {getGenderBadge(appointment.patientGender)}
-                  <span className="text-sm truncate">{appointment.patientEmail}</span>
+                  <span className="text-sm truncate">
+                    {appointment.patientEmail}
+                  </span>
                 </div>
                 <p className="text-sm">{appointment.patientPhone}</p>
               </div>
@@ -604,21 +621,31 @@ export default function AdminAppointmentsTable({
 
               <div className="flex justify-between items-center pt-2 border-t">
                 <div>
-                  <p className="text-sm text-muted-foreground">Consultation Fee</p>
-                  <p className="font-medium">৳{appointment.consultationFee}</p>
+                  <p className="text-sm text-muted-foreground">
+                    Consultation Fee
+                  </p>
+                  <p className="font-medium">
+                    ৳{appointment.consultationFee}
+                  </p>
                 </div>
                 <div>
-                  <p className="text-sm text-muted-foreground text-right">Problem</p>
-                  <p className="text-sm truncate max-w-[150px]">{appointment.patientProblem}</p>
+                  <p className="text-sm text-muted-foreground text-right">
+                    Problem
+                  </p>
+                  <p className="text-sm truncate max-w-[150px]">
+                    {appointment.patientProblem}
+                  </p>
                 </div>
               </div>
             </div>
           );
         })}
-        
+
         {data.length === 0 && (
           <div className="border rounded-lg p-8 text-center">
-            <p className="text-muted-foreground">No appointments found.</p>
+            <p className="text-muted-foreground">
+              No appointments found.
+            </p>
           </div>
         )}
       </div>
