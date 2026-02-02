@@ -13,15 +13,19 @@ import { Badge } from "@/components/ui/badge";
 import { cn } from "./../../lib/utils";
 import { Clock } from "lucide-react";
 import dayjs from "dayjs";
+import utc from "dayjs/plugin/utc";
+import timezone from "dayjs/plugin/timezone";
+
+dayjs.extend(utc);
+dayjs.extend(timezone);
+const TZ = "Asia/Dhaka";
 
 import { ITimeWindow } from "@/types";
 
 export function RecentPatients() {
   const { data, isLoading } = useGetDashboardTodaysTimeSchedule();
 
-  const currentHour = dayjs().format("HH:mm");
-
-  console.log(data);
+  const now = dayjs().tz(TZ);
 
   return (
     <Card className="h-full">
@@ -54,8 +58,13 @@ export function RecentPatients() {
       ) : (
         <CardContent className="grid grid-cols-1 md:grid-cols-4 gap-5">
           {data?.map((slot: ITimeWindow) => {
-            const isDisabled =
-              Number(currentHour) < Number(slot.endTime);
+            const slotTime = dayjs.tz(
+              `${slot.date} ${slot.endTime}`,
+              "YYYY-MM-DD HH:mm",
+              TZ,
+            );
+
+            const isDisabled = slotTime.isBefore(now);
 
             return (
               <div
