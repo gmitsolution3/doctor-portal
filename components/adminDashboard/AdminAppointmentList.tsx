@@ -13,10 +13,11 @@ import {
 } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Clock, Video, MapPin, MoreVertical } from "lucide-react";
+import { Clock, Video, MapPin, MoreVertical, Calendar } from "lucide-react";
 import { useGetDashboardTodaysAppointment } from "./../../hooks/adminDashboard/dashboard/useGetDashboardTodaysAppointment";
 import { to12Hour } from "@/lib/timeFormater";
 import DashboardAdminAppointmentLoader from "../reusable/loader/DashboardAdminAppointmentLoader";
+import { DashboardFallback } from "./DashboardFallback";
 
 export interface IAppointment {
   _id: string;
@@ -45,7 +46,8 @@ const statusStyles = {
 };
 
 export function AdminAppointmentsList() {
-  const { data, isLoading } = useGetDashboardTodaysAppointment();
+  const { data, isLoading, isError, refetch } =
+    useGetDashboardTodaysAppointment();
 
   return (
     <Card className="h-full w-full">
@@ -55,31 +57,48 @@ export function AdminAppointmentsList() {
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
-        {isLoading
-          ? Array.from({ length: 5 }).map((_, index) => (
-              <DashboardAdminAppointmentLoader key={index} />
-            ))
-          : data?.map((appointment: IAppointment) => (
-              <div
-                key={appointment._id}
-                className="flex items-center gap-4 rounded-lg border border-border bg-muted/30 p-4 transition-colors hover:bg-muted/50"
-              >
-                <Avatar className="h-12 w-12">
-                  <AvatarImage
-                    src={
-                      appointment.patientGender === "male"
-                        ? "/static/images/male-avatar.jpg"
-                        : "/static/images/female-avatar.jpg"
-                    }
-                    className="object-contain"
-                  />
-                  <AvatarFallback className="bg-primary/10 text-primary">
-                    {appointment.patientName
-                      .split(" ")
-                      ?.map((n: string) => n[0])
-                      .join("")}
-                  </AvatarFallback>
-                </Avatar>
+        {isLoading ? (
+          Array.from({ length: 5 }).map((_, index) => (
+            <DashboardAdminAppointmentLoader key={index} />
+          ))
+        ) : isError || !data || data.length === 0 ? (
+          <DashboardFallback
+            isError={Boolean(isError)}
+            icon={isError ? undefined : Calendar}
+            title={
+              isError
+                ? "Failed to load appointments"
+                : "No appointments today"
+            }
+            description={
+              isError
+                ? "Could not fetch today's appointments."
+                : "You have no appointments scheduled for today."
+            }
+            onRetry={isError ? () => refetch() : undefined}
+          />
+        ) : (
+          data.map((appointment: IAppointment) => (
+            <div
+              key={appointment._id}
+              className="flex items-center gap-4 rounded-lg border border-border bg-muted/30 p-4 transition-colors hover:bg-muted/50"
+            >
+              <Avatar className="h-12 w-12">
+                <AvatarImage
+                  src={
+                    appointment.patientGender === "male"
+                      ? "/static/images/male-avatar.jpg"
+                      : "/static/images/female-avatar.jpg"
+                  }
+                  className="object-contain"
+                />
+                <AvatarFallback className="bg-primary/10 text-primary">
+                  {appointment.patientName
+                    ?.split(" ")
+                    .map((n: string) => n[0])
+                    .join("") || "P"}
+                </AvatarFallback>
+              </Avatar>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
                     <span className="font-medium text-foreground truncate">
@@ -127,7 +146,8 @@ export function AdminAppointmentsList() {
                   <MoreVertical className="h-4 w-4" />
                 </Button>
               </div>
-            ))}
+            ))
+        )}
       </CardContent>
     </Card>
   );

@@ -21,9 +21,11 @@ dayjs.extend(timezone);
 const TZ = "Asia/Dhaka";
 
 import { ITimeWindow } from "@/types";
+import { DashboardFallback } from "./DashboardFallback";
 
 export function RecentPatients() {
-  const { data, isLoading } = useGetDashboardTodaysTimeSchedule();
+  const { data, isLoading, isError, refetch } =
+    useGetDashboardTodaysTimeSchedule();
 
   const now = dayjs().tz(TZ);
 
@@ -55,9 +57,25 @@ export function RecentPatients() {
             </div>
           ))}
         </div>
+      ) : isError || !data || data.length === 0 ? (
+        <CardContent>
+          <DashboardFallback
+            isError={Boolean(isError)}
+            icon={isError ? undefined : Clock}
+            title={
+              isError ? "Failed to load schedule" : "No time slots today"
+            }
+            description={
+              isError
+                ? "Could not fetch today's time schedule."
+                : "No time slots are scheduled for today."
+            }
+            onRetry={isError ? () => refetch() : undefined}
+          />
+        </CardContent>
       ) : (
         <CardContent className="grid grid-cols-1 md:grid-cols-4 gap-5">
-          {data?.map((slot: ITimeWindow) => {
+          {data.map((slot: ITimeWindow) => {
             const slotTime = dayjs.tz(
               `${slot.date} ${slot.endTime}`,
               "YYYY-MM-DD HH:mm",
