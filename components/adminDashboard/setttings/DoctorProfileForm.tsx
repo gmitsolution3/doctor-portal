@@ -36,6 +36,7 @@ import LocationTab from "./tabs/LocationTab";
 import ScheduleTab from "./tabs/ScheduleTab";
 import SocialMediaTab from "./tabs/SocialMediaTab";
 import { usePatchUpdateDoctorProfile } from "@/hooks/adminDashboard/profile/usePatchUpdateDoctorProfile";
+import { usePostCreateDoctorProfile } from "@/hooks/adminDashboard/profile/usePostCreateDoctorProfile";
 import { toast } from "sonner";
 import { mutate } from "swr";
 
@@ -44,18 +45,19 @@ export interface DoctorProfileFormRef {
 }
 
 interface DoctorFormProps {
-  doctor: IDoctorProfile;
+  doctor?: IDoctorProfile;
+  onSuccess?: () => void;
 }
 
 const DoctorProfileForm = forwardRef<
   DoctorProfileFormRef,
   DoctorFormProps
->(({ doctor }, ref) => {
+>(({ doctor, onSuccess }, ref) => {
   const [activeTab, setActiveTab] = useState("basic");
   const [currentStep, setCurrentStep] = useState(0);
 
-  const { updateDoctorProfile, isLoading } =
-    usePatchUpdateDoctorProfile();
+  const { updateDoctorProfile } = usePatchUpdateDoctorProfile();
+  const { createDoctorProfile } = usePostCreateDoctorProfile();
 
   const steps = [
     { id: "basic", label: "Basic Info" },
@@ -68,23 +70,28 @@ const DoctorProfileForm = forwardRef<
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      name: doctor.name,
-      email: doctor.email,
-      contactNumber: doctor.contactNumber,
-      photoUrl: doctor.photoUrl,
-      bio: doctor.bio,
-      specialization: doctor.specialization,
-      qualifications: doctor.qualifications,
-      designation: doctor.designation,
-      department: doctor.department,
-      hospital: doctor.hospital,
-      experience: doctor.experience,
-      startTime: doctor.startTime,
-      endTime: doctor.endTime,
-      consultationFee: doctor.consultationFee,
-      sessionDuration: doctor.sessionDuration,
-      locations: doctor.locations,
-      socialProfiles: doctor.socialProfiles,
+      name: doctor?.name ?? "",
+      email: doctor?.email ?? "",
+      contactNumber: doctor?.contactNumber ?? "",
+      photoUrl: doctor?.photoUrl ?? undefined,
+      bio: doctor?.bio ?? "",
+      specialization: doctor?.specialization ?? "",
+      qualifications: doctor?.qualifications ?? [],
+      designation: doctor?.designation ?? "",
+      department: doctor?.department ?? "",
+      hospital: doctor?.hospital ?? "",
+      experience: doctor?.experience ?? 0,
+      startTime: doctor?.startTime ?? "",
+      endTime: doctor?.endTime ?? "",
+      consultationFee: doctor?.consultationFee ?? 0,
+      sessionDuration: doctor?.sessionDuration ?? 30,
+      locations: doctor?.locations ?? [],
+      socialProfiles: doctor?.socialProfiles ?? {
+        facebook: "",
+        linkedin: "",
+        instagram: "",
+        twitter: "",
+      },
     },
   });
 
@@ -114,14 +121,21 @@ const DoctorProfileForm = forwardRef<
   };
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
-    const res = await updateDoctorProfile({
-      id: doctor._id,
-      ...values,
-    });
+    try {
+      const res = doctor?._id
+        ? await updateDoctorProfile({
+            id: doctor._id,
+            ...values,
+          })
+        : await createDoctorProfile(values);
 
-    if (res.success) {
-      toast.success(res.message);
-      mutate("/doctor-profile");
+      if (res.success) {
+        toast.success(res.message);
+        mutate("/doctor-profile");
+        onSuccess?.();
+      }
+    } catch (error: any) {
+      toast.error(error?.message || "Failed to save doctor profile");
     }
   }
 
@@ -148,30 +162,34 @@ const DoctorProfileForm = forwardRef<
                   <div className="flex flex-col items-center space-y-3 sm:space-y-4">
                     <Avatar className="h-24 w-24 sm:h-32 sm:w-32">
                       <AvatarImage
-                        src={doctor.photoUrl}
-                        alt={doctor.name}
+                        src={doctor?.photoUrl}
+                        alt={doctor?.name || "Doctor"}
                         className="object-cover"
                       />
                       <AvatarFallback className="text-lg sm:text-2xl">
-                        {doctor.name
-                          .split(" ")
+                        {doctor?.name
+                          ?.split(" ")
                           .map((n) => n[0])
-                          .join("")}
+                          .join("") || "DR"}
                       </AvatarFallback>
                     </Avatar>
                     <div className="text-center">
                       <h3 className="text-base sm:text-lg font-semibold">
-                        {doctor.name}
+                        {doctor?.name || "New Doctor"}
                       </h3>
-                      <p className="text-xs sm:text-sm text-muted-foreground">
-                        {doctor.designation}
-                      </p>
-                      <Badge
-                        variant="secondary"
-                        className="mt-1 sm:mt-2 text-xs"
-                      >
-                        {doctor.specialization}
-                      </Badge>
+                      {doctor?.designation && (
+                        <p className="text-xs sm:text-sm text-muted-foreground">
+                          {doctor.designation}
+                        </p>
+                      )}
+                      {doctor?.specialization && (
+                        <Badge
+                          variant="secondary"
+                          className="mt-1 sm:mt-2 text-xs"
+                        >
+                          {doctor.specialization}
+                        </Badge>
+                      )}
                     </div>
                   </div>
 

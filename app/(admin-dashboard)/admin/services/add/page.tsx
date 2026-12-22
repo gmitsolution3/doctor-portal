@@ -54,6 +54,7 @@ import {
 } from "@/components/ui/collapsible";
 import { usePostAddService } from "@/hooks/adminDashboard/service/usePostAddService";
 import { mutate } from "swr";
+import { ServiceImagesSection } from "@/components/adminDashboard/services/ServiceImagesSection";
 
 const CATEGORIES = [
   { value: "specialty", label: "Specialty" },
@@ -444,167 +445,11 @@ export default function AddServiceForm() {
           </Card>
 
           {/* Images Section */}
-          <Card>
-            <CardHeader className="bg-muted/50">
-              <div className="flex items-center justify-between">
-                <CardTitle>Service Images</CardTitle>
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => toggleSection("images")}
-                >
-                  {openSections.images ? (
-                    <ChevronUp />
-                  ) : (
-                    <ChevronDown />
-                  )}
-                </Button>
-              </div>
-              <CardDescription>
-                Add image URLs for different display purposes
-              </CardDescription>
-            </CardHeader>
-            <Collapsible open={openSections.images}>
-              <CollapsibleContent>
-                <CardContent className="pt-6 space-y-6">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <FormField
-                      control={form.control}
-                      name="icon"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Icon Image URL *</FormLabel>
-                          <FormControl>
-                            <Input
-                              placeholder="https://example.com/image.jpg"
-                              {...field}
-                            />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-
-                    <FormField
-                      control={form.control}
-                      name="images.primary"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Primary Image URL *</FormLabel>
-                          <FormControl>
-                            <Input
-                              placeholder="https://example.com/image.jpg"
-                              {...field}
-                            />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-
-                    <FormField
-                      control={form.control}
-                      name="images.banner"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Banner Image URL</FormLabel>
-                          <FormControl>
-                            <Input
-                              placeholder="https://example.com/banner.jpg"
-                              {...field}
-                            />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-
-                    <FormField
-                      control={form.control}
-                      name="images.thumbnail"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Thumbnail Image URL</FormLabel>
-                          <FormControl>
-                            <Input
-                              placeholder="https://example.com/thumbnail.jpg"
-                              {...field}
-                            />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                  </div>
-
-                  <div className="space-y-4">
-                    <FormLabel>Gallery Images</FormLabel>
-                    <div className="space-y-2">
-                      {form
-                        .watch("images.gallery")
-                        .map((url, index) => (
-                          <div
-                            key={index}
-                            className="flex items-center gap-2"
-                          >
-                            <Input
-                              value={url}
-                              onChange={(e) => {
-                                const gallery = [
-                                  ...form.getValues("images.gallery"),
-                                ];
-                                gallery[index] = e.target.value;
-                                form.setValue(
-                                  "images.gallery",
-                                  gallery,
-                                );
-                              }}
-                              placeholder="https://example.com/gallery-image.jpg"
-                            />
-                            <Button
-                              type="button"
-                              variant="ghost"
-                              size="icon"
-                              onClick={() => {
-                                const gallery = [
-                                  ...form.getValues("images.gallery"),
-                                ];
-                                gallery.splice(index, 1);
-                                form.setValue(
-                                  "images.gallery",
-                                  gallery,
-                                );
-                              }}
-                            >
-                              <Trash2 className="h-4 w-4" />
-                            </Button>
-                          </div>
-                        ))}
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        className="text-paragraph-primary"
-                        onClick={() => {
-                          const gallery = [
-                            ...form.getValues("images.gallery"),
-                          ];
-                          form.setValue("images.gallery", [
-                            ...gallery,
-                            "",
-                          ]);
-                        }}
-                      >
-                        <Plus className="h-4 w-4 mr-2" />
-                        Add Gallery Image
-                      </Button>
-                    </div>
-                  </div>
-                </CardContent>
-              </CollapsibleContent>
-            </Collapsible>
-          </Card>
+          <ServiceImagesSection
+            form={form}
+            isOpen={openSections.images}
+            onToggle={() => toggleSection("images")}
+          />
 
           {/* Features Section */}
           <Card>

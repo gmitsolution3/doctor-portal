@@ -27,6 +27,11 @@ const nextConfig: NextConfig = {
         port: "", // Leave empty if default port
         pathname: "/**",
       },
+      {
+        protocol: "http",
+        hostname: "localhost",
+        pathname: "/**",
+      },
     ],
   },
 };

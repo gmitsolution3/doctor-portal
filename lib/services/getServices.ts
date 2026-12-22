@@ -10,7 +10,7 @@ export async function getServices() {
     const res = await fetch(
       `${process.env.NEXT_PUBLIC_API_BASE_URL}/doctor-service`,
       {
-        next: { revalidate: 300 },
+        cache: "no-store",
       },
     );
 
