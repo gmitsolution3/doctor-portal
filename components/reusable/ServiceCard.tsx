@@ -18,26 +18,24 @@ interface IServiceProps {
 }
 
 export default function ServiceCard({ service }: IServiceProps) {
-  const isDefaultPlaceholder =
-    !service.icon || service.icon.endsWith("/static/images/services.png");
   const cardImage =
-    (!isDefaultPlaceholder ? service.icon : undefined) ||
     service.images?.thumbnail ||
     service.images?.primary ||
-    service.icon ||
-    "/static/images/services.png";
+    service.icon;
 
   return (
     <div className="border-2 border-[#E5E7EB] p-5 rounded-lg hover:border-primary duration-300">
       <div className="text-center">
         <div className="bg-[#EAF2FC] p-3 rounded-full inline-block">
-          <Image
-            src={cardImage}
-            alt="Service Icon"
-            height={500}
-            width={500}
-            className="w-8 h-8 object-cover rounded-full"
-          />
+          {cardImage && (
+            <Image
+              src={cardImage}
+              alt={service.title || "Service Icon"}
+              height={500}
+              width={500}
+              className="w-8 h-8 object-cover rounded-full"
+            />
+          )}
         </div>
       </div>
 
