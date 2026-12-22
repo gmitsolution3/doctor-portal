@@ -53,14 +53,8 @@ export default function LoginPage() {
 
       if (res.success) {
         toast.success(res.message);
-
-        if (res?.data?.user?.role === "ADMIN") {
-          form.reset();
-          router.push("/admin");
-        } else {
-          form.reset();
-          router.push("/user");
-        }
+        form.reset();
+        router.push("/admin");
       }
     } catch (error) {
       console.error("Login error:", error);
