@@ -67,32 +67,34 @@ const DoctorProfileForm = forwardRef<
     { id: "social", label: "Social Media" },
   ];
 
+  const defaultValues: z.infer<typeof formSchema> = {
+    name: doctor?.name ?? "",
+    email: doctor?.email ?? "",
+    contactNumber: doctor?.contactNumber ?? "",
+    photoUrl: doctor?.photoUrl ?? "",
+    bio: doctor?.bio ?? "",
+    specialization: doctor?.specialization ?? "",
+    qualifications: doctor?.qualifications ?? [],
+    designation: doctor?.designation ?? "",
+    department: doctor?.department ?? "",
+    hospital: doctor?.hospital ?? "",
+    experience: doctor?.experience ?? 0,
+    startTime: doctor?.startTime ?? "",
+    endTime: doctor?.endTime ?? "",
+    consultationFee: doctor?.consultationFee ?? 0,
+    sessionDuration: doctor?.sessionDuration ?? 30,
+    locations: doctor?.locations ?? [],
+    socialProfiles: {
+      facebook: doctor?.socialProfiles?.facebook ?? "",
+      linkedin: doctor?.socialProfiles?.linkedin ?? "",
+      instagram: doctor?.socialProfiles?.instagram ?? "",
+      twitter: doctor?.socialProfiles?.twitter ?? "",
+    },
+  };
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
-    defaultValues: {
-      name: doctor?.name ?? "",
-      email: doctor?.email ?? "",
-      contactNumber: doctor?.contactNumber ?? "",
-      photoUrl: doctor?.photoUrl ?? undefined,
-      bio: doctor?.bio ?? "",
-      specialization: doctor?.specialization ?? "",
-      qualifications: doctor?.qualifications ?? [],
-      designation: doctor?.designation ?? "",
-      department: doctor?.department ?? "",
-      hospital: doctor?.hospital ?? "",
-      experience: doctor?.experience ?? 0,
-      startTime: doctor?.startTime ?? "",
-      endTime: doctor?.endTime ?? "",
-      consultationFee: doctor?.consultationFee ?? 0,
-      sessionDuration: doctor?.sessionDuration ?? 30,
-      locations: doctor?.locations ?? [],
-      socialProfiles: doctor?.socialProfiles ?? {
-        facebook: "",
-        linkedin: "",
-        instagram: "",
-        twitter: "",
-      },
-    },
+    defaultValues,
   });
 
   const handleTabChange = (value: string) => {
@@ -139,8 +141,17 @@ const DoctorProfileForm = forwardRef<
     }
   }
 
+  const onInvalid = (errors: Record<string, any>) => {
+    const firstKey = Object.keys(errors)[0];
+    const firstError = firstKey ? errors[firstKey] : null;
+    const message =
+      firstError?.message ||
+      "Please complete all required fields across all tabs before saving.";
+    toast.error(message);
+  };
+
   useImperativeHandle(ref, () => ({
-    submit: () => form.handleSubmit(onSubmit)(),
+    submit: () => form.handleSubmit(onSubmit, onInvalid)(),
   }));
 
   return (

@@ -63,16 +63,18 @@ export default async function About() {
               </div>
 
               {/* Doctor Image */}
-              <div className="relative w-full">
-                <Image
-                  src={doctorData?.photoUrl as string}
-                  alt="Doctor's about"
-                  height={700}
-                  width={700}
-                  className="w-full h-auto rounded-lg"
-                  priority
-                />
-              </div>
+              {doctorData?.photoUrl && (
+                <div className="relative w-full">
+                  <Image
+                    src={doctorData.photoUrl}
+                    alt={doctorData?.name || "Doctor's about"}
+                    height={700}
+                    width={700}
+                    className="w-full h-auto rounded-lg"
+                    priority
+                  />
+                </div>
+              )}
 
               {/* Success Counter Card */}
               <div className="absolute bottom-4 sm:bottom-6 md:bottom-10 lg:bottom-16 xl:bottom-20 left-1/2 -translate-x-1/2 sm:left-0 sm:translate-x-0 w-[85%] sm:w-auto">

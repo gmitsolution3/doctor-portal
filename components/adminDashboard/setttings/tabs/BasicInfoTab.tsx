@@ -29,11 +29,12 @@ export default function BasicInfoTab({ form }: BasicInfoTabProps) {
   const [uploadError, setUploadError] = useState<string | null>(null);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
 
-  // Handle file selection
-  const handleFileSelect = (
+  // Handle file selection and auto-upload to Cloudinary
+  const handleFileSelect = async (
     event: React.ChangeEvent<HTMLInputElement>,
   ) => {
     const file = event.target.files?.[0];
+    event.target.value = "";
     if (!file) return;
 
     // Validate file type
@@ -60,9 +61,7 @@ export default function BasicInfoTab({ form }: BasicInfoTabProps) {
     setSelectedFile(file);
     setUploadError(null);
 
-    // Create preview URL
-    const previewUrl = URL.createObjectURL(file);
-    form.setValue("photoUrl", previewUrl, { shouldValidate: true });
+    await uploadToCloudinary(file);
   };
 
   // Remove selected image
@@ -76,8 +75,9 @@ export default function BasicInfoTab({ form }: BasicInfoTabProps) {
   };
 
   // Upload to Cloudinary
-  const uploadToCloudinary = async () => {
-    if (!selectedFile) {
+  const uploadToCloudinary = async (fileToUpload?: File) => {
+    const targetFile = fileToUpload ?? selectedFile;
+    if (!targetFile) {
       setUploadError("Please select an image first");
       return;
     }
@@ -100,7 +100,7 @@ export default function BasicInfoTab({ form }: BasicInfoTabProps) {
 
       // Create form data
       const formData = new FormData();
-      formData.append("file", selectedFile);
+      formData.append("file", targetFile);
       formData.append(
         "upload_preset",
         process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET ||
@@ -245,7 +245,7 @@ export default function BasicInfoTab({ form }: BasicInfoTabProps) {
                   type="button"
                   variant="outline"
                   size="sm"
-                  onClick={uploadToCloudinary}
+                  onClick={() => uploadToCloudinary()}
                   disabled={isUploading}
                 >
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" />
@@ -337,7 +337,7 @@ export default function BasicInfoTab({ form }: BasicInfoTabProps) {
               {selectedFile && !isUploading && !isExternalUrl && (
                 <Button
                   type="button"
-                  onClick={uploadToCloudinary}
+                  onClick={() => uploadToCloudinary()}
                   className="mt-2"
                 >
                   <Upload className="mr-2 h-4 w-4" />

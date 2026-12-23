@@ -5,7 +5,7 @@ export const formSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
   email: z.string().email("Invalid email address"),
   contactNumber: z.string().min(10, "Invalid phone number"),
-  photoUrl: z.string().url("Invalid URL").optional(),
+  photoUrl: z.string().url("Invalid URL").or(z.literal("")).optional(),
   bio: z.string().min(10, "Bio must be at least 10 characters"),
 
   // Professional Info
