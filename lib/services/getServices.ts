@@ -16,8 +16,9 @@ export async function getServices() {
 
     const data = await res.json();
 
-    return data?.data as IDoctorService[];
+    return (data?.data as IDoctorService[]) ?? [];
   } catch (error) {
     console.log("Error fetching services:", error);
+    return [];
   }
 }

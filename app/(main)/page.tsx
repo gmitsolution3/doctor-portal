@@ -6,6 +6,8 @@ import Location from "@/components/home/Location";
 import Stepper from '@/components/home/Stepper';
 import Blog from '@/components/home/Blog';
 
+export const dynamic = "force-dynamic";
+
 export default function Home() {
   return (
     <main>
